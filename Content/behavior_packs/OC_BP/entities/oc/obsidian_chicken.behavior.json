@@ -1,0 +1,1086 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "oc:obsidian_chicken",
+      "runtime_identifier": "minecraft:chicken",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "oc:housed": {
+          "type": "enum",
+          "values": [
+            "free",
+            "sitting",
+            "out"
+          ],
+          "default": "free",
+          "client_sync": true
+        },
+        "oc:emerging": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "oc:lineage": {
+          "type": "int",
+          "range": [
+            1,
+            32
+          ],
+          "default": 20
+        }
+      }
+    },
+    "component_groups": {
+      "minecraft:obsidian_chicken_baby": {
+        "minecraft:is_baby": {},
+        "minecraft:scale": {
+          "value": 0.5
+        },
+        "minecraft:ageable": {
+          "duration": 1200,
+          "feed_items": [
+            "minecraft:obsidian"
+          ],
+          "grow_up": {
+            "event": "minecraft:ageable_grow_up",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.follow_parent": {
+          "priority": 5,
+          "speed_multiplier": 1.1
+        }
+      },
+      "minecraft:obsidian_chicken_adult": {
+        "minecraft:experience_reward": {
+          "on_bred": "Math.Random(1,7)",
+          "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0"
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/oc/chicken.json"
+        },
+        "minecraft:leashable_to": {
+          "unleash_on_removal": false
+        },
+        "minecraft:breedable": {
+          "require_tame": false,
+          "breeds_with": {
+            "oc:obsidian_chicken": {}
+          },
+          "breed_items": [
+            "minecraft:obsidian"
+          ]
+        },
+        "minecraft:behavior.breed": {
+          "priority": 3,
+          "speed_multiplier": 1
+        },
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "family_types": [
+            "zombie"
+          ],
+          "seats": {
+            "position": [
+              0,
+              0.4,
+              0
+            ]
+          }
+        }
+      },
+      "oc:become_magma": {
+        "minecraft:transformation": {
+          "into": "oc:magma_chicken"
+        }
+      },
+      "oc:become_ice": {
+        "minecraft:transformation": {
+          "into": "oc:ice_chicken"
+        }
+      },
+      "oc:newborn": {
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "test": "has_component",
+                "value": "minecraft:is_baby"
+              },
+              "event": "oc:draw_species",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "oc:resident": {
+        "minecraft:home": {
+          "restriction_radius": 8,
+          "restriction_type": "random_movement"
+        }
+      },
+      "oc:sitting": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
+        }
+      },
+      "oc:outing": {
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "has_biome_tag",
+                    "value": "nether"
+                  },
+                  {
+                    "test": "has_biome_tag",
+                    "value": "the_end"
+                  },
+                  {
+                    "all_of": [
+                      {
+                        "test": "is_daytime",
+                        "value": true
+                      },
+                      {
+                        "any_of": [
+                          {
+                            "test": "weather",
+                            "operator": "==",
+                            "value": "clear"
+                          },
+                          {
+                            "test": "has_biome_tag",
+                            "value": "desert"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "event": "oc:move_out",
+              "target": "self"
+            }
+          ]
+        },
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 100,
+          "start_chance": 0.5,
+          "search_range": 8,
+          "search_height": 3,
+          "goal_radius": 1,
+          "stay_duration": 3,
+          "target_blocks": [
+            "minecraft:obsidian"
+          ],
+          "on_reach": [
+            {
+              "event": "oc:reached_favourite",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "oc:outing_adult": {
+        "minecraft:timer": {
+          "looping": false,
+          "randomInterval": false,
+          "time": 60,
+          "time_down_event": {
+            "event": "oc:move_out",
+            "target": "self"
+          }
+        }
+      },
+      "oc:outing_chick": {
+        "minecraft:timer": {
+          "looping": false,
+          "randomInterval": false,
+          "time": 120,
+          "time_down_event": {
+            "event": "oc:move_out",
+            "target": "self"
+          }
+        }
+      },
+      "oc:returning": {
+        "minecraft:leashable": {
+          "unleash_on_removal": false
+        },
+        "minecraft:pushable_by_entity": {},
+        "minecraft:pushable_by_block": {},
+        "minecraft:behavior.look_at_player": {
+          "priority": 7,
+          "look_distance": 6,
+          "probability": 0.02
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 8
+        },
+        "minecraft:knockback_resistance": {
+          "value": 0
+        },
+        "minecraft:movement": {
+          "value": 0.25
+        },
+        "minecraft:behavior.panic": {
+          "priority": 1,
+          "speed_multiplier": 1.5
+        },
+        "minecraft:behavior.mount_pathing": {
+          "priority": 2,
+          "speed_multiplier": 1.5,
+          "target_dist": 0,
+          "track_target": true
+        },
+        "minecraft:behavior.tempt": {
+          "priority": 4,
+          "speed_multiplier": 0,
+          "items": [
+            "minecraft:obsidian"
+          ]
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 6,
+          "speed_multiplier": 0
+        },
+        "minecraft:behavior.go_home": {
+          "priority": 1,
+          "interval": 1,
+          "goal_radius": 1,
+          "on_home": [
+            {
+              "event": "oc:arrived_home",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "oc:roaming": {
+        "minecraft:leashable": {
+          "unleash_on_removal": false
+        },
+        "minecraft:pushable_by_entity": {},
+        "minecraft:pushable_by_block": {},
+        "minecraft:behavior.look_at_player": {
+          "priority": 7,
+          "look_distance": 6,
+          "probability": 0.02
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 8
+        },
+        "minecraft:knockback_resistance": {
+          "value": 0
+        },
+        "minecraft:movement": {
+          "value": 0.25
+        },
+        "minecraft:behavior.panic": {
+          "priority": 1,
+          "speed_multiplier": 1.5
+        },
+        "minecraft:behavior.mount_pathing": {
+          "priority": 2,
+          "speed_multiplier": 1.5,
+          "target_dist": 0,
+          "track_target": true
+        },
+        "minecraft:behavior.tempt": {
+          "priority": 4,
+          "speed_multiplier": 1,
+          "items": [
+            "minecraft:obsidian"
+          ]
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 6,
+          "speed_multiplier": 1
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "enum_property",
+                    "domain": "oc:housed",
+                    "value": "free"
+                  },
+                  {
+                    "test": "has_component",
+                    "value": "minecraft:behavior.move_to_block",
+                    "operator": "!="
+                  },
+                  {
+                    "test": "is_daytime",
+                    "value": false
+                  },
+                  {
+                    "none_of": [
+                      {
+                        "test": "has_biome_tag",
+                        "value": "nether"
+                      },
+                      {
+                        "test": "has_biome_tag",
+                        "value": "the_end"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "event": "oc:nightfall",
+              "target": "self"
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_component",
+                    "value": "minecraft:behavior.move_to_block",
+                    "operator": "=="
+                  },
+                  {
+                    "test": "is_daytime",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "oc:daybreak",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "oc:camping": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 6,
+          "tick_interval": 20,
+          "start_chance": 1,
+          "search_range": 16,
+          "search_height": 4,
+          "goal_radius": 2,
+          "stay_duration": 20,
+          "target_blocks": [
+            "oc:nest_clay",
+            "oc:nest_wood",
+            "oc:nest_stone",
+            "oc:nest_sand",
+            "oc:nest_ice",
+            "oc:nest_slime",
+            "oc:nest_magma",
+            "oc:nest_end"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "action.interact.catch",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "oc:basket"
+                  }
+                ]
+              }
+            },
+            "swing": true
+          },
+          {
+            "interact_text": "action.interact.wake",
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "enum_property",
+                    "domain": "oc:housed",
+                    "value": "sitting"
+                  }
+                ]
+              }
+            },
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "chicken",
+          "mob"
+        ]
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 0.8
+      },
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 4,
+        "max": 4
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "fall",
+          "deals_damage": "no"
+        }
+      },
+      "minecraft:offspring": {
+        "offspring_pairs": {
+          "oc:obsidian_chicken": "oc:obsidian_chicken"
+        },
+        "property_inheritance": {
+          "oc:lineage": {}
+        }
+      },
+      "minecraft:spawn_egg_interaction": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:uses_legacy_friction": {},
+      "minecraft:game_event_movement_tracking": {
+        "emit_flap": true
+      },
+      "minecraft:ambient_sound_interval": {
+        "event_name": "ambient",
+        "range": 16,
+        "value": 6
+      },
+      "minecraft:balloonable": {
+        "mass": 0.5
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 1.5
+      },
+      "minecraft:behavior.mount_pathing": {
+        "priority": 2,
+        "speed_multiplier": 1.5,
+        "target_dist": 0,
+        "track_target": true
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 4,
+        "speed_multiplier": 1,
+        "items": [
+          "minecraft:obsidian"
+        ]
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 1
+      },
+      "minecraft:leashable": {
+        "unleash_on_removal": false
+      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 6,
+        "probability": 0.02
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "enum_property",
+                  "domain": "oc:housed",
+                  "value": "free"
+                },
+                {
+                  "test": "has_component",
+                  "value": "minecraft:behavior.move_to_block",
+                  "operator": "!="
+                },
+                {
+                  "test": "is_daytime",
+                  "value": false
+                },
+                {
+                  "none_of": [
+                    {
+                      "test": "has_biome_tag",
+                      "value": "nether"
+                    },
+                    {
+                      "test": "has_biome_tag",
+                      "value": "the_end"
+                    }
+                  ]
+                }
+              ]
+            },
+            "event": "oc:nightfall",
+            "target": "self"
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "has_component",
+                  "value": "minecraft:behavior.move_to_block",
+                  "operator": "=="
+                },
+                {
+                  "test": "is_daytime",
+                  "value": true
+                }
+              ]
+            },
+            "event": "oc:daybreak",
+            "target": "self"
+          }
+        ]
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": false,
+        "must_reach": true,
+        "within_radius": 16,
+        "scan_interval": 20,
+        "reselect_targets": true,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "enum_property",
+                  "subject": "self",
+                  "domain": "oc:housed",
+                  "value": "free"
+                },
+                {
+                  "test": "is_leashed",
+                  "subject": "self",
+                  "value": false
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "oc_coop_visual"
+                },
+                {
+                  "test": "bool_property",
+                  "subject": "other",
+                  "domain": "oc:vacant",
+                  "value": true
+                }
+              ]
+            },
+            "max_dist": 16
+          }
+        ]
+      },
+      "minecraft:attack": {
+        "damage": 0
+      },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 5,
+        "speed_multiplier": 1,
+        "horizontal_reach": 0,
+        "track_target": true,
+        "require_complete_path": false
+      },
+      "minecraft:physics": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:loot": {
+        "table": "loot_tables/oc/chicken.json"
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "randomize": [
+          {
+            "weight": 95,
+            "trigger": "minecraft:spawn_adult"
+          },
+          {
+            "weight": 5,
+            "add": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_baby"
+              ]
+            }
+          }
+        ]
+      },
+      "minecraft:entity_born": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_adult"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_baby"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "oc:newborn"
+              ]
+            }
+          }
+        ]
+      },
+      "oc:restore_chick": {
+        "remove": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_adult"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_baby"
+          ]
+        }
+      },
+      "oc:emerge_adult": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_baby"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_adult"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "oc:emerging": true
+            }
+          }
+        ]
+      },
+      "oc:emerge_chick": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_adult"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_baby"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "oc:emerging": true
+            }
+          }
+        ]
+      },
+      "minecraft:ageable_grow_up": {
+        "remove": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_baby"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_adult"
+          ]
+        }
+      },
+      "minecraft:spawn_adult": {
+        "remove": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_baby"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_adult"
+          ]
+        }
+      },
+      "oc:move_in": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_baby"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:obsidian_chicken_adult",
+                "oc:resident"
+              ]
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "oc:returning"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "oc:sitting"
+              ]
+            },
+            "set_property": {
+              "oc:housed": "sitting"
+            }
+          }
+        ]
+      },
+      "oc:approach": {
+        "remove": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_baby"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_adult",
+            "oc:resident",
+            "oc:returning"
+          ]
+        },
+        "set_property": {
+          "oc:housed": "out"
+        }
+      },
+      "oc:move_out": {
+        "remove": {
+          "component_groups": [
+            "oc:resident",
+            "oc:outing",
+            "oc:outing_adult",
+            "oc:outing_chick",
+            "oc:sitting",
+            "oc:camping",
+            "oc:returning"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "oc:roaming"
+          ]
+        },
+        "set_property": {
+          "oc:housed": "free"
+        }
+      },
+      "oc:go_outing": {
+        "remove": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_baby"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_adult",
+            "oc:resident",
+            "oc:outing",
+            "oc:outing_adult"
+          ]
+        },
+        "set_property": {
+          "oc:housed": "out"
+        }
+      },
+      "oc:chick_outing": {
+        "remove": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_adult"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_baby",
+            "oc:resident",
+            "oc:outing",
+            "oc:outing_chick"
+          ]
+        },
+        "set_property": {
+          "oc:housed": "out"
+        }
+      },
+      "oc:nightfall": {
+        "add": {
+          "component_groups": [
+            "oc:camping"
+          ]
+        }
+      },
+      "oc:daybreak": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "oc:camping",
+                "oc:roaming"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            }
+          }
+        ]
+      },
+      "oc:reached_favourite": {},
+      "oc:arrived_home": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "oc:returning"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "oc:sitting"
+              ]
+            },
+            "set_property": {
+              "oc:housed": "sitting"
+            }
+          }
+        ]
+      },
+      "oc:sit_down": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "oc:returning"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "oc:sitting"
+              ]
+            },
+            "set_property": {
+              "oc:housed": "sitting"
+            }
+          }
+        ]
+      },
+      "oc:get_up": {
+        "remove": {
+          "component_groups": [
+            "oc:sitting"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "oc:roaming"
+          ]
+        },
+        "set_property": {
+          "oc:housed": "free"
+        }
+      },
+      "oc:go_home": {
+        "remove": {
+          "component_groups": [
+            "oc:camping",
+            "oc:roaming"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "oc:returning"
+          ]
+        },
+        "set_property": {
+          "oc:housed": "out"
+        }
+      },
+      "minecraft:entity_transformed": {
+        "remove": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_adult"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:obsidian_chicken_baby"
+          ]
+        }
+      },
+      "oc:draw_species": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "oc:newborn"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "oc:roaming"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "int_property",
+              "domain": "oc:lineage",
+              "operator": "!=",
+              "value": 20
+            },
+            "randomize": [
+              {
+                "weight": 40,
+                "set_property": {
+                  "oc:lineage": 20
+                }
+              },
+              {
+                "weight": 60,
+                "first_valid": [
+                  {
+                    "filters": {
+                      "test": "int_property",
+                      "domain": "oc:lineage",
+                      "operator": "==",
+                      "value": 8
+                    },
+                    "add": {
+                      "component_groups": [
+                        "oc:become_magma"
+                      ]
+                    }
+                  },
+                  {
+                    "filters": {
+                      "test": "int_property",
+                      "domain": "oc:lineage",
+                      "operator": "==",
+                      "value": 6
+                    },
+                    "add": {
+                      "component_groups": [
+                        "oc:become_ice"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

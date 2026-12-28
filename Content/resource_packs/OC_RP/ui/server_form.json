@@ -1,0 +1,184 @@
+{
+  "namespace": "server_form",
+  "oc_long_form_switch": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "vanilla": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - '§p§') = #title_text)",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "long_form@server_form.long_form": {}
+            }
+          ]
+        }
+      },
+      {
+        "map": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§p§m§r') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_book_map.window": {}
+            }
+          ]
+        }
+      },
+      {
+        "step_small": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§p§1§r') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_book_step.small": {}
+            }
+          ]
+        }
+      },
+      {
+        "step_medium": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§p§2§r') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_book_step.medium": {}
+            }
+          ]
+        }
+      },
+      {
+        "step_large": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§p§3§r') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_book_step.large": {}
+            }
+          ]
+        }
+      },
+      {
+        "probe": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§p§x§r') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_fit_probe.window": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "main_screen_content": {
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "server_form_factory",
+        "value": [
+          {
+            "server_form_factory": {
+              "type": "factory",
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "control_ids": {
+                "long_form": "@server_form.oc_long_form_switch",
+                "custom_form": "@server_form.custom_form"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "oc:hatcher": {
+    "sound": "stone"
+  },
+  "oc:coop": {
+    "sound": "wood"
+  },
+  "oc:coop_expansion": {
+    "sound": "wood"
+  },
+  "oc:expanded_coop": {
+    "sound": "wood"
+  },
+  "oc:expanded_coop_top": {
+    "sound": "wood"
+  },
+  "oc:incubator": {
+    "sound": "wood"
+  },
+  "oc:breeding_chamber": {
+    "sound": "wood"
+  },
+  "oc:nest_clay": {
+    "sound": "gravel"
+  },
+  "oc:nest_wood": {
+    "sound": "wood"
+  },
+  "oc:nest_stone": {
+    "sound": "stone"
+  },
+  "oc:nest_sand": {
+    "sound": "sand"
+  },
+  "oc:nest_ice": {
+    "sound": "snow"
+  },
+  "oc:nest_slime": {
+    "sound": "mud"
+  },
+  "oc:nest_magma": {
+    "sound": "netherrack"
+  },
+  "oc:nest_end": {
+    "sound": "stone"
+  }
+}

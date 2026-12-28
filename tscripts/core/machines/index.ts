@@ -1,0 +1,7 @@
+export { removeDroppedGauges, showPicture } from './gauges'
+export { Machine } from './Machine'
+export { machines } from './MachineRegistry'
+export type { MachineContext, MachineKind, MachineRun } from './MachineKind'
+export { isPlain, maxAmountOf } from './plainStacks'
+export type { Gauge, GaugePicture, MachineStatus, WorkState, WorkTiming } from './types'
+export { advanceWork, workedTicks } from './WorkCycle'

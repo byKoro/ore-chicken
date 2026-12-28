@@ -1,0 +1,90 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "oc:end_chicken",
+      "min_engine_version": "1.12.0",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/oc/entity/end_chicken"
+      },
+      "geometry": {
+        "default": "geometry.oc.end_chicken"
+      },
+      "animations": {
+        "look": "animation.common.look_at_target",
+        "breathe": "animation.oc_chicken.idle_breathe",
+        "blink": "animation.oc_chicken.blink",
+        "walk": "animation.oc_chicken.walk",
+        "run": "animation.oc_chicken.run",
+        "glide": "animation.oc_chicken.glide",
+        "peck": "animation.oc_chicken.peck",
+        "preen": "animation.oc_chicken.preen",
+        "sleep": "animation.oc_chicken.sleep",
+        "enter_nest": "animation.oc_chicken.enter_nest",
+        "lay": "animation.oc_chicken.lay",
+        "wake_up": "animation.oc_chicken.wake_up",
+        "hurt": "animation.oc_chicken.hurt",
+        "die": "animation.oc_chicken.die",
+        "look_around": "animation.oc_chicken.look_around",
+        "baby_transform": "animation.oc_chicken.baby_transform",
+        "eyes_open": "animation.oc_chicken.eyes_open",
+        "emerge": "animation.oc_chicken.emerge",
+        "gesture": "animation.oc_chicken.gesture_end",
+        "locomotion": "controller.animation.oc_chicken.locomotion",
+        "extras": "controller.animation.oc_chicken.extras",
+        "reaction": "controller.animation.oc_chicken.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.frozen = 0.0;",
+          "v.sit = 0.0;",
+          "v.sleeping = 0.0;",
+          "v.hurting = 0.0;",
+          "v.extra = 0.0;",
+          "v.eyelids = 0.0;",
+          "v.hook_until = 0.0;",
+          "v.scared_until = 0.0;",
+          "v.look_weight = 1.0;",
+          "v.doze_at = math.random(4.0, 12.0);",
+          "v.extra_at = math.random(2.0, 7.0);",
+          "v.pick = math.random(0.0, 1.0);"
+        ],
+        "pre_animation": [
+          "v.sit = q.property('oc:housed') == 'sitting';",
+          "v.scared = q.time_stamp < v.scared_until || q.is_on_fire;",
+          "v.airborne = !q.is_on_ground && !q.is_in_water && !q.is_riding;",
+          "v.night = q.time_of_day > 0.77 || q.time_of_day < 0.23;",
+          "v.free = q.is_alive && !v.frozen && !v.sit && !v.sleeping && q.modified_move_speed <= 0.08 && q.is_on_ground && !q.is_in_water && q.hurt_time <= 0.0 && q.time_stamp >= v.hook_until;",
+          "v.blink = q.is_alive && !v.frozen && !v.sleeping && !v.hurting && q.time_stamp >= v.hook_until && !v.eyelids;",
+          "v.look_weight = math.lerp(v.look_weight, q.is_alive && !v.frozen && !v.sleeping && !v.hurting && q.time_stamp >= v.hook_until && !v.extra, math.min(q.delta_time * 6.0, 1.0));"
+        ],
+        "animate": [
+          {
+            "look": "v.look_weight"
+          },
+          "locomotion",
+          "extras",
+          "reaction",
+          {
+            "blink": "v.blink"
+          },
+          {
+            "baby_transform": "q.is_baby"
+          },
+          {
+            "emerge": "q.property('oc:emerging')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "end_chicken_spawn_egg"
+      }
+    }
+  }
+}

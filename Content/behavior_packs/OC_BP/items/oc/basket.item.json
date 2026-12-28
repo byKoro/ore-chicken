@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:item": {
+    "description": {
+      "identifier": "oc:basket",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 16,
+      "minecraft:icon": "basket",
+      "minecraft:tags": {
+        "tags": [
+          "oc:basket"
+        ]
+      }
+    }
+  }
+}

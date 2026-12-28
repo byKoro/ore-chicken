@@ -1,0 +1,1462 @@
+{
+  "namespace": "oc_fit_probe",
+  "window": {
+    "type": "input_panel",
+    "size": [
+      316,
+      200
+    ],
+    "layer": 2,
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/oc/ui/book/map/window",
+          "layer": 1
+        }
+      },
+      {
+        "close@common.close_button": {
+          "$close_button_offset": [
+            1,
+            -1
+          ]
+        }
+      },
+      {
+        "number_1": {
+          "type": "label",
+          "text": "1",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            22
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_1": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            34
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100000% - 30000px"
+                ],
+                "max_size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "clips_children": true,
+                "min_size": [
+                  "100%",
+                  0
+                ],
+                "controls": [
+                  {
+                    "fill": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/common/line",
+                      "size": [
+                        "100%",
+                        60
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "keep_ratio": false,
+                      "color": [
+                        0.2,
+                        0.8,
+                        0.2
+                      ],
+                      "layer": 2
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_2": {
+          "type": "label",
+          "text": "2",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            62,
+            22
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_2": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            62,
+            34
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100000% - 90000px"
+                ],
+                "max_size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "clips_children": true,
+                "min_size": [
+                  "100%",
+                  0
+                ],
+                "controls": [
+                  {
+                    "fill": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/common/line",
+                      "size": [
+                        "100%",
+                        60
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "keep_ratio": false,
+                      "color": [
+                        0.9,
+                        0.2,
+                        0.2
+                      ],
+                      "layer": 2
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_3": {
+          "type": "label",
+          "text": "3",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            112,
+            22
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_3": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            112,
+            34
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100000% - 90000px"
+                ],
+                "max_size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "clips_children": true,
+                "min_size": [
+                  "100%",
+                  1
+                ],
+                "controls": [
+                  {
+                    "fill": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/common/line",
+                      "size": [
+                        "100%",
+                        60
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "keep_ratio": false,
+                      "color": [
+                        0.9,
+                        0.2,
+                        0.2
+                      ],
+                      "layer": 2
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_4": {
+          "type": "label",
+          "text": "4",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            162,
+            22
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_4": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            162,
+            34
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100000% - 90000px"
+                ],
+                "max_size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "clips_children": true,
+                "controls": [
+                  {
+                    "fill": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/common/line",
+                      "size": [
+                        "100%",
+                        60
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "keep_ratio": false,
+                      "color": [
+                        0.9,
+                        0.2,
+                        0.2
+                      ],
+                      "layer": 2
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_5": {
+          "type": "label",
+          "text": "5",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            212,
+            22
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_5": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            212,
+            34
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "clips_children": true,
+                "controls": [
+                  {
+                    "part_0": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100000% - 90000px"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "min_size": [
+                        "100%",
+                        0
+                      ],
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.9,
+                              0.2,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "part_1": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.2,
+                              0.8,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_6": {
+          "type": "label",
+          "text": "6",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            262,
+            22
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_6": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            262,
+            34
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "clips_children": true,
+                "controls": [
+                  {
+                    "part_0": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100000% - 90000px"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "min_size": [
+                        "100%",
+                        1
+                      ],
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.9,
+                              0.2,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "part_1": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.2,
+                              0.8,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_7": {
+          "type": "label",
+          "text": "7",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            106
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_7": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            12,
+            118
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "clips_children": true,
+                "controls": [
+                  {
+                    "part_0": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100000% - 90000px"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.9,
+                              0.2,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "part_1": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.2,
+                              0.8,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_8": {
+          "type": "label",
+          "text": "8",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            62,
+            106
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_8": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            62,
+            118
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "90000px - 100000%"
+                ],
+                "max_size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "clips_children": true,
+                "controls": [
+                  {
+                    "fill": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/common/line",
+                      "size": [
+                        "100%",
+                        60
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "keep_ratio": false,
+                      "color": [
+                        0.2,
+                        0.8,
+                        0.2
+                      ],
+                      "layer": 2
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_9": {
+          "type": "label",
+          "text": "9",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            112,
+            106
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_9": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            112,
+            118
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100000% - 30000px"
+                ],
+                "max_size": [
+                  "100%",
+                  "100%"
+                ],
+                "clips_children": true,
+                "controls": [
+                  {
+                    "inner": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "30000px - 100000%"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.9,
+                              0.2,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_10": {
+          "type": "label",
+          "text": "10",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            162,
+            106
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_10": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            162,
+            118
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "200% - 90px"
+                ],
+                "max_size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "clips_children": true,
+                "controls": [
+                  {
+                    "fill": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/common/line",
+                      "size": [
+                        "100%",
+                        60
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "keep_ratio": false,
+                      "color": [
+                        0.2,
+                        0.8,
+                        0.2
+                      ],
+                      "layer": 2
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_11": {
+          "type": "label",
+          "text": "11",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            212,
+            106
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_11": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            212,
+            118
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "clips_children": true,
+                "controls": [
+                  {
+                    "part_0": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100000% - 90000px"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "min_size": [
+                        "100%",
+                        0
+                      ],
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.9,
+                              0.2,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "part_1": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "fill"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.2,
+                              0.8,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "number_12": {
+          "type": "label",
+          "text": "12",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            262,
+            106
+          ],
+          "size": [
+            44,
+            10
+          ],
+          "layer": 4
+        }
+      },
+      {
+        "lane_12": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            262,
+            118
+          ],
+          "size": [
+            44,
+            60
+          ],
+          "clips_children": true,
+          "layer": 3,
+          "controls": [
+            {
+              "ground": {
+                "type": "image",
+                "texture": "textures/oc/ui/common/line",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "color": [
+                  0.35,
+                  0.35,
+                  0.35
+                ],
+                "layer": 1
+              }
+            },
+            {
+              "probe": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "clips_children": true,
+                "controls": [
+                  {
+                    "part_0": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100000% - 90000px"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "min_size": [
+                        "100%",
+                        "0px"
+                      ],
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.9,
+                              0.2,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "part_1": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "max_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "fill": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/common/line",
+                            "size": [
+                              "100%",
+                              60
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "keep_ratio": false,
+                            "color": [
+                              0.2,
+                              0.8,
+                              0.2
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "product_type": "addon",
+    "authors": [
+      "Koro"
+    ]
+  },
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "version": [
+      1,
+      3,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "uuid": "6fa869f0-c39a-3044-9cdc-5b44b1ce5e52",
+    "pack_scope": "world"
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c8c399ea-6636-b981-ab0d-efe7353154f4",
+      "version": [
+        1,
+        3,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "48bea468-7ef4-30e2-47a7-b207b5309cd0",
+      "version": [
+        1,
+        3,
+        0
+      ]
+    }
+  ]
+}

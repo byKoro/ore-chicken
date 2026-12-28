@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "oc:incubator_visual",
+      "min_engine_version": "1.12.0",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/oc/blocks/machines/incubator"
+      },
+      "geometry": {
+        "default": "geometry.oc.incubator_visual"
+      },
+      "animations": {
+        "empty": "animation.oc.incubator.empty",
+        "cozy": "animation.oc.incubator.cozy"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "empty": "!q.property('oc:working')"
+          },
+          {
+            "cozy": "q.property('oc:working')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

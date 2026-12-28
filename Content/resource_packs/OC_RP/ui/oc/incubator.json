@@ -1,0 +1,629 @@
+{
+  "namespace": "oc_incubator",
+  "desktop": {
+    "type": "panel",
+    "controls": [
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {
+          "control_name": "@data_driven_container.selected_item_details"
+        }
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {
+          "control_name": "@common.item_lock_notification"
+        }
+      },
+      {
+        "root_panel@common.root_panel": {
+          "size": [
+            201,
+            166
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "window": {
+                "type": "panel",
+                "size": [
+                  176,
+                  166
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "common_panel@common.common_panel": {}
+                  }
+                ]
+              }
+            },
+            {
+              "main_panel": {
+                "type": "panel",
+                "size": [
+                  176,
+                  166
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 5,
+                "controls": [
+                  {
+                    "title@data_driven_container.container_label": {
+                      "offset": [
+                        7,
+                        10
+                      ]
+                    }
+                  },
+                  {
+                    "inventory_panel_bottom_half_with_label@common.inventory_panel_bottom_half_with_label": {}
+                  },
+                  {
+                    "hotbar_grid@common.hotbar_grid_template": {}
+                  },
+                  {
+                    "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+                  },
+                  {
+                    "flying_item_renderer@common.flying_item_renderer": {
+                      "layer": 15
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "machine": {
+                "type": "collection_panel",
+                "collection_name": "container_items",
+                "layer": 6,
+                "size": [
+                  201,
+                  166
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "slot_0@common.container_item": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        36,
+                        34
+                      ],
+                      "size": [
+                        18,
+                        18
+                      ],
+                      "layer": 3,
+                      "collection_index": 0,
+                      "$item_collection_name": "container_items",
+                      "$background_images": "oc_common.slot_marked",
+                      "$mark_texture": "textures/oc/ui/machine/ghost_basket"
+                    }
+                  },
+                  {
+                    "slot_1@common.container_item": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        100,
+                        52
+                      ],
+                      "size": [
+                        18,
+                        18
+                      ],
+                      "layer": 3,
+                      "collection_index": 1,
+                      "$item_collection_name": "container_items",
+                      "$background_images": "oc_common.slot_marked",
+                      "$mark_texture": "textures/oc/ui/machine/ghost_basket"
+                    }
+                  },
+                  {
+                    "slot_2@common.container_item": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        122,
+                        52
+                      ],
+                      "size": [
+                        18,
+                        18
+                      ],
+                      "layer": 3,
+                      "collection_index": 2,
+                      "$item_collection_name": "container_items"
+                    }
+                  },
+                  {
+                    "slot_5@common.container_item": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        178,
+                        18
+                      ],
+                      "size": [
+                        18,
+                        18
+                      ],
+                      "layer": 3,
+                      "collection_index": 5,
+                      "$item_collection_name": "container_items",
+                      "$background_images": "oc_common.slot_marked",
+                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                    }
+                  },
+                  {
+                    "gauge_arrow@common.item_renderer": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        61,
+                        27
+                      ],
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "layer": 5,
+                      "collection_index": 6,
+                      "$item_collection_name": "container_items"
+                    }
+                  },
+                  {
+                    "nest_7@common.item_renderer": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        105,
+                        17
+                      ],
+                      "size": [
+                        30,
+                        30
+                      ],
+                      "layer": 5,
+                      "collection_index": 7,
+                      "$item_collection_name": "container_items"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "decoration": {
+                "type": "panel",
+                "layer": 2,
+                "size": [
+                  201,
+                  166
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "controls": [
+                  {
+                    "empty_arrow": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/machine/arrow_0",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        61,
+                        27
+                      ],
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "layer": 2
+                    }
+                  },
+                  {
+                    "nest_cell_7": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/machine/round_slot",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        106,
+                        21
+                      ],
+                      "size": [
+                        28,
+                        28
+                      ],
+                      "layer": 2
+                    }
+                  },
+                  {
+                    "upgrade_tab@common.dialog_background_opaque": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        172,
+                        13
+                      ],
+                      "size": [
+                        29,
+                        28
+                      ],
+                      "layer": 0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+            },
+            {
+              "gamepad_cursor@common.gamepad_cursor_button": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "pocket": {
+    "type": "panel",
+    "controls": [
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {
+          "layer": 3
+        }
+      },
+      {
+        "header@data_driven_container.pocket_header_area": {
+          "layer": 2
+        }
+      },
+      {
+        "bg@data_driven_container.pocket_background_panel": {
+          "layer": 0
+        }
+      },
+      {
+        "inventory@data_driven_container.pocket_half_screen": {
+          "$container_size": 36,
+          "$pane_collection": "combined_hotbar_and_inventory_items"
+        }
+      },
+      {
+        "container": {
+          "type": "panel",
+          "size": [
+            "50%",
+            "100% - 27px"
+          ],
+          "offset": [
+            0,
+            27
+          ],
+          "layer": 4,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_left",
+          "controls": [
+            {
+              "area": {
+                "type": "panel",
+                "size": [
+                  160,
+                  76
+                ],
+                "controls": [
+                  {
+                    "background@common.dialog_background_opaque": {
+                      "size": [
+                        160,
+                        76
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "machine": {
+                      "type": "collection_panel",
+                      "collection_name": "container_items",
+                      "layer": 6,
+                      "size": [
+                        160,
+                        76
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "controls": [
+                        {
+                          "slot_0@common.pocket_ui_container_item": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              13,
+                              28
+                            ],
+                            "size": [
+                              24,
+                              24
+                            ],
+                            "layer": 3,
+                            "collection_index": 0,
+                            "$item_collection_name": "container_items",
+                            "$background_images": "oc_common.slot_marked",
+                            "$mark_texture": "textures/oc/ui/machine/ghost_basket",
+                            "$cell_image_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_panel_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_size": [
+                              20,
+                              20
+                            ]
+                          }
+                        },
+                        {
+                          "slot_1@common.pocket_ui_container_item": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              89,
+                              46
+                            ],
+                            "size": [
+                              24,
+                              24
+                            ],
+                            "layer": 3,
+                            "collection_index": 1,
+                            "$item_collection_name": "container_items",
+                            "$background_images": "oc_common.slot_marked",
+                            "$mark_texture": "textures/oc/ui/machine/ghost_basket",
+                            "$cell_image_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_panel_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_size": [
+                              20,
+                              20
+                            ]
+                          }
+                        },
+                        {
+                          "slot_2@common.pocket_ui_container_item": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              115,
+                              46
+                            ],
+                            "size": [
+                              24,
+                              24
+                            ],
+                            "layer": 3,
+                            "collection_index": 2,
+                            "$item_collection_name": "container_items",
+                            "$cell_image_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_panel_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_size": [
+                              20,
+                              20
+                            ]
+                          }
+                        },
+                        {
+                          "slot_5@common.pocket_ui_container_item": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              130,
+                              12
+                            ],
+                            "size": [
+                              24,
+                              24
+                            ],
+                            "layer": 3,
+                            "collection_index": 5,
+                            "$item_collection_name": "container_items",
+                            "$background_images": "oc_common.slot_marked",
+                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$cell_image_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_panel_size": [
+                              24,
+                              24
+                            ],
+                            "$item_renderer_size": [
+                              20,
+                              20
+                            ]
+                          }
+                        },
+                        {
+                          "gauge_arrow@common.item_renderer": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              47,
+                              24
+                            ],
+                            "size": [
+                              32,
+                              32
+                            ],
+                            "layer": 5,
+                            "collection_index": 6,
+                            "$item_collection_name": "container_items"
+                          }
+                        },
+                        {
+                          "nest_7@common.item_renderer": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              98,
+                              8
+                            ],
+                            "size": [
+                              30,
+                              30
+                            ],
+                            "layer": 5,
+                            "collection_index": 7,
+                            "$item_collection_name": "container_items"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "decoration": {
+                      "type": "panel",
+                      "layer": 2,
+                      "size": [
+                        160,
+                        76
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "controls": [
+                        {
+                          "empty_arrow": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/machine/arrow_0",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              47,
+                              24
+                            ],
+                            "size": [
+                              32,
+                              32
+                            ],
+                            "layer": 2
+                          }
+                        },
+                        {
+                          "nest_cell_7": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/machine/round_slot",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              99,
+                              12
+                            ],
+                            "size": [
+                              28,
+                              28
+                            ],
+                            "layer": 2
+                          }
+                        },
+                        {
+                          "upgrade_tab@common.dialog_background_opaque": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              128,
+                              10
+                            ],
+                            "size": [
+                              28,
+                              28
+                            ],
+                            "layer": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {
+          "$offset": [
+            0,
+            "85%"
+          ]
+        }
+      },
+      {
+        "gamepad_cursor@common.gamepad_cursor_button": {}
+      },
+      {
+        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+      },
+      {
+        "hold_icon@common.inventory_take_progress_icon_button": {}
+      },
+      {
+        "flying_item_renderer@common.flying_item_renderer": {
+          "layer": 12
+        }
+      }
+    ]
+  }
+}

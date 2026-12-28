@@ -1,0 +1,54 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "oc:thrown_obsidian_egg",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "egg"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_dropped_ticks": 7,
+          "max_optimized_distance": 80,
+          "use_motion_prediction_hints": true
+        }
+      },
+      "minecraft:projectile": {
+        "angle_offset": 0,
+        "gravity": 0.03,
+        "power": 1.5,
+        "on_hit": {
+          "impact_damage": {
+            "damage": {
+              "min": 0,
+              "max": 0
+            },
+            "knockback": true,
+            "destroy_on_hit": true
+          },
+          "spawn_chance": {
+            "first_spawn_chance": 0.05,
+            "first_spawn_count": 1,
+            "spawn_definition": "oc:obsidian_chicken",
+            "spawn_baby": true
+          },
+          "remove_on_hit": {}
+        }
+      }
+    }
+  }
+}

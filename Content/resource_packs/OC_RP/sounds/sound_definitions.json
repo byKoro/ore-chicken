@@ -1,0 +1,79 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "oc.egg.crack": {
+      "category": "block",
+      "min_distance": 1.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/oc/egg_crack1",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/oc/egg_crack2",
+          "volume": 0.7
+        },
+        {
+          "name": "sounds/oc/egg_crack3",
+          "volume": 0.7
+        }
+      ]
+    },
+    "oc.machine.incubator": {
+      "category": "block",
+      "min_distance": 1.0,
+      "max_distance": 8.0,
+      "sounds": [
+        {
+          "name": "sounds/oc/incubator",
+          "volume": 0.6
+        }
+      ]
+    },
+    "oc.basket.open": {
+      "category": "player",
+      "min_distance": 1.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/oc/basket_open",
+          "volume": 0.8,
+          "pitch": 0.95
+        },
+        {
+          "name": "sounds/oc/basket_open",
+          "volume": 0.8,
+          "pitch": 1.0
+        },
+        {
+          "name": "sounds/oc/basket_open",
+          "volume": 0.8,
+          "pitch": 1.05
+        }
+      ]
+    },
+    "oc.basket.close": {
+      "category": "player",
+      "min_distance": 1.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/oc/basket_close",
+          "volume": 0.8,
+          "pitch": 0.95
+        },
+        {
+          "name": "sounds/oc/basket_close",
+          "volume": 0.8,
+          "pitch": 1.0
+        },
+        {
+          "name": "sounds/oc/basket_close",
+          "volume": 0.8,
+          "pitch": 1.05
+        }
+      ]
+    }
+  }
+}

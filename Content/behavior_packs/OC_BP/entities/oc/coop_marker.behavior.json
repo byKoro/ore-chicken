@@ -1,0 +1,190 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "oc:coop_marker",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "oc:look": {
+          "type": "int",
+          "range": [
+            0,
+            23
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "oc:open_faces": {
+          "type": "int",
+          "range": [
+            0,
+            63
+          ],
+          "default": 1,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "oc_visual",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "width": 0,
+            "height": 0,
+            "pivot": [
+              0,
+              -64,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    "events": {
+      "oc:look_0": {
+        "set_property": {
+          "oc:look": 0
+        }
+      },
+      "oc:look_1": {
+        "set_property": {
+          "oc:look": 1
+        }
+      },
+      "oc:look_2": {
+        "set_property": {
+          "oc:look": 2
+        }
+      },
+      "oc:look_3": {
+        "set_property": {
+          "oc:look": 3
+        }
+      },
+      "oc:look_4": {
+        "set_property": {
+          "oc:look": 4
+        }
+      },
+      "oc:look_5": {
+        "set_property": {
+          "oc:look": 5
+        }
+      },
+      "oc:look_6": {
+        "set_property": {
+          "oc:look": 6
+        }
+      },
+      "oc:look_7": {
+        "set_property": {
+          "oc:look": 7
+        }
+      },
+      "oc:look_8": {
+        "set_property": {
+          "oc:look": 8
+        }
+      },
+      "oc:look_9": {
+        "set_property": {
+          "oc:look": 9
+        }
+      },
+      "oc:look_10": {
+        "set_property": {
+          "oc:look": 10
+        }
+      },
+      "oc:look_11": {
+        "set_property": {
+          "oc:look": 11
+        }
+      },
+      "oc:look_12": {
+        "set_property": {
+          "oc:look": 12
+        }
+      },
+      "oc:look_13": {
+        "set_property": {
+          "oc:look": 13
+        }
+      },
+      "oc:look_14": {
+        "set_property": {
+          "oc:look": 14
+        }
+      },
+      "oc:look_15": {
+        "set_property": {
+          "oc:look": 15
+        }
+      },
+      "oc:look_16": {
+        "set_property": {
+          "oc:look": 16
+        }
+      },
+      "oc:look_17": {
+        "set_property": {
+          "oc:look": 17
+        }
+      },
+      "oc:look_18": {
+        "set_property": {
+          "oc:look": 18
+        }
+      },
+      "oc:look_19": {
+        "set_property": {
+          "oc:look": 19
+        }
+      },
+      "oc:look_20": {
+        "set_property": {
+          "oc:look": 20
+        }
+      },
+      "oc:look_21": {
+        "set_property": {
+          "oc:look": 21
+        }
+      },
+      "oc:look_22": {
+        "set_property": {
+          "oc:look": 22
+        }
+      },
+      "oc:look_23": {
+        "set_property": {
+          "oc:look": 23
+        }
+      }
+    }
+  }
+}

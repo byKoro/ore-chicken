@@ -1,0 +1,149 @@
+{
+  "resource_pack_name": "Ore Chickens RP",
+  "num_mip_levels": 4,
+  "padding": 8,
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "oc:machine_hatcher": {
+      "textures": "textures/oc/blocks/machines/hatcher"
+    },
+    "oc:machine_coop": {
+      "textures": "textures/oc/blocks/machines/coop"
+    },
+    "oc:machine_coop_expansion": {
+      "textures": "textures/oc/blocks/machines/coop_expansion"
+    },
+    "oc:machine_incubator": {
+      "textures": "textures/oc/blocks/machines/incubator"
+    },
+    "oc:machine_breeding_chamber": {
+      "textures": "textures/oc/blocks/machines/breeding_chamber"
+    },
+    "copper_chicken_unoxidized": {
+      "textures": "textures/oc/blocks/copper_chicken_unoxidized"
+    },
+    "copper_chicken_exposed": {
+      "textures": "textures/oc/blocks/copper_chicken_exposed"
+    },
+    "copper_chicken_weathered": {
+      "textures": "textures/oc/blocks/copper_chicken_weathered"
+    },
+    "copper_chicken_oxidized": {
+      "textures": "textures/oc/blocks/copper_chicken_oxidized"
+    },
+    "oc:nest_hay": {
+      "textures": "textures/oc/blocks/nests/hay"
+    },
+    "oc:debris_plank": {
+      "textures": "textures/oc/blocks/debris/plank"
+    },
+    "oc:debris_stone": {
+      "textures": "textures/oc/blocks/debris/stone"
+    },
+    "oc:debris_copper_unoxidized": {
+      "textures": "textures/oc/blocks/debris/copper_unoxidized"
+    },
+    "oc:debris_copper_exposed": {
+      "textures": "textures/oc/blocks/debris/copper_exposed"
+    },
+    "oc:debris_copper_weathered": {
+      "textures": "textures/oc/blocks/debris/copper_weathered"
+    },
+    "oc:debris_copper_oxidized": {
+      "textures": "textures/oc/blocks/debris/copper_oxidized"
+    },
+    "oc:nest_clay": {
+      "textures": "textures/oc/blocks/nests/clay"
+    },
+    "oc:nest_wood": {
+      "textures": "textures/oc/blocks/nests/wood"
+    },
+    "oc:nest_stone": {
+      "textures": "textures/oc/blocks/nests/stone"
+    },
+    "oc:nest_sand": {
+      "textures": "textures/oc/blocks/nests/sand"
+    },
+    "oc:nest_ice": {
+      "textures": "textures/oc/blocks/nests/ice"
+    },
+    "oc:nest_slime": {
+      "textures": "textures/oc/blocks/nests/slime"
+    },
+    "oc:nest_magma": {
+      "textures": "textures/oc/blocks/nests/magma"
+    },
+    "oc:nest_end": {
+      "textures": "textures/oc/blocks/nests/end"
+    },
+    "oc:nest_chicken_wood": {
+      "textures": "textures/oc/blocks/nest_chickens/wood"
+    },
+    "oc:nest_chicken_stone": {
+      "textures": "textures/oc/blocks/nest_chickens/stone"
+    },
+    "oc:nest_chicken_coal": {
+      "textures": "textures/oc/blocks/nest_chickens/coal"
+    },
+    "oc:nest_chicken_clay": {
+      "textures": "textures/oc/blocks/nest_chickens/clay"
+    },
+    "oc:nest_chicken_sand": {
+      "textures": "textures/oc/blocks/nest_chickens/sand"
+    },
+    "oc:nest_chicken_ice": {
+      "textures": "textures/oc/blocks/nest_chickens/ice"
+    },
+    "oc:nest_chicken_slime": {
+      "textures": "textures/oc/blocks/nest_chickens/slime"
+    },
+    "oc:nest_chicken_magma": {
+      "textures": "textures/oc/blocks/nest_chickens/magma"
+    },
+    "oc:nest_chicken_end": {
+      "textures": "textures/oc/blocks/nest_chickens/end"
+    },
+    "oc:nest_chicken_copper": {
+      "textures": "textures/oc/blocks/nest_chickens/copper"
+    },
+    "oc:nest_chicken_lapis": {
+      "textures": "textures/oc/blocks/nest_chickens/lapis"
+    },
+    "oc:nest_chicken_quartz": {
+      "textures": "textures/oc/blocks/nest_chickens/quartz"
+    },
+    "oc:nest_chicken_iron": {
+      "textures": "textures/oc/blocks/nest_chickens/iron"
+    },
+    "oc:nest_chicken_redstone": {
+      "textures": "textures/oc/blocks/nest_chickens/redstone"
+    },
+    "oc:nest_chicken_amethyst": {
+      "textures": "textures/oc/blocks/nest_chickens/amethyst"
+    },
+    "oc:nest_chicken_gold": {
+      "textures": "textures/oc/blocks/nest_chickens/gold"
+    },
+    "oc:nest_chicken_emerald": {
+      "textures": "textures/oc/blocks/nest_chickens/emerald"
+    },
+    "oc:nest_chicken_diamond": {
+      "textures": "textures/oc/blocks/nest_chickens/diamond"
+    },
+    "oc:nest_chicken_gunpowder": {
+      "textures": "textures/oc/blocks/nest_chickens/gunpowder"
+    },
+    "oc:nest_chicken_obsidian": {
+      "textures": "textures/oc/blocks/nest_chickens/obsidian"
+    },
+    "oc:nest_chicken_glowstone": {
+      "textures": "textures/oc/blocks/nest_chickens/glowstone"
+    },
+    "oc:nest_chicken_experience": {
+      "textures": "textures/oc/blocks/nest_chickens/experience"
+    },
+    "oc:nest_chicken_netherite": {
+      "textures": "textures/oc/blocks/nest_chickens/netherite"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "oc:upgrade_speed_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SMS",
+      "MCM",
+      "SMS"
+    ],
+    "key": {
+      "S": {
+        "item": "oc:eggshell"
+      },
+      "M": {
+        "item": "minecraft:gold_ingot"
+      },
+      "C": {
+        "item": "oc:upgrade_speed_1"
+      }
+    },
+    "unlock": [
+      {
+        "item": "oc:eggshell"
+      },
+      {
+        "item": "oc:upgrade_speed_1"
+      }
+    ],
+    "result": {
+      "item": "oc:upgrade_speed_2",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ui_defs": [
+    "ui/oc/common.json",
+    "ui/oc/hatcher.json",
+    "ui/oc/incubator.json",
+    "ui/oc/breeding_chamber.json",
+    "ui/oc/coop.json",
+    "ui/oc/expanded_coop.json",
+    "ui/oc/book_map.json",
+    "ui/oc/book_step.json",
+    "ui/oc/fit_probe.json"
+  ]
+}

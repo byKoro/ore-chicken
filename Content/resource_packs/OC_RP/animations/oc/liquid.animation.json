@@ -1,0 +1,121 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.oc_chicken.liquid": {
+   "loop": true,
+   "bones": {
+    "liquid_front": {
+     "scale": [
+      1,
+      "1.05 + math.sin(q.life_time * 170.0 - 0.0) * (0.06 + math.min(q.modified_move_speed, 1.0) * 0.05) - v.slosh",
+      1
+     ]
+    },
+    "liquid_mid": {
+     "scale": [
+      1,
+      "1.05 + math.sin(q.life_time * 170.0 - 110.0) * (0.06 + math.min(q.modified_move_speed, 1.0) * 0.05)",
+      1
+     ]
+    },
+    "liquid_back": {
+     "scale": [
+      1,
+      "1.05 + math.sin(q.life_time * 170.0 - 220.0) * (0.06 + math.min(q.modified_move_speed, 1.0) * 0.05) + v.slosh",
+      1
+     ]
+    },
+    "liquid_head": {
+     "scale": [
+      1,
+      "1.05 + math.sin(q.life_time * 170.0 - 60.0) * (0.06 + math.min(q.modified_move_speed, 1.0) * 0.05) + v.slosh * 0.5",
+      1
+     ]
+    },
+    "liquid_orb": {
+     "scale": [
+      1,
+      "1.05 + math.sin(q.life_time * 130.0) * 0.08",
+      1
+     ]
+    },
+    "liquid_bubble0": {
+     "position": [
+      0,
+      "math.mod(q.life_time * 0.32 + 0.00, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(q.life_time * 0.32 + 0.00, 1.0) * 180.0) * 3.0, 1.0)"
+    },
+    "liquid_bubble1": {
+     "position": [
+      0,
+      "math.mod(q.life_time * 0.39 + 0.37, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(q.life_time * 0.39 + 0.37, 1.0) * 180.0) * 3.0, 1.0)"
+    },
+    "liquid_bubble2": {
+     "position": [
+      0,
+      "math.mod(q.life_time * 0.46 + 0.74, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(q.life_time * 0.46 + 0.74, 1.0) * 180.0) * 3.0, 1.0)"
+    },
+    "liquid_bubble3": {
+     "position": [
+      0,
+      "math.mod(q.life_time * 0.32 + 1.11, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(q.life_time * 0.32 + 1.11, 1.0) * 180.0) * 3.0, 1.0)"
+    },
+    "liquid_bubble4": {
+     "position": [
+      0,
+      "math.mod(q.life_time * 0.39 + 1.48, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(q.life_time * 0.39 + 1.48, 1.0) * 180.0) * 3.0, 1.0)"
+    },
+    "liquid_bubble5": {
+     "position": [
+      0,
+      "math.mod(q.life_time * 0.46 + 1.85, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(q.life_time * 0.46 + 1.85, 1.0) * 180.0) * 3.0, 1.0)"
+    }
+   }
+  },
+  "animation.oc_held_basket.liquid": {
+   "loop": true,
+   "bones": {
+    "liquid_head": {
+     "scale": [
+      1,
+      "1.05 + math.sin(v.clock * 170.0) * 0.06 + math.clamp(v.swing * 0.006, -0.12, 0.12)",
+      1
+     ]
+    },
+    "liquid_bubble4": {
+     "position": [
+      0,
+      "math.mod(v.clock * 0.39 + 1.48, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(v.clock * 0.39 + 1.48, 1.0) * 180.0) * 3.0, 1.0)"
+    },
+    "liquid_bubble5": {
+     "position": [
+      0,
+      "math.mod(v.clock * 0.46 + 1.85, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(v.clock * 0.46 + 1.85, 1.0) * 180.0) * 3.0, 1.0)"
+    }
+   }
+  }
+ }
+}

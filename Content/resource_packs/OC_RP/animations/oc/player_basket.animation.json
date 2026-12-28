@@ -1,0 +1,48 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.player.holding": {
+   "loop": true,
+   "bones": {
+    "leftarm": {
+     "rotation": [
+      "variable.is_holding_left ? (-this * 0.5 - 18.0) : 0.0",
+      0.0,
+      0.0
+     ]
+    },
+    "rightarm": {
+     "rotation": [
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (-this * 0.85 - 62.0 - math.clamp(-q.vertical_speed - 3.0, 0.0, 30.0) + math.sin(variable.attack_time * 180.0) * -24.0 - (math.sin((1.0 - math.pow(1.0 - variable.attack_time, 4.0)) * 180.0) * 1.2 + math.sin(variable.attack_time * 180.0)) * -30.0) : (variable.is_holding_right ? (-this * 0.5 - 18.0) : 0.0)",
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (-(math.sin((1.0 - math.pow(1.0 - variable.attack_time, 4.0)) * 180.0) * 90.0 - (math.sin((1.0 - math.pow(1.0 - variable.attack_time, 4.0)) * 180.0) != 0.0) * 30.0)) : (0.0)",
+      0.0
+     ]
+    }
+   }
+  },
+  "animation.player.first_person.empty_hand": {
+   "loop": true,
+   "bones": {
+    "rightarm": {
+     "position": [
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (18.5 + math.sin(variable.attack_time * 180.0) * 1.5 - math.clamp(-15.5 * math.sin(variable.first_person_item_rotation_factor * variable.attack_time * 112.0), -7.0, 999.0) * math.sin(variable.first_person_item_rotation_factor * variable.attack_time * 112.0)) : (13.5)",
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (6.61 + math.sin(variable.attack_time * 180.0) * -3.5 - (math.sin(variable.first_person_item_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 200.0) * 7.5 - variable.first_person_item_rotation_factor * variable.attack_time * 15.0)) : (-10.0)",
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (10.5 + math.sin(variable.attack_time * 180.0) * 2.5 - math.sin(variable.first_person_item_rotation_factor * variable.attack_time * 120.0) * 1.75) : (12.0)"
+     ],
+     "rotation": [
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (62.73 - math.sin(variable.first_person_item_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 280.0) * -60.0) : (95.0 + variable.is_using_vr * 7.5)",
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (-0.0 - math.sin(variable.first_person_item_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 280.0) * 40.0) : (-45.0 + variable.is_using_vr * 7.5)",
+      "q.equipped_item_any_tag('slot.weapon.mainhand', 'oc:basket') ? (75.96 - math.sin(variable.first_person_item_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 280.0) * 20.0) : (115.0 + variable.is_using_vr * -2.5)"
+     ]
+    },
+    "rightitem": {
+     "position": [
+      0.0,
+      "q.get_default_bone_pivot('rightarm',1) - q.get_default_bone_pivot('rightitem',1) - 7.0",
+      "-q.get_default_bone_pivot('rightitem',2)"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "oc:coop_visual",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "oc:fair": {
+          "type": "bool",
+          "default": false
+        },
+        "oc:vacant": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "oc_visual",
+          "oc_coop_visual",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.1,
+        "height": 0.1
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:entity_sensor": {
+        "relative_range": false,
+        "subsensors": [
+          {
+            "range": [
+              1.6,
+              2.2
+            ],
+            "minimum_count": 1,
+            "cooldown": 1,
+            "event": "oc:chicken_at_coop",
+            "event_filters": {
+              "all_of": [
+                {
+                  "test": "bool_property",
+                  "subject": "self",
+                  "domain": "oc:vacant",
+                  "value": true
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "chicken"
+                },
+                {
+                  "test": "is_leashed",
+                  "subject": "other",
+                  "value": false
+                },
+                {
+                  "test": "enum_property",
+                  "subject": "other",
+                  "domain": "oc:housed",
+                  "value": "free"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "events": {
+      "oc:chicken_at_coop": {},
+      "oc:check_sky": {
+        "sequence": [
+          {
+            "set_property": {
+              "oc:fair": false
+            }
+          },
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "has_biome_tag",
+                  "value": "nether"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "value": "the_end"
+                },
+                {
+                  "all_of": [
+                    {
+                      "test": "is_daytime",
+                      "value": true
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "weather",
+                          "operator": "==",
+                          "value": "clear"
+                        },
+                        {
+                          "test": "has_biome_tag",
+                          "value": "desert"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "set_property": {
+              "oc:fair": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

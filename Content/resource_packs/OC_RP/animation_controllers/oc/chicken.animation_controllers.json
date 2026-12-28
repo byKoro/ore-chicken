@@ -1,0 +1,317 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.oc_chicken.locomotion": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "breathe"
+     ],
+     "transitions": [
+      {
+       "dead": "!q.is_alive"
+      },
+      {
+       "frozen": "v.frozen"
+      },
+      {
+       "sit": "v.sit"
+      },
+      {
+       "glide": "v.airborne && q.vertical_speed < -0.5"
+      },
+      {
+       "run": "v.scared && q.modified_move_speed > 0.08"
+      },
+      {
+       "walk": "q.modified_move_speed > 0.08"
+      },
+      {
+       "sleep": "v.night && q.is_on_ground && !q.is_in_water && !q.is_riding && q.hurt_time <= 0.0 && q.life_time > v.doze_at"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.doze_at = q.life_time + math.random(4.0, 12.0);"
+     ]
+    },
+    "walk": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "dead": "!q.is_alive"
+      },
+      {
+       "frozen": "v.frozen"
+      },
+      {
+       "sit": "v.sit"
+      },
+      {
+       "glide": "v.airborne && q.vertical_speed < -0.5"
+      },
+      {
+       "run": "v.scared && q.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "q.modified_move_speed < 0.04"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "run": {
+     "animations": [
+      "run"
+     ],
+     "transitions": [
+      {
+       "dead": "!q.is_alive"
+      },
+      {
+       "frozen": "v.frozen"
+      },
+      {
+       "sit": "v.sit"
+      },
+      {
+       "glide": "v.airborne && q.vertical_speed < -0.5"
+      },
+      {
+       "walk": "!v.scared"
+      },
+      {
+       "idle": "q.modified_move_speed < 0.04"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "glide": {
+     "animations": [
+      "glide"
+     ],
+     "transitions": [
+      {
+       "dead": "!q.is_alive"
+      },
+      {
+       "frozen": "v.frozen"
+      },
+      {
+       "sit": "v.sit"
+      },
+      {
+       "idle": "!v.airborne"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "sleep": {
+     "animations": [
+      "sleep"
+     ],
+     "transitions": [
+      {
+       "dead": "!q.is_alive"
+      },
+      {
+       "frozen": "v.frozen"
+      },
+      {
+       "sit": "v.sit"
+      },
+      {
+       "glide": "v.airborne && q.vertical_speed < -0.5"
+      },
+      {
+       "idle": "!v.night || q.is_in_water || !q.is_on_ground || q.hurt_time > 0.0 || q.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.sleeping = 1.0;"
+     ],
+     "on_exit": [
+      "v.sleeping = 0.0;"
+     ]
+    },
+    "frozen": {
+     "animations": [
+      "eyes_open"
+     ],
+     "transitions": [
+      {
+       "dead": "!q.is_alive"
+      },
+      {
+       "idle": "!v.frozen"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "dead": {
+     "animations": [
+      "die"
+     ],
+     "transitions": [
+      {
+       "idle": "q.is_alive"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "sit": {
+     "animations": [
+      "sleep"
+     ],
+     "transitions": [
+      {
+       "dead": "!q.is_alive"
+      },
+      {
+       "idle": "!v.sit"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.sleeping = 1.0;"
+     ],
+     "on_exit": [
+      "v.sleeping = 0.0;"
+     ]
+    }
+   }
+  },
+  "controller.animation.oc_chicken.extras": {
+   "initial_state": "wait",
+   "states": {
+    "wait": {
+     "transitions": [
+      {
+       "peck": "v.free && q.life_time > v.extra_at && v.pick < 0.42"
+      },
+      {
+       "look_around": "v.free && q.life_time > v.extra_at && v.pick < 0.77"
+      },
+      {
+       "preen": "v.free && q.life_time > v.extra_at && v.pick < 0.92"
+      },
+      {
+       "gesture": "v.free && q.life_time > v.extra_at"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.extra_at = q.life_time + math.random(2.0, 7.0);",
+      "v.pick = math.random(0.0, 1.0);"
+     ]
+    },
+    "peck": {
+     "animations": [
+      "peck"
+     ],
+     "transitions": [
+      {
+       "wait": "!v.free || q.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.extra = 1.0;"
+     ],
+     "on_exit": [
+      "v.extra = 0.0;"
+     ]
+    },
+    "look_around": {
+     "animations": [
+      "look_around"
+     ],
+     "transitions": [
+      {
+       "wait": "!v.free || q.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.extra = 1.0;"
+     ],
+     "on_exit": [
+      "v.extra = 0.0;"
+     ]
+    },
+    "preen": {
+     "animations": [
+      "preen"
+     ],
+     "transitions": [
+      {
+       "wait": "!v.free || q.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.extra = 1.0;",
+      "v.eyelids = 1.0;"
+     ],
+     "on_exit": [
+      "v.extra = 0.0;",
+      "v.eyelids = 0.0;"
+     ]
+    },
+    "gesture": {
+     "animations": [
+      "gesture"
+     ],
+     "transitions": [
+      {
+       "wait": "!v.free || q.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.2,
+     "on_entry": [
+      "v.extra = 1.0;",
+      "v.eyelids = 1.0;"
+     ],
+     "on_exit": [
+      "v.extra = 0.0;",
+      "v.eyelids = 0.0;"
+     ]
+    }
+   }
+  },
+  "controller.animation.oc_chicken.reaction": {
+   "initial_state": "calm",
+   "states": {
+    "calm": {
+     "transitions": [
+      {
+       "hurt": "q.is_alive && !v.frozen && q.hurt_time > 0.0"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "transitions": [
+      {
+       "calm": "!q.is_alive || v.frozen || q.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.1,
+     "on_entry": [
+      "v.hurting = 1.0;",
+      "v.scared_until = q.time_stamp + 100.0;"
+     ],
+     "on_exit": [
+      "v.hurting = 0.0;"
+     ]
+    }
+   }
+  }
+ }
+}

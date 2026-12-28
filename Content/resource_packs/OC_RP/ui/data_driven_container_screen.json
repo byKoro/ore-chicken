@@ -1,0 +1,504 @@
+{
+  "namespace": "data_driven_container",
+  "oc_desktop_switch_11": {
+    "type": "panel",
+    "controls": [
+      {
+        "hatcher": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.hatcher.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_hatcher.desktop": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.hatcher.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.desktop_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_desktop_switch_8": {
+    "type": "panel",
+    "controls": [
+      {
+        "incubator": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.incubator.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_incubator.desktop": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.incubator.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.desktop_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_desktop_switch_12": {
+    "type": "panel",
+    "controls": [
+      {
+        "breeding_chamber": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.breeding_chamber.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_breeding_chamber.desktop": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.breeding_chamber.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.desktop_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_desktop_switch_15": {
+    "type": "panel",
+    "controls": [
+      {
+        "coop": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.coop.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_coop.desktop": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.coop.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.desktop_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_desktop_switch_20": {
+    "type": "panel",
+    "controls": [
+      {
+        "expanded_coop": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.expanded_coop.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_expanded_coop.desktop": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.expanded_coop.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.desktop_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_pocket_switch_11": {
+    "type": "panel",
+    "controls": [
+      {
+        "hatcher": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.hatcher.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_hatcher.pocket": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.hatcher.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.pocket_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_pocket_switch_8": {
+    "type": "panel",
+    "controls": [
+      {
+        "incubator": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.incubator.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_incubator.pocket": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.incubator.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.pocket_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_pocket_switch_12": {
+    "type": "panel",
+    "controls": [
+      {
+        "breeding_chamber": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.breeding_chamber.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_breeding_chamber.pocket": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.breeding_chamber.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.pocket_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_pocket_switch_15": {
+    "type": "panel",
+    "controls": [
+      {
+        "coop": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.coop.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_coop.pocket": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.coop.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.pocket_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "oc_pocket_switch_20": {
+    "type": "panel",
+    "controls": [
+      {
+        "expanded_coop": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t = 'oc.expanded_coop.title')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@oc_expanded_coop.pocket": {}
+            }
+          ]
+        }
+      },
+      {
+        "gate_0": {
+          "type": "panel",
+          "property_bag": {
+            "#t": "$container_title"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#t = 'oc.expanded_coop.title'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "content@data_driven_container.pocket_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "screen": {
+    "cache_screen": false,
+    "modifications": [
+      {
+        "array_name": "variables",
+        "operation": "insert_back",
+        "value": [
+          {
+            "requires": "($desktop_screen and ($container_size = 11))",
+            "$screen_content": "data_driven_container.oc_desktop_switch_11"
+          },
+          {
+            "requires": "($desktop_screen and ($container_size = 8))",
+            "$screen_content": "data_driven_container.oc_desktop_switch_8"
+          },
+          {
+            "requires": "($desktop_screen and ($container_size = 12))",
+            "$screen_content": "data_driven_container.oc_desktop_switch_12"
+          },
+          {
+            "requires": "($desktop_screen and ($container_size = 15))",
+            "$screen_content": "data_driven_container.oc_desktop_switch_15"
+          },
+          {
+            "requires": "($desktop_screen and ($container_size = 20))",
+            "$screen_content": "data_driven_container.oc_desktop_switch_20"
+          },
+          {
+            "requires": "($pocket_screen and ($container_size = 11))",
+            "$screen_content": "data_driven_container.oc_pocket_switch_11"
+          },
+          {
+            "requires": "($pocket_screen and ($container_size = 8))",
+            "$screen_content": "data_driven_container.oc_pocket_switch_8"
+          },
+          {
+            "requires": "($pocket_screen and ($container_size = 12))",
+            "$screen_content": "data_driven_container.oc_pocket_switch_12"
+          },
+          {
+            "requires": "($pocket_screen and ($container_size = 15))",
+            "$screen_content": "data_driven_container.oc_pocket_switch_15"
+          },
+          {
+            "requires": "($pocket_screen and ($container_size = 20))",
+            "$screen_content": "data_driven_container.oc_pocket_switch_20"
+          }
+        ]
+      }
+    ]
+  }
+}

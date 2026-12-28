@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "oc:breeding_chamber"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GGG",
+      "BHB",
+      "GGG"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "B": {
+        "item": "oc:basket"
+      },
+      "H": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "minecraft:hay_block"
+      },
+      {
+        "item": "oc:basket"
+      }
+    ],
+    "result": {
+      "item": "oc:breeding_chamber",
+      "count": 1
+    }
+  }
+}

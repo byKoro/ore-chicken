@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "oc:coop_marker",
+      "min_engine_version": "1.12.0",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "break": "textures/oc/entity/coop_marker/break",
+        "wood": "textures/oc/entity/coop_marker/wood",
+        "stone": "textures/oc/entity/coop_marker/stone",
+        "coal": "textures/oc/entity/coop_marker/coal",
+        "clay": "textures/oc/entity/coop_marker/clay",
+        "sand": "textures/oc/entity/coop_marker/sand",
+        "ice": "textures/oc/entity/coop_marker/ice",
+        "slime": "textures/oc/entity/coop_marker/slime",
+        "magma": "textures/oc/entity/coop_marker/magma",
+        "end": "textures/oc/entity/coop_marker/end",
+        "copper": "textures/oc/entity/coop_marker/copper",
+        "lapis": "textures/oc/entity/coop_marker/lapis",
+        "quartz": "textures/oc/entity/coop_marker/quartz",
+        "iron": "textures/oc/entity/coop_marker/iron",
+        "redstone": "textures/oc/entity/coop_marker/redstone",
+        "amethyst": "textures/oc/entity/coop_marker/amethyst",
+        "gold": "textures/oc/entity/coop_marker/gold",
+        "emerald": "textures/oc/entity/coop_marker/emerald",
+        "diamond": "textures/oc/entity/coop_marker/diamond",
+        "gunpowder": "textures/oc/entity/coop_marker/gunpowder",
+        "obsidian": "textures/oc/entity/coop_marker/obsidian",
+        "glowstone": "textures/oc/entity/coop_marker/glowstone",
+        "experience": "textures/oc/entity/coop_marker/experience",
+        "netherite": "textures/oc/entity/coop_marker/netherite"
+      },
+      "geometry": {
+        "default": "geometry.oc.coop_marker"
+      },
+      "render_controllers": [
+        "controller.render.oc_coop_marker"
+      ]
+    }
+  }
+}

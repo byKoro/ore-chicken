@@ -1,0 +1,99 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "oc:stone_basket",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/oc/entity/stone_basket"
+      },
+      "geometry": {
+        "default": "geometry.oc.held_amethyst_basket"
+      },
+      "animations": {
+        "first_person": "animation.oc_held_basket.first_person",
+        "third_person": "animation.oc_held_basket.third_person",
+        "swing": "animation.oc_held_basket.swing",
+        "blink": "animation.oc_held_basket.blink",
+        "look": "animation.oc_held_basket.look"
+      },
+      "scripts": {
+        "initialize": [
+          "v.clock = q.life_time;",
+          "v.speed = 0.0;",
+          "v.yaw = q.body_y_rotation;",
+          "v.fall = 0.0;",
+          "v.step = 0.0;",
+          "v.swing = 0.0;",
+          "v.swing_rate = 60.0;",
+          "v.tilt = 0.0;",
+          "v.tilt_rate = 90.0;",
+          "v.lift = -2.0;",
+          "v.lift_rate = 0.0;",
+          "v.calm = 1.0;",
+          "v.wait = 0.12;",
+          "v.peek = -1.0;",
+          "v.peek_rate = 0.0;",
+          "v.thump = 0.6;",
+          "v.thump_rate = 0.0;",
+          "v.facing = 1.0;"
+        ],
+        "pre_animation": [
+          "t.shown = q.life_time - v.clock > 0.5;",
+          "v.wait = t.shown ? 0.12 : v.wait;",
+          "v.peek = t.shown ? -1.0 : v.peek;",
+          "v.peek_rate = t.shown ? 0.0 : v.peek_rate;",
+          "v.thump = t.shown ? 0.6 : v.thump;",
+          "v.swing_rate = t.shown ? 60.0 : v.swing_rate;",
+          "t.dt = math.clamp(q.life_time - v.clock, 0.0, 0.05);",
+          "t.moved = t.dt > 0.0;",
+          "v.clock = q.life_time;",
+          "t.speed = math.min(q.ground_speed, 8.0);",
+          "t.push = (t.speed - v.speed) * t.moved;",
+          "v.speed = v.speed + t.push;",
+          "t.turn = math.clamp(math.min_angle(q.body_y_rotation - v.yaw), -30.0, 30.0) * t.moved;",
+          "v.yaw = v.yaw + t.turn;",
+          "t.fall = math.clamp(-q.vertical_speed - 3.0, 0.0, 30.0);",
+          "t.landing = math.max(v.fall - t.fall, 0.0) * t.moved;",
+          "v.fall = v.fall + (t.fall - v.fall) * t.moved;",
+          "t.rise = math.clamp(q.vertical_speed, 0.0, 8.0);",
+          "v.step = math.mod(v.step + v.speed * t.dt * 115.0, 720.0);",
+          "v.calm = 1.0 - math.min(v.fall * 0.2, 1.0);",
+          "v.wait = math.max(v.wait - t.dt, 0.0);",
+          "v.peek_rate = v.wait > 0.0 ? 0.0 : v.peek_rate + (v.peek * -260.0 - v.peek_rate * 15.0) * t.dt;",
+          "v.peek = v.peek + v.peek_rate * t.dt;",
+          "v.thump_rate = v.thump_rate + (v.thump * -320.0 - v.thump_rate * 14.0) * t.dt + t.landing * 0.5;",
+          "v.thump = math.clamp(v.thump + v.thump_rate * t.dt, -1.0, 1.0);",
+          "v.facing = 1.0 - 2.0 * c.is_first_person;",
+          "t.swing_goal = (math.sin(v.step) * 1.3 - 2.2) * v.speed + v.fall * 0.7 + math.sin(v.clock * 60.0) * 1.5;",
+          "v.swing_rate = v.swing_rate + ((t.swing_goal - v.swing) * 70.0 - v.swing_rate * 5.0) * t.dt + t.push * 45.0 - t.landing * 14.0;",
+          "v.swing = math.clamp(v.swing + v.swing_rate * t.dt, -70.0, 70.0);",
+          "t.tilt_goal = math.sin(v.step * 0.5) * v.speed * 1.0 + math.sin(v.clock * 900.0) * v.fall * 0.4 + math.sin(v.clock * 43.0) * 1.0;",
+          "v.tilt_rate = v.tilt_rate + ((t.tilt_goal - v.tilt) * 70.0 - v.tilt_rate * 5.0) * t.dt - t.turn * 6.0;",
+          "v.tilt = math.clamp(v.tilt + v.tilt_rate * t.dt, -45.0, 45.0);",
+          "t.lift_goal = math.min(v.fall * 0.04, 0.2) - t.rise * 0.12;",
+          "v.lift_rate = v.lift_rate + ((t.lift_goal - v.lift) * 160.0 - v.lift_rate * 9.0) * t.dt - t.landing * 1.6;",
+          "v.lift = math.clamp(v.lift + v.lift_rate * t.dt, -2.5, 0.25);"
+        ],
+        "animate": [
+          {
+            "first_person": "c.is_first_person"
+          },
+          {
+            "third_person": "!c.is_first_person"
+          },
+          "swing",
+          "blink",
+          {
+            "look": "v.calm"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

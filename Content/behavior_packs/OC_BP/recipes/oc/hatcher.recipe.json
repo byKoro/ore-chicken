@@ -1,0 +1,105 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "oc:hatcher"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "CFC",
+      "CWC",
+      "CCC"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:cobblestone"
+      },
+      "F": {
+        "item": "minecraft:flint"
+      },
+      "W": {
+        "item": "minecraft:wheat"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:cobblestone"
+      },
+      {
+        "item": "oc:wood_egg"
+      },
+      {
+        "item": "oc:stone_egg"
+      },
+      {
+        "item": "oc:coal_egg"
+      },
+      {
+        "item": "oc:clay_egg"
+      },
+      {
+        "item": "oc:sand_egg"
+      },
+      {
+        "item": "oc:ice_egg"
+      },
+      {
+        "item": "oc:slime_egg"
+      },
+      {
+        "item": "oc:magma_egg"
+      },
+      {
+        "item": "oc:end_egg"
+      },
+      {
+        "item": "oc:copper_egg"
+      },
+      {
+        "item": "oc:lapis_egg"
+      },
+      {
+        "item": "oc:quartz_egg"
+      },
+      {
+        "item": "oc:iron_egg"
+      },
+      {
+        "item": "oc:redstone_egg"
+      },
+      {
+        "item": "oc:amethyst_egg"
+      },
+      {
+        "item": "oc:gold_egg"
+      },
+      {
+        "item": "oc:emerald_egg"
+      },
+      {
+        "item": "oc:diamond_egg"
+      },
+      {
+        "item": "oc:gunpowder_egg"
+      },
+      {
+        "item": "oc:obsidian_egg"
+      },
+      {
+        "item": "oc:glowstone_egg"
+      },
+      {
+        "item": "oc:experience_egg"
+      },
+      {
+        "item": "oc:netherite_egg"
+      }
+    ],
+    "result": {
+      "item": "oc:hatcher",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "oc:coop_expansion"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "PHP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "H": {
+        "item": "minecraft:hay_block"
+      }
+    },
+    "unlock": [
+      {
+        "item": "oc:coop"
+      }
+    ],
+    "result": {
+      "item": "oc:coop_expansion",
+      "count": 1
+    }
+  }
+}

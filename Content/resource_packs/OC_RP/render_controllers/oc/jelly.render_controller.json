@@ -1,0 +1,93 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.oc_jelly_chicken_solid": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "textures": [
+        "texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "body": false
+        },
+        {
+          "head": false
+        },
+        {
+          "eyelid0": false
+        },
+        {
+          "eyelid1": false
+        },
+        {
+          "detail": false
+        },
+        {
+          "wing0": false
+        },
+        {
+          "wing1": false
+        }
+      ]
+    },
+    "controller.render.oc_jelly_chicken": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.jelly"
+        }
+      ],
+      "textures": [
+        "texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body": true
+        },
+        {
+          "head": true
+        },
+        {
+          "eyelid0": true
+        },
+        {
+          "eyelid1": true
+        },
+        {
+          "detail": true
+        },
+        {
+          "wing0": true
+        },
+        {
+          "wing1": true
+        }
+      ]
+    },
+    "controller.render.oc_jelly_basket": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        },
+        {
+          "chicken_head": "material.jelly"
+        }
+      ],
+      "textures": [
+        "texture.default"
+      ]
+    }
+  }
+}

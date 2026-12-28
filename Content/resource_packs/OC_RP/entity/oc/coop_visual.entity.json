@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "oc:coop_visual",
+      "min_engine_version": "1.12.0",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/oc/blocks/machines/coop"
+      },
+      "geometry": {
+        "default": "geometry.oc.coop_visual"
+      },
+      "animations": {
+        "enter": "animation.oc.coop.enter",
+        "leave": "animation.oc.coop.leave"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

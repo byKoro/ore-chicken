@@ -13,6 +13,10 @@
         "oc:vacant": {
           "type": "bool",
           "default": false
+        },
+        "oc:sky_news": {
+          "type": "bool",
+          "default": false
         }
       }
     },
@@ -80,6 +84,115 @@
             }
           }
         ]
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "all_of": [
+                    {
+                      "test": "bool_property",
+                      "domain": "oc:fair",
+                      "value": false
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_biome_tag",
+                          "value": "nether"
+                        },
+                        {
+                          "test": "has_biome_tag",
+                          "value": "the_end"
+                        },
+                        {
+                          "all_of": [
+                            {
+                              "test": "is_daytime",
+                              "value": true
+                            },
+                            {
+                              "any_of": [
+                                {
+                                  "test": "weather",
+                                  "operator": "==",
+                                  "value": "clear"
+                                },
+                                {
+                                  "test": "has_biome_tag",
+                                  "value": "desert"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all_of": [
+                    {
+                      "test": "bool_property",
+                      "domain": "oc:fair",
+                      "value": true
+                    },
+                    {
+                      "none_of": [
+                        {
+                          "any_of": [
+                            {
+                              "test": "has_biome_tag",
+                              "value": "nether"
+                            },
+                            {
+                              "test": "has_biome_tag",
+                              "value": "the_end"
+                            },
+                            {
+                              "all_of": [
+                                {
+                                  "test": "is_daytime",
+                                  "value": true
+                                },
+                                {
+                                  "any_of": [
+                                    {
+                                      "test": "weather",
+                                      "operator": "==",
+                                      "value": "clear"
+                                    },
+                                    {
+                                      "test": "has_biome_tag",
+                                      "value": "desert"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "event": "oc:check_sky",
+            "target": "self"
+          },
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "oc:sky_news",
+              "value": true
+            },
+            "event": "oc:sky_changed",
+            "target": "self"
+          }
+        ]
       }
     },
     "events": {
@@ -87,37 +200,41 @@
       "oc:check_sky": {
         "sequence": [
           {
-            "set_property": {
-              "oc:fair": false
-            }
-          },
-          {
             "filters": {
-              "any_of": [
+              "all_of": [
                 {
-                  "test": "has_biome_tag",
-                  "value": "nether"
+                  "test": "bool_property",
+                  "domain": "oc:fair",
+                  "value": false
                 },
                 {
-                  "test": "has_biome_tag",
-                  "value": "the_end"
-                },
-                {
-                  "all_of": [
+                  "any_of": [
                     {
-                      "test": "is_daytime",
-                      "value": true
+                      "test": "has_biome_tag",
+                      "value": "nether"
                     },
                     {
-                      "any_of": [
+                      "test": "has_biome_tag",
+                      "value": "the_end"
+                    },
+                    {
+                      "all_of": [
                         {
-                          "test": "weather",
-                          "operator": "==",
-                          "value": "clear"
+                          "test": "is_daytime",
+                          "value": true
                         },
                         {
-                          "test": "has_biome_tag",
-                          "value": "desert"
+                          "any_of": [
+                            {
+                              "test": "weather",
+                              "operator": "==",
+                              "value": "clear"
+                            },
+                            {
+                              "test": "has_biome_tag",
+                              "value": "desert"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -126,10 +243,68 @@
               ]
             },
             "set_property": {
-              "oc:fair": true
+              "oc:fair": true,
+              "oc:sky_news": true
+            }
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "bool_property",
+                  "domain": "oc:fair",
+                  "value": true
+                },
+                {
+                  "none_of": [
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_biome_tag",
+                          "value": "nether"
+                        },
+                        {
+                          "test": "has_biome_tag",
+                          "value": "the_end"
+                        },
+                        {
+                          "all_of": [
+                            {
+                              "test": "is_daytime",
+                              "value": true
+                            },
+                            {
+                              "any_of": [
+                                {
+                                  "test": "weather",
+                                  "operator": "==",
+                                  "value": "clear"
+                                },
+                                {
+                                  "test": "has_biome_tag",
+                                  "value": "desert"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "set_property": {
+              "oc:fair": false,
+              "oc:sky_news": true
             }
           }
         ]
+      },
+      "oc:sky_changed": {
+        "set_property": {
+          "oc:sky_news": false
+        }
       }
     }
   }

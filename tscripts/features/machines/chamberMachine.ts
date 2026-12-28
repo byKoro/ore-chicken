@@ -58,7 +58,7 @@ export const chamberMachine: MachineKind = {
         return item.typeId === ITEM_IDS.basket ? [BREEDING_CHAMBER.slots.baskets] : []
     },
     run(machine: Machine, context: MachineContext): MachineRun {
-        const { now, playerNear } = context
+        const { now, playerNear, watched } = context
         const { upgrade, offspring } = BREEDING_CHAMBER.slots
         returnStrays(machine, playerNear)
         const effects = readUpgrades(machine, [upgrade], BREEDING_CHAMBER.upgrades)
@@ -76,8 +76,8 @@ export const chamberMachine: MachineKind = {
         saveState(machine, { ...state, key: state.status === 'idle' ? undefined : key, fate })
         machine.setStatus(state.status)
         if (playerNear) showPicture(machine, offspring, pair && nestChickId(offspringOf(...pair, fate)))
-        if (playerNear && state.status === 'working') playWorkSound(machine, context, BREEDING_CHAMBER.sound)
-        return { wakeIn: nextWake(playerNear, ticksToNext), progress: state.progress / BREEDING_CHAMBER.cycleTicks }
+        const soundIn = playerNear && state.status === 'working' ? playWorkSound(machine, context, BREEDING_CHAMBER.sound) : undefined
+        return { wakeIn: nextWake(watched, ticksToNext, soundIn), progress: state.progress / BREEDING_CHAMBER.cycleTicks, waitsForRoom: state.status === 'full' }
     },
     forgotten: forgetWorkSound,
 }

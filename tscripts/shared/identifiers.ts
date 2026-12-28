@@ -56,6 +56,7 @@ export const ENTITY_EVENT_IDS = {
     reachedFavourite: `${NAMESPACE}:reached_favourite`,
     arrivedHome: `${NAMESPACE}:arrived_home`,
     checkSky: `${NAMESPACE}:check_sky`,
+    skyChanged: `${NAMESPACE}:sky_changed`,
     teleport: `${NAMESPACE}:teleport`,
     teleported: `${NAMESPACE}:teleported`,
     nightfall: `${NAMESPACE}:nightfall`,

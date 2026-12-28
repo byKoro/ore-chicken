@@ -5,7 +5,7 @@ import { ORE_CHICKENS_BY_ID, type ChickenKind, type OreChicken } from '../chicke
 import { BREEDING_CHAMBER, machineTime } from '../machines'
 import { checkAll, tally } from './SelfTestChecks'
 import { reset, type CoopContext } from './SelfTestCoopContext'
-import { amountAt, containerOf, propertiesOf, setState, stateOf, typeAt } from './SelfTestHatcherRig'
+import { amountAt, containerOf, propertiesOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 import { withTestHand } from './SelfTestHand'
 import { basketWith, census, censusText, clearDrops, describe, itemAt, placeFacing, put, roomSuite, stack, until } from './SelfTestFlowRig'
@@ -102,28 +102,30 @@ const checkCrosses = async (context: CoopContext): Promise<void> => {
         block: load(place(room.block(CROSS_SPOTS[index].x, CROSS_SPOTS[index].z)), { kinds: recipe.parents, seeds: 64, baskets: 16 }),
     }))
     const waiting = (): typeof chambers => chambers.filter(({ recipe, seen }) => !seen.includes(filledBasketId(recipe.result)))
-    await system.waitTicks(30)
     let rounds = 0
     let births = 0
-    while (waiting().length > 0 && rounds < ROUNDS) {
-        const open = waiting()
-        open.forEach(({ block }) => {
-            put(block, BASKETS, stack(ITEM_IDS.basket, 16))
-            put(block, FEED, stack(BREEDING_CHAMBER.feedId, 64))
-            advance(block, 0)
-        })
-        await until(() => open.every(({ block }) => childrenOf(block).length > 0), 60)
-        open.forEach(({ block, seen }) =>
-            OUTPUTS.forEach((slot) => {
-                const child = itemAt(block, slot)
-                if (!child) return
-                seen.push(child.typeId)
-                births++
-                put(block, slot)
-            }),
-        )
-        rounds++
-    }
+    await withScreens(context.player, chambers.map(({ block }) => block), async () => {
+        await system.waitTicks(30)
+        while (waiting().length > 0 && rounds < ROUNDS) {
+            const open = waiting()
+            open.forEach(({ block }) => {
+                put(block, BASKETS, stack(ITEM_IDS.basket, 16))
+                put(block, FEED, stack(BREEDING_CHAMBER.feedId, 64))
+                advance(block, 0)
+            })
+            await until(() => open.every(({ block }) => childrenOf(block).length > 0), 60)
+            open.forEach(({ block, seen }) =>
+                OUTPUTS.forEach((slot) => {
+                    const child = itemAt(block, slot)
+                    if (!child) return
+                    seen.push(child.typeId)
+                    births++
+                    put(block, slot)
+                }),
+            )
+            rounds++
+        }
+    })
     const problems = chambers.flatMap(({ recipe: { parents, result }, seen }) => {
         const allowed = [result, ...parents].map(filledBasketId)
         const good = seen.includes(filledBasketId(result)) && seen.every((id) => allowed.includes(id))
@@ -142,9 +144,11 @@ const checkCannot = async (context: CoopContext): Promise<void> => {
         ['wood', 'clay'],
     ]
     const blocks = pairs.map((kinds, index) => load(place(room.block(1 + 2 * index, 3)), { kinds }))
-    await system.waitTicks(40)
-    blocks.forEach((block) => advance(block, 0))
-    await system.waitTicks(30)
+    await withScreens(context.player, blocks, async () => {
+        await system.waitTicks(40)
+        blocks.forEach((block) => advance(block, 0))
+        await system.waitTicks(30)
+    })
     const problems = pairs.filter((_, index) => childrenOf(blocks[index]).length > 0 || supplies(blocks[index]) !== '16/8' || typeAt(blocks[index], OFFSPRING) !== 'empty' || stateOf(blocks[index]).status !== 'idle')
     checkAll(report, 'chamber: a pair that cannot breed does nothing and shows no chicken', pairs.length, problems.map((kinds) => kinds.join(' x ')))
 }
@@ -174,28 +178,30 @@ const checkPreview = async (context: CoopContext): Promise<void> => {
         await system.waitTicks(25)
         shown.push(picture(block))
     }
-    put(block, PARENTS[0], basketWith('stone'))
-    await look()
-    put(block, PARENTS[1], basketWith('wood'))
-    await look()
-    const fate = stateOf(block).fate
-    setState(block, { fate: CROSS_FATE })
-    await look()
-    put(block, PARENTS[1], basketWith('stone'))
-    await look()
-    put(block, PARENTS[1])
-    await look()
-    put(block, PARENTS[0], basketWith('wood'))
-    put(block, PARENTS[1], basketWith('stone'))
-    await look()
-    const [alone, first, ...rest] = shown
-    const possible = (['coal', 'stone', 'wood'] as const).map(nestChickId)
-    const wanted = [nestChickId('coal'), nestChickId('stone'), 'empty', nestChickId('coal')]
-    report.check(
-        'chamber: the picture is a chick, needs both parents, no seeds, and changing baskets draws nothing again',
-        alone === 'empty' && possible.includes(first) && fate !== undefined && rest.join() === wanted.join() && stateOf(block).fate === CROSS_FATE,
-        shown.join(' '),
-    )
+    await withScreens(context.player, [block], async () => {
+        put(block, PARENTS[0], basketWith('stone'))
+        await look()
+        put(block, PARENTS[1], basketWith('wood'))
+        await look()
+        const fate = stateOf(block).fate
+        setState(block, { fate: CROSS_FATE })
+        await look()
+        put(block, PARENTS[1], basketWith('stone'))
+        await look()
+        put(block, PARENTS[1])
+        await look()
+        put(block, PARENTS[0], basketWith('wood'))
+        put(block, PARENTS[1], basketWith('stone'))
+        await look()
+        const [alone, first, ...rest] = shown
+        const possible = (['coal', 'stone', 'wood'] as const).map(nestChickId)
+        const wanted = [nestChickId('coal'), nestChickId('stone'), 'empty', nestChickId('coal')]
+        report.check(
+            'chamber: the picture is a chick, needs both parents, no seeds, and changing baskets draws nothing again',
+            alone === 'empty' && possible.includes(first) && fate !== undefined && rest.join() === wanted.join() && stateOf(block).fate === CROSS_FATE,
+            shown.join(' '),
+        )
+    })
 }
 
 const checkPromise = async (context: CoopContext): Promise<void> => {
@@ -204,22 +210,24 @@ const checkPromise = async (context: CoopContext): Promise<void> => {
     const problems: string[] = []
     const seen: string[] = []
     let redrawn = 0
-    await system.waitTicks(30)
-    for (let round = 0; round < PROMISE_ROUNDS; round++) {
-        const promised = blocks.map(picture)
-        const fates = blocks.map((block) => stateOf(block).fate)
-        blocks.forEach((block) => advance(block, 0))
-        await until(() => blocks.every((block) => typeAt(block, OUTPUT) !== 'empty'), 60)
-        blocks.forEach((block, index) => {
-            const born = typeAt(block, OUTPUT)
-            const kind = (['coal', 'stone', 'wood'] as const).find((option) => filledBasketId(option) === born)
-            if (!kind || nestChickId(kind) !== promised[index]) problems.push(`${promised[index]} gave ${born}`)
-            if (stateOf(block).fate !== fates[index]) redrawn++
-            seen.push(born)
-            put(block, OUTPUT)
-        })
-        await system.waitTicks(25)
-    }
+    await withScreens(context.player, blocks, async () => {
+        await system.waitTicks(30)
+        for (let round = 0; round < PROMISE_ROUNDS; round++) {
+            const promised = blocks.map(picture)
+            const fates = blocks.map((block) => stateOf(block).fate)
+            blocks.forEach((block) => advance(block, 0))
+            await until(() => blocks.every((block) => typeAt(block, OUTPUT) !== 'empty'), 60)
+            blocks.forEach((block, index) => {
+                const born = typeAt(block, OUTPUT)
+                const kind = (['coal', 'stone', 'wood'] as const).find((option) => filledBasketId(option) === born)
+                if (!kind || nestChickId(kind) !== promised[index]) problems.push(`${promised[index]} gave ${born}`)
+                if (stateOf(block).fate !== fates[index]) redrawn++
+                seen.push(born)
+                put(block, OUTPUT)
+            })
+            await system.waitTicks(25)
+        }
+    })
     report.check('chamber: the chick is always the one of the picture, and every birth draws the next', problems.length === 0 && redrawn === seen.length, problems.join('; ') || `${tally(seen)}, ${redrawn} drawn again`)
 }
 
@@ -227,18 +235,20 @@ const checkHearts = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const block = load(place(room.block(2, 3)), { kinds: ['stone', 'stone'] })
     const [{ slot }] = BREEDING_CHAMBER.gauges
-    await working(block)
-    const steps: string[] = []
-    for (const part of [0, 0.49, 0.98]) {
-        advance(block, Math.round(BREEDING_CHAMBER.cycleTicks * (1 - part)))
+    await withScreens(context.player, [block], async () => {
+        await working(block)
+        const steps: string[] = []
+        for (const part of [0, 0.49, 0.98]) {
+            advance(block, Math.round(BREEDING_CHAMBER.cycleTicks * (1 - part)))
+            await system.waitTicks(15)
+            steps.push(typeAt(block, slot))
+        }
+        advance(block, 0)
+        await until(() => typeAt(block, OUTPUT) !== 'empty', 60)
         await system.waitTicks(15)
         steps.push(typeAt(block, slot))
-    }
-    advance(block, 0)
-    await until(() => typeAt(block, OUTPUT) !== 'empty', 60)
-    await system.waitTicks(15)
-    steps.push(typeAt(block, slot))
-    report.check('chamber: the hearts fill step by step and are grey again after a birth', steps.join() === [0, 21, 42, 0].map((step) => gaugeId('heart', step)).join(), steps.join(' '))
+        report.check('chamber: the hearts fill step by step and are grey again after a birth', steps.join() === [0, 21, 42, 0].map((step) => gaugeId('heart', step)).join(), steps.join(' '))
+    })
 }
 
 const checkOlder = async (context: CoopContext): Promise<void> => {
@@ -266,13 +276,15 @@ const checkOlder = async (context: CoopContext): Promise<void> => {
 const checkRestart = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const block = load(place(room.block(2, 3)), { kinds: ['stone', 'stone'] })
-    await working(block)
-    advance(block, BREEDING_CHAMBER.cycleTicks / 2)
-    await system.waitTicks(30)
-    const kept = stateOf(block).progress
-    put(block, PARENTS[0], basketWith('wood'))
-    await system.waitTicks(30)
-    report.check('chamber: a parent of another species starts a new cycle', kept >= BREEDING_CHAMBER.cycleTicks / 2 && stateOf(block).progress < 100, `${kept} then ${stateOf(block).progress}`)
+    await withScreens(context.player, [block], async () => {
+        await working(block)
+        advance(block, BREEDING_CHAMBER.cycleTicks / 2)
+        await system.waitTicks(30)
+        const kept = stateOf(block).progress
+        put(block, PARENTS[0], basketWith('wood'))
+        await system.waitTicks(30)
+        report.check('chamber: a parent of another species starts a new cycle', kept >= BREEDING_CHAMBER.cycleTicks / 2 && stateOf(block).progress < 100, `${kept} then ${stateOf(block).progress}`)
+    })
 }
 
 const checkStrays = async (context: CoopContext): Promise<void> => {
@@ -298,23 +310,27 @@ const checkFull = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const block = load(place(room.block(2, 3)), { kinds: ['stone', 'stone'] })
     OUTPUTS.forEach((slot) => put(block, slot, stack(DIRT, 64)))
-    await working(block)
-    advance(block, 0)
-    await system.waitTicks(80)
-    const held = `${stateOf(block).status} ${supplies(block)}`
-    put(block, OUTPUT)
-    await until(() => typeAt(block, OUTPUT) === filledBasketId('stone'), 40)
-    report.check('chamber: a full output uses nothing, then the chick comes at once', held === 'full 16/8' && supplies(block) === '14/7', `${held}, then ${supplies(block)}`)
+    await withScreens(context.player, [block], async () => {
+        await working(block)
+        advance(block, 0)
+        await system.waitTicks(80)
+        const held = `${stateOf(block).status} ${supplies(block)}`
+        put(block, OUTPUT)
+        await until(() => typeAt(block, OUTPUT) === filledBasketId('stone'), 40)
+        report.check('chamber: a full output uses nothing, then the chick comes at once', held === 'full 16/8' && supplies(block) === '14/7', `${held}, then ${supplies(block)}`)
+    })
 }
 
 const checkCatchUp = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const rich = load(place(room.block(2, 3)), { kinds: ['stone', 'stone'] })
     const poor = load(place(room.block(4, 3)), { kinds: ['stone', 'stone'], seeds: 3, baskets: 2 })
-    await working(rich)
-    await working(poor)
-    for (const block of [rich, poor]) setState(block, { progress: 0, updatedAt: machineTime() - 1000000 })
-    await system.waitTicks(20)
+    await withScreens(context.player, [rich, poor], async () => {
+        await working(rich)
+        await working(poor)
+        for (const block of [rich, poor]) setState(block, { progress: 0, updatedAt: machineTime() - 1000000 })
+        await system.waitTicks(20)
+    })
     report.check(
         'chamber: catch-up gives one chick and waits, or stops without seeds',
         childrenOf(rich).length === 1 && supplies(rich) === '14/7' && stateOf(rich).status === 'full' && childrenOf(poor).length === 1 && supplies(poor) === '1/1' && stateOf(poor).status === 'idle',

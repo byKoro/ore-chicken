@@ -1,4 +1,5 @@
 import { BlockPermutation, ItemStack, system, world, type Block, type Container, type Dimension, type Entity, type Vector3 } from '@minecraft/server'
+import { machines } from '../../core/machines'
 import { machineTime } from '../../core/scheduler/MachineClock'
 import {
     COOP_ID,
@@ -70,21 +71,28 @@ export const resident = (basket: ItemStack): ItemStack => {
     return basket
 }
 
-export const house = (block: Block, index: number, chicken: Housed): void => containerOf(block).setItem(index, resident(basketOf(chicken)))
+export const swapItem = (block: Block, slot: number, item?: ItemStack): void => {
+    containerOf(block).setItem(slot, item)
+    machines.touch(block)
+}
+
+export const house = (block: Block, index: number, chicken: Housed): void => swapItem(block, index, resident(basketOf(chicken)))
 
 const definitionOf = ({ typeId }: Block): CoopDefinition => (typeId === EXPANDED_COOP_ID ? EXPANDED_COOP : COOP)
 
 export const coopStateOf = (block: Block): CoopState =>
     decodeCoopState(block.getComponent('minecraft:dynamic_properties')?.get(COOP_STATE_PROPERTY_ID), definitionOf(block).slots.chickens.length)
 
-export const setCoopState = (block: Block, state: CoopState): void =>
+export const setCoopState = (block: Block, state: CoopState): void => {
     block.getComponent('minecraft:dynamic_properties')?.set(COOP_STATE_PROPERTY_ID, encodeCoopState(state))
+    machines.touch(block)
+}
 
 export const slotsOf = (block: Block): readonly CoopSlot[] => coopStateOf(block).slots
 
 export const setSlot = (block: Block, index: number, change: Partial<CoopSlot>): void => {
     const state = coopStateOf(block)
-    setCoopState(block, { ...state, slots: state.slots.map((slot, at) => (at === index ? { ...slot, ...change } : slot)) })
+    setCoopState(block, { ...state, at: machineTime(), slots: state.slots.map((slot, at) => (at === index ? { ...slot, ...change } : slot)) })
 }
 
 export const layNow = (block: Block, index = 0): void => {

@@ -27,6 +27,7 @@ import { arriveTicks, attractsIn, catchUp, feedSeed, FIRST_REST_TICKS, LAY_REST_
 import type { NestState } from './types'
 
 const IDLE_WAIT = 20
+const VACANT_WAIT = 100
 const TRIES_BEFORE_SEAT = 30
 const TRIP_WAIT = 10
 const RECHECK_TICKS = 100
@@ -93,6 +94,10 @@ const drop = (dimension: Dimension, location: Vector3, typeId: string, amount: n
 
 export class Nests {
     private readonly queue = new WakeQueue<NestEntry>()
+
+    get size(): number {
+        return this.queue.size
+    }
 
     learn(block: Block): void {
         if (NESTS_BY_BLOCK.has(block.typeId)) this.entryOf(block)
@@ -180,8 +185,8 @@ export class Nests {
         else if (!item || !CHICKEN_BY_BASKET.has(item)) this.collect(nest, player)
     }
 
-    tick(): void {
-        this.queue.takeDue(system.currentTick).forEach(([key, entry]) => this.wake(key, entry))
+    tick(tick = system.currentTick): void {
+        this.queue.takeDue(tick).forEach(([key, entry]) => this.wake(key, entry))
     }
 
     private nestAsleepOn(chicken: Entity): Nest | undefined {
@@ -204,6 +209,7 @@ export class Nests {
         const state = nest.loadState()
         if (state.dueAt === undefined || state.dueAt <= machineTime()) return
         nest.saveState({ ...state, dueAt: feedSeed(state.dueAt) })
+        this.touch(block)
         consumeHeldItem(player)
         block.dimension.playSound('item.bone_meal.use', seat)
         showNestSign(player, nest)
@@ -265,8 +271,16 @@ export class Nests {
             return
         }
         const state = nest.loadState()
-        nest.saveState(state.residentId ? this.run(entry, nest, state.residentId, state) : this.expect(entry, nest, state))
-        this.queue.schedule(key, entry.commute ? TRIP_WAIT : IDLE_WAIT)
+        const next = state.residentId ? this.run(entry, nest, state.residentId, state) : this.expect(entry, nest, state)
+        nest.saveState(next)
+        this.queue.schedule(key, this.waitAfter(entry, nest, next))
+    }
+
+    private waitAfter({ commute }: NestEntry, { definition, block }: Nest, { residentId, dueAt }: NestState): number {
+        if (commute) return TRIP_WAIT
+        if (residentId) return IDLE_WAIT
+        if (!attractsIn(definition, block.dimension.id)) return VACANT_WAIT
+        return dueAt === undefined ? IDLE_WAIT : Math.min(VACANT_WAIT, Math.max(IDLE_WAIT, dueAt - machineTime()))
     }
 
     private run(entry: NestEntry, nest: Nest, residentId: string, state: NestState): NestState {

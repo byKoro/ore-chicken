@@ -14,7 +14,7 @@ import {
 import { COOP } from '../coop'
 import { BREEDING_CHAMBER, HATCHER, INCUBATOR, machineTime, machines } from '../machines'
 import { reset, type CoopContext } from './SelfTestCoopContext'
-import { amountAt, containerOf, setState, stateOf, typeAt } from './SelfTestHatcherRig'
+import { amountAt, containerOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 import { basketWith, census, censusText, clearDrops, describe, itemAt, placeFacing, put, roomSuite, set, stack, until } from './SelfTestFlowRig'
 import { eggsOf, house, layNow, setSlot, settle, slotsOf } from './SelfTestCoopRig'
 
@@ -122,7 +122,7 @@ const checkFullChest = async (context: CoopContext): Promise<void> => {
 }
 
 const checkDoubleChest = async (context: CoopContext): Promise<void> => {
-    const { report, room, arena } = context
+    const { report, room, arena, player } = context
     const source = hatcher(room.block(2, 4))
     const near = room.block(3, 4)
     const far = room.block(4, 4)
@@ -135,7 +135,7 @@ const checkDoubleChest = async (context: CoopContext): Promise<void> => {
     }
     const container = containerOf(near)
     for (let slot = 0; slot < 27; slot++) container.setItem(slot, stack(DIRT, 64))
-    put(source, OUT[0], stack(COAL, 9))
+    await withScreens(player, [source], () => put(source, OUT[0], stack(COAL, 9)))
     await system.waitTicks(30)
     report.check(
         'delivery: a double chest is one store of 54 slots',
@@ -145,7 +145,7 @@ const checkDoubleChest = async (context: CoopContext): Promise<void> => {
 }
 
 const checkOrder = async (context: CoopContext): Promise<void> => {
-    const { report, room } = context
+    const { report, room, player } = context
     const source = hatcher(room.block(2, 4))
     const north = set(room.block(2, 3), CHEST)
     const east = set(room.block(3, 4), BARREL)
@@ -153,7 +153,7 @@ const checkOrder = async (context: CoopContext): Promise<void> => {
     await system.waitTicks(30)
     report.check('delivery: the order of faces is stable, north before east', countIn(north, COAL) === 3 && countIn(east, COAL) === 0, `north ${countIn(north, COAL)}, east ${countIn(east, COAL)}`)
     const behind = hatcher(room.block(2, 5))
-    put(source, OUT[1], stack(EGG, 2))
+    await withScreens(player, [source], () => put(source, OUT[1], stack(EGG, 2)))
     await system.waitTicks(20)
     report.check(
         'delivery: a machine that takes the item comes before a chest',
@@ -288,8 +288,10 @@ const checkLine = async (context: CoopContext): Promise<void> => {
         born && housed && chick.includes(' chick ') && adult.includes(' adult '),
         `chick ${chick}; adult ${adult}`,
     )
-    put(incubator, grown)
-    put(chamber, outputs[0], basketWith('copper', { baby: true, nameTag: 'Penny', oxidation: 2, waxed: true }))
+    await withScreens(context.player, [incubator, chamber], () => {
+        put(incubator, grown)
+        put(chamber, outputs[0], basketWith('copper', { baby: true, nameTag: 'Penny', oxidation: 2, waxed: true }))
+    })
     await until(() => typeAt(incubator, INCUBATOR.slots.input) === filledBasketId('copper'), 60)
     await until(() => stateOf(incubator).status === 'working', 60)
     setState(incubator, { progress: INCUBATOR.cycleTicks - 20, updatedAt: machineTime() })

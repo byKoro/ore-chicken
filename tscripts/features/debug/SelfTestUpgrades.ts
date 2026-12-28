@@ -19,7 +19,7 @@ import {
 import { type CoopContext } from './SelfTestCoopContext'
 import { eggsOf, house, layNow, placeCoop, settle } from './SelfTestCoopRig'
 import { census, censusText, describe, itemAt, put, roomSuite, stack, until } from './SelfTestFlowRig'
-import { ago, fill, INPUT, outputAmount, place, SECOND_UPGRADE, THIRD_UPGRADE, typeAt, UPGRADE } from './SelfTestHatcherRig'
+import { ago, fill, INPUT, outputAmount, place, SECOND_UPGRADE, THIRD_UPGRADE, typeAt, UPGRADE, withScreens } from './SelfTestHatcherRig'
 import { upgradeRuleChecks } from './SelfTestUpgradeRules'
 
 const COAL = 'minecraft:coal'
@@ -28,7 +28,7 @@ const NO_CHANCE = 0.999
 const coalPerEgg = ORE_CHICKENS_BY_ID.get('oc:coal_chicken')?.product.amount ?? 0
 
 const checkSpeed = async (context: CoopContext): Promise<void> => {
-    const { report, room } = context
+    const { report, room, player } = context
     await standBy(context)
     const hatchers = [1, 2, 3].map((level) => {
         const block = room.block(2 * level - 1, 2)
@@ -49,10 +49,12 @@ const checkSpeed = async (context: CoopContext): Promise<void> => {
         rates.every((rate, index) => near(rate, expected[index])),
         `${rates.map((rate) => rate.toFixed(3)).join(' ')} for ${expected.join(' ')}`,
     )
-    ;[UPGRADE, SECOND_UPGRADE, THIRD_UPGRADE].forEach((slot) => put(room.block(5, 2), slot, upgradeStack('speed', 3)))
+    const last = room.block(5, 2)
+    const slots = [UPGRADE, SECOND_UPGRADE, THIRD_UPGRADE]
+    await withScreens(player, [last], () => slots.forEach((slot) => put(last, slot, upgradeStack('speed', 3))))
     const [fastest] = await ratesOf([hatchers[2]])
     report.check('upgrades: three speed III in the hatcher take a tenth of the time', near(fastest, 10), fastest.toFixed(3))
-    ;[UPGRADE, SECOND_UPGRADE, THIRD_UPGRADE].forEach((slot) => put(room.block(5, 2), slot))
+    await withScreens(player, [last], () => slots.forEach((slot) => put(last, slot)))
     const [after] = await ratesOf([hatchers[2]])
     report.check('upgrades: an upgrade taken out stops counting', near(after, 1), after.toFixed(3))
 }

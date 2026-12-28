@@ -2,7 +2,7 @@ import { GameMode, ItemStack, system, world, type Block, type Entity } from '@mi
 import { filledBasketId, ENTITY_PROPERTY_IDS, gaugeId, INCUBATOR_ID, INCUBATOR_VISUAL_ID, ITEM_IDS, MACHINE_STATE_IDS, nestChickenId, nestChickId } from '../../shared/identifiers'
 import { INCUBATOR, machineTime } from '../machines'
 import type { CoopContext } from './SelfTestCoopContext'
-import { containerOf, propertiesOf, setState, stateOf, typeAt } from './SelfTestHatcherRig'
+import { containerOf, propertiesOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 import { withTestHand } from './SelfTestHand'
 import { basketWith, census, censusText, clearDrops, describe, itemAt, placeFacing, put, roomSuite, stack, until } from './SelfTestFlowRig'
@@ -109,17 +109,19 @@ const checkNoBasket = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const block = place(room.block(2, 3))
     await near(context, block)
-    put(block, INPUT, basketWith('stone', { baby: true }))
-    await system.waitTicks(40)
-    const waiting = stateOf(block)
-    const pictured = typeAt(block, PICTURE)
-    put(block, BASKETS, stack(ITEM_IDS.basket))
-    const started = await working(block)
-    report.check(
-        'incubator: without an empty basket the chick waits and the adult is already shown, with one it starts',
-        waiting.status === 'idle' && waiting.progress === 0 && pictured === nestChickenId('stone') && started,
-        `${waiting.status} ${waiting.progress}, ${pictured}, started ${String(started)}`,
-    )
+    await withScreens(context.player, [block], async () => {
+        put(block, INPUT, basketWith('stone', { baby: true }))
+        await system.waitTicks(40)
+        const waiting = stateOf(block)
+        const pictured = typeAt(block, PICTURE)
+        put(block, BASKETS, stack(ITEM_IDS.basket))
+        const started = await working(block)
+        report.check(
+            'incubator: without an empty basket the chick waits and the adult is already shown, with one it starts',
+            waiting.status === 'idle' && waiting.progress === 0 && pictured === nestChickenId('stone') && started,
+            `${waiting.status} ${waiting.progress}, ${pictured}, started ${String(started)}`,
+        )
+    })
 }
 
 const checkOlder = async (context: CoopContext): Promise<void> => {
@@ -142,28 +144,30 @@ const checkOwnProgress = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const block = place(room.block(2, 3))
     const chick = (): ReturnType<typeof basketWith> => basketWith('stone', { baby: true })
-    load(block, chick())
-    await working(block)
-    advance(block, 600)
-    await system.waitTicks(30)
-    const kept = stateOf(block).progress
-    put(block, INPUT, chick())
-    await system.waitTicks(30)
-    const swapped = stateOf(block).progress
-    advance(block, 600)
-    await system.waitTicks(30)
-    const basket = itemAt(block, INPUT)
-    put(block, INPUT)
-    await system.waitTicks(30)
-    const empty = stateOf(block)
-    put(block, INPUT, basket)
-    await system.waitTicks(30)
-    const back = stateOf(block).progress
-    report.check(
-        'incubator: the progress belongs to the chick, swapping or taking it out restarts',
-        kept >= 600 && swapped < 100 && empty.status === 'idle' && empty.progress === 0 && back < 100,
-        `kept ${kept}, after a swap ${swapped}, empty ${empty.progress}, put back ${back}`,
-    )
+    await withScreens(context.player, [block], async () => {
+        load(block, chick())
+        await working(block)
+        advance(block, 600)
+        await system.waitTicks(30)
+        const kept = stateOf(block).progress
+        put(block, INPUT, chick())
+        await system.waitTicks(30)
+        const swapped = stateOf(block).progress
+        advance(block, 600)
+        await system.waitTicks(30)
+        const basket = itemAt(block, INPUT)
+        put(block, INPUT)
+        await system.waitTicks(30)
+        const empty = stateOf(block)
+        put(block, INPUT, basket)
+        await system.waitTicks(30)
+        const back = stateOf(block).progress
+        report.check(
+            'incubator: the progress belongs to the chick, swapping or taking it out restarts',
+            kept >= 600 && swapped < 100 && empty.status === 'idle' && empty.progress === 0 && back < 100,
+            `kept ${kept}, after a swap ${swapped}, empty ${empty.progress}, put back ${back}`,
+        )
+    })
 }
 
 const checkFull = async (context: CoopContext): Promise<void> => {
@@ -171,18 +175,20 @@ const checkFull = async (context: CoopContext): Promise<void> => {
     const block = place(room.block(2, 3))
     put(block, OUTPUT, stack(DIRT, 64))
     load(block, basketWith('stone', { baby: true, nameTag: 'Queue' }))
-    await working(block)
-    advance(block, 20)
-    await system.waitTicks(80)
-    const status = stateOf(block).status
-    const waiting = describe(itemAt(block, INPUT))
-    put(block, OUTPUT)
-    await until(() => typeAt(block, OUTPUT) === filledBasketId('stone'), 40)
-    report.check(
-        'incubator: with the output taken the chick waits, and moves as soon as there is room',
-        status === 'full' && waiting.includes('Queue chick') && describe(itemAt(block, OUTPUT)).includes('Queue adult') && typeAt(block, INPUT) === 'empty',
-        `status ${status}, waiting ${waiting}, then ${describe(itemAt(block, OUTPUT))}`,
-    )
+    await withScreens(context.player, [block], async () => {
+        await working(block)
+        advance(block, 20)
+        await system.waitTicks(80)
+        const status = stateOf(block).status
+        const waiting = describe(itemAt(block, INPUT))
+        put(block, OUTPUT)
+        await until(() => typeAt(block, OUTPUT) === filledBasketId('stone'), 40)
+        report.check(
+            'incubator: with the output taken the chick waits, and moves as soon as there is room',
+            status === 'full' && waiting.includes('Queue chick') && describe(itemAt(block, OUTPUT)).includes('Queue adult') && typeAt(block, INPUT) === 'empty',
+            `status ${status}, waiting ${waiting}, then ${describe(itemAt(block, OUTPUT))}`,
+        )
+    })
 }
 
 const checkPlayerPath = async (context: CoopContext): Promise<void> => {

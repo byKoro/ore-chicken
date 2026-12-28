@@ -7,11 +7,13 @@ export interface MachineContext {
     readonly tick: number
     readonly now: number
     readonly playerNear: boolean
+    readonly watched: boolean
 }
 
 export interface MachineRun {
     readonly wakeIn: number
     readonly progress: number
+    readonly waitsForRoom?: boolean
 }
 
 export interface MachineKind {

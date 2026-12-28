@@ -1,5 +1,5 @@
 import { ListBlockVolume, system, type Block, type Dimension, type Entity, type Vector3 } from '@minecraft/server'
-import type { Machine, MachineContext } from '../../core/machines'
+import type { Machine } from '../../core/machines'
 import { blockAt } from '../../shared/blocks'
 import { COOP_MARKER_ID, ENTITY_PROPERTY_IDS, MARKER_FACES, markerLookEvent, NAMESPACE } from '../../shared/identifiers'
 import { markedLookOf, ORE_CHICKENS_BY_ID, type OreChicken } from '../chickens'
@@ -14,7 +14,7 @@ interface Marker {
 type Target = Pick<Marker, 'cell' | 'look'>
 type Markers = Map<string, Marker>
 
-const CHECK_TICKS = 20
+const MARKED_WAIT = 20
 const BREAK_LOOK = 0
 const RING_CELLS = 8
 const UNBREAKABLE = new Set(['bedrock', 'barrier', 'end_portal_frame', 'reinforced_deepslate'].map((name) => `minecraft:${name}`))
@@ -34,7 +34,6 @@ const FALLING = new Set(['minecraft:sand'])
 const FAVOURITES = new Set([...ORE_CHICKENS_BY_ID.values()].flatMap(({ favouriteBlocks }) => favouriteBlocks))
 
 const markersByCoop = new Map<string, Markers>()
-const checkedAt = new Map<string, number>()
 const rings = new Map<string, ListBlockVolume>()
 
 const RING = [-1, 0, 1].flatMap((x) => [-1, 0, 1].map((z) => ({ x, z }))).filter(({ x, z }) => x !== 0 || z !== 0)
@@ -133,34 +132,33 @@ const hideTouchingFaces = (markers: Markers): void =>
 
 export const markGround = (
     machine: Machine,
-    { key, tick }: MachineContext,
+    key: string,
     residents: readonly (OreChicken | undefined)[],
     hasGround: (species: OreChicken) => boolean,
-): void => {
+): number => {
     const markers: Markers = markersByCoop.get(key) ?? new Map()
     const housed = [...new Set(residents.flatMap((species) => species ?? []))]
     const gone = [...markers.keys()].filter((kind) => !housed.some((species) => species.kind === kind))
     gone.forEach((kind) => discard(markers, kind))
-    if (tick < (checkedAt.get(key) ?? 0)) return
-    checkedAt.set(key, tick + CHECK_TICKS)
-    if (markers.size === 0 && housed.every(hasGround)) return
+    if (markers.size === 0 && housed.every(hasGround)) return Infinity
     markersByCoop.set(key, markers)
     const cells = groundAround(machine)
-    if (cells.length < RING_CELLS) return
+    if (cells.length < RING_CELLS) return MARKED_WAIT
     housed.forEach((species) => {
         const { kind } = species
         const target = targetFor(cells, housed, species, markers.get(kind))
         if (target) show(machine.block, markers, kind, target)
         else discard(markers, kind)
     })
-    if (markers.size > 0) system.run(() => hideTouchingFaces(markers))
+    if (markers.size === 0) return Infinity
+    system.run(() => hideTouchingFaces(markers))
+    return MARKED_WAIT
 }
 
 export const forgetMarkers = (key: string): void => {
     const markers = markersByCoop.get(key)
     if (markers) [...markers.keys()].forEach((kind) => discard(markers, kind))
     markersByCoop.delete(key)
-    checkedAt.delete(key)
     rings.delete(key)
 }
 

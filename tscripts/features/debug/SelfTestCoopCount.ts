@@ -20,6 +20,7 @@ import {
     seekNow,
     setSlot,
     slotType,
+    swapItem,
     type Housed,
 } from './SelfTestCoopRig'
 import { machineTime } from '../../core/scheduler/MachineClock'
@@ -149,7 +150,7 @@ export const checkCounting = async ({ report, player, arena }: CoopContext): Pro
             SLOTS.forEach((slot) => {
                 if (slotType(block, slot) !== 'empty') return
                 const caught = pocket.pop()
-                if (caught) containerOf(block).setItem(slot, resident(caught))
+                if (caught) swapItem(block, slot, resident(caught))
                 else house(block, slot, register(newChicken()))
             })
         })

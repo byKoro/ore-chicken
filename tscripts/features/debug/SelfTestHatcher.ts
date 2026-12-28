@@ -21,6 +21,7 @@ import {
     UPGRADE,
     entitiesIn,
     waitFor,
+    withScreens,
 } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 import { CELL_COUNT, type SelfTestArena } from './SelfTestArena'
@@ -92,7 +93,7 @@ const timeOneEgg = async (context: SelfTestContext): Promise<number> => {
     await reset(context.arena)
     const block = place(context.arena.cell(0))
     await system.waitTicks(30)
-    fill(block, INPUT, COAL_EGG)
+    await withScreens(context.player, [block], () => fill(block, INPUT, COAL_EGG))
     return waitFor(() => outputAmount(block, COAL) > 0, 400)
 }
 
@@ -222,7 +223,7 @@ const checkForeign = async (context: SelfTestContext): Promise<void> => {
         )
         slotsOf(inventory).forEach((slot) => inventory.setItem(slot, new ItemStack(STONE, 64)))
         clearItems(arena, block.center())
-        fill(block, INPUT, DIRT, 2)
+        await withScreens(player, [block], () => fill(block, INPUT, DIRT, 2))
         await system.waitTicks(30)
         const dropped = itemsNear(arena, block.center(), DIRT)
         report.check('hatcher: with no room in the inventory the item drops above', typeAt(block, INPUT) === 'empty' && dropped === 2, `${dropped} dirt on the ground`)

@@ -35,6 +35,11 @@ const isViewing = (playerId: string, { dimension, location }: Block): boolean =>
 
 const isViewed = (block: Block): boolean => [...(viewers.get(keyOf(block)) ?? [])].some((playerId) => isViewing(playerId, block))
 
+export const isTopViewed = (coop: Block): boolean => {
+    const top = viewers.size > 0 ? topOf(coop) : undefined
+    return top !== undefined && isViewed(top)
+}
+
 const containerOf = (block: Block): Container | undefined => block.getComponent('minecraft:inventory')?.container
 
 const moveContents = (from: Block, to: Block): void => {

@@ -6,7 +6,7 @@ import { COOP, EXPANDED_COOP } from '../coop'
 import { BREEDING_CHAMBER, HATCHER, INCUBATOR, machineTime } from '../machines'
 import type { CoopContext } from './SelfTestCoopContext'
 import { clearDrops, itemAt, placeFacing, put, roomSuite, set, stack } from './SelfTestFlowRig'
-import { containerOf, setState, stateOf, typeAt } from './SelfTestHatcherRig'
+import { containerOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 
 interface GaugedMachine {
     readonly id: string
@@ -67,28 +67,30 @@ const checkLevels = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const block = placeFacing(room.block(4, 4), HATCHER_ID)
     await near(context, block)
-    put(block, HATCHER.slots.input, stack(mineralEggId('coal'), 64))
-    await system.waitTicks(30)
-    setState(block, { status: 'working', progress: HATCHER.cycleTicks * 0.6, updatedAt: machineTime() })
-    await system.waitTicks(12)
-    const middle = typeAt(block, ARROW.slot)
-    const { progress } = stateOf(block)
-    const arrow = gaugeId('arrow', Math.floor((progress / HATCHER.cycleTicks) * (GAUGE_STEPS.arrow - 1)))
-    report.check('gauges: the arrow follows the work', middle === arrow, `${middle}, wanted ${arrow}`)
+    await withScreens(context.player, [block], async () => {
+        put(block, HATCHER.slots.input, stack(mineralEggId('coal'), 64))
+        await system.waitTicks(30)
+        setState(block, { status: 'working', progress: HATCHER.cycleTicks * 0.6, updatedAt: machineTime() })
+        await system.waitTicks(12)
+        const middle = typeAt(block, ARROW.slot)
+        const { progress } = stateOf(block)
+        const arrow = gaugeId('arrow', Math.floor((progress / HATCHER.cycleTicks) * (GAUGE_STEPS.arrow - 1)))
+        report.check('gauges: the arrow follows the work', middle === arrow, `${middle}, wanted ${arrow}`)
 
-    put(block, TOP_UPGRADE_SLOT, stack(gaugeId('heart', 0)))
-    await system.waitTicks(30)
-    report.check(
-        'gauges: a gauge left in an upgrade slot vanishes',
-        typeAt(block, TOP_UPGRADE_SLOT) === 'empty' && gaugesHeld(context) === 0 && gaugesNear(block) === 0,
-        `${typeAt(block, TOP_UPGRADE_SLOT)}, ${gaugesHeld(context)} held, ${gaugesNear(block)} dropped`,
-    )
+        put(block, TOP_UPGRADE_SLOT, stack(gaugeId('heart', 0)))
+        await system.waitTicks(30)
+        report.check(
+            'gauges: a gauge left in an upgrade slot vanishes',
+            typeAt(block, TOP_UPGRADE_SLOT) === 'empty' && gaugesHeld(context) === 0 && gaugesNear(block) === 0,
+            `${typeAt(block, TOP_UPGRADE_SLOT)}, ${gaugesHeld(context)} held, ${gaugesNear(block)} dropped`,
+        )
 
-    put(block, ARROW.slot, stack(DIRT, 7))
-    await system.waitTicks(30)
-    const inventory = context.player.getComponent('minecraft:inventory')?.container
-    const returned = Array.from({ length: inventory?.size ?? 0 }, (_, slot) => inventory?.getItem(slot)).reduce((total, item) => total + (item?.typeId === DIRT ? item.amount : 0), 0)
-    report.check('gauges: an item left on a gauge goes back to the player', returned === 7 && isGaugeId(typeAt(block, ARROW.slot)) && gaugesHeld(context) === 0, `${returned} dirt, ${typeAt(block, ARROW.slot)}`)
+        put(block, ARROW.slot, stack(DIRT, 7))
+        await system.waitTicks(30)
+        const inventory = context.player.getComponent('minecraft:inventory')?.container
+        const returned = Array.from({ length: inventory?.size ?? 0 }, (_, slot) => inventory?.getItem(slot)).reduce((total, item) => total + (item?.typeId === DIRT ? item.amount : 0), 0)
+        report.check('gauges: an item left on a gauge goes back to the player', returned === 7 && isGaugeId(typeAt(block, ARROW.slot)) && gaugesHeld(context) === 0, `${returned} dirt, ${typeAt(block, ARROW.slot)}`)
+    })
 }
 
 const checkNeighbours = async (context: CoopContext): Promise<void> => {

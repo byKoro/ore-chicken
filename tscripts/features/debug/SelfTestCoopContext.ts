@@ -1,5 +1,5 @@
 import { system, type Block, type ItemStack } from '@minecraft/server'
-import { containerOf } from './SelfTestCoopRig'
+import { swapItem } from './SelfTestCoopRig'
 import type { NestRoom } from './SelfTestNestRig'
 import type { SelfTestContext } from './types'
 
@@ -15,4 +15,4 @@ export const reset = async ({ room, player }: CoopContext): Promise<void> => {
     await system.waitTicks(5)
 }
 
-export const fill = (block: Block, slot: number, item: ItemStack): void => containerOf(block).setItem(slot, item)
+export const fill = (block: Block, slot: number, item: ItemStack): void => swapItem(block, slot, item)

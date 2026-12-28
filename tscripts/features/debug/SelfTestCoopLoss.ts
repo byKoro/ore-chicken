@@ -6,7 +6,7 @@ import { convertChicken, encodeChickenState, readChickenState, spawnOreChicken }
 import { coops } from '../coop'
 import { freshState } from './SelfTestChecks'
 import { reset, type CoopContext } from './SelfTestCoopContext'
-import { chickenNamed, chickensNear, containerOf, enter, favouriteOf, homeOf, house, isEmpty, isLoose, isVacant, leave, nameIn, placeCoop, placesOf, resident, seekNow, settle, slotsOf, slotType, spawnLoose, timesFound } from './SelfTestCoopRig'
+import { chickenNamed, chickensNear, enter, favouriteOf, homeOf, house, isEmpty, isLoose, isVacant, leave, nameIn, placeCoop, placesOf, resident, seekNow, settle, slotsOf, slotType, spawnLoose, swapItem, timesFound } from './SelfTestCoopRig'
 import { waitFor } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 import { withTestHand } from './SelfTestHand'
@@ -158,7 +158,7 @@ export const checkSavedGenes = async (context: CoopContext): Promise<void> => {
     await reset(context)
     const block = placeCoop(room.block(2, 3))
     const states = [false, true].map((baby) => freshState({ baby, nameTag: baby ? 'Young' : 'Old', oxidation: 2, waxed: true }))
-    states.forEach((state, slot) => containerOf(block).setItem(slot, resident(basketWithGenes('copper', state))))
+    states.forEach((state, slot) => swapItem(block, slot, resident(basketWithGenes('copper', state))))
     await settle(block, 0, 1)
     await system.waitTicks(20)
     arena.dimension.runCommand(`setblock ${block.x} ${block.y} ${block.z} air destroy`)
@@ -257,7 +257,7 @@ export const checkUnload = async (context: CoopContext): Promise<void> => {
             `in after ${walker.ticks} and ${walker.ticks + young.ticks} ticks, grows at ${String(grownAt)} and ${String(after)}${lost ? `, outside: ${whereIs(block, lost)}` : ''}`,
         )
 
-        ;[0, 1].forEach((slot) => block.getComponent('minecraft:inventory')?.container?.setItem(slot))
+        ;[0, 1].forEach((slot) => swapItem(block, slot))
         await system.waitTicks(30)
         saveOldWalk(block, 'Veteran')
         await system.waitTicks(2)

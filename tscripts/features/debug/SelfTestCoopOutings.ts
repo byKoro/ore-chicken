@@ -35,6 +35,7 @@ import {
     slotsOf,
     slotType,
     spawnLoose,
+    swapItem,
     timesFound,
 } from './SelfTestCoopRig'
 import { waitFor } from './SelfTestHatcherRig'
@@ -231,7 +232,7 @@ export const checkNoFixedHome = async (context: CoopContext): Promise<void> => {
     seekNow(first)
     await system.waitTicks(NO_ROOM_TICKS)
     const waits = first.isValid && timesFound([block], 'First') === 1 && [0, 1].map((slot) => nameIn(block, slot)).sort().join() === 'Second,Third'
-    containerOf(block).setItem(1)
+    swapItem(block, 1)
     const { place, ticks } = await enter([block], 'First', 600)
     report.check('coop: without room she stays free, and goes in when a place opens', waits && place?.index === 1, `free for ${NO_ROOM_TICKS} ticks ${waits}, in slot ${String(place?.index)} ${ticks} ticks after it opened`)
 }

@@ -1,4 +1,4 @@
-import { ItemStack, type Block, type Entity, type Vector3 } from '@minecraft/server'
+import { ItemStack, system, type Block, type Entity, type Vector3 } from '@minecraft/server'
 import { Machine, machines, type Gauge, type MachineContext, type MachineKind, type MachineRun, type MachineStatus } from '../../core/machines'
 import { blockAt, blockKey } from '../../shared/blocks'
 import { isAlive } from '../../shared/entity'
@@ -15,7 +15,7 @@ import { Commute, ORE_CHICKENS_BY_ID, readChickenState, spawnOreChicken, STATUE_
 import { readUpgrades, type UpgradeEffects } from '../upgrades'
 import { COOP, EXPANDED_COOP } from './catalog'
 import { freeTop, settleCoop } from './CoopExpansion'
-import { holderOf } from './CoopHalves'
+import { holderOf, isTopViewed } from './CoopHalves'
 import { forgetMarkers, hasFavourite, markGround } from './CoopMarkers'
 import { freeDroppedResidents, isSettled, residentIn, sendOut, settle, settleEntity, showNest, unsettle, type Resident } from './CoopNests'
 import { addOutput, roomFor } from './CoopOutputs'
@@ -23,9 +23,11 @@ import { coopRate, drawChickStay, drawEgg, drawStay, growthEnd, isAway, laidEggs
 import { decodeCoopState, encodeCoopState } from './CoopStateCodec'
 import type { CoopDefinition, CoopSlot, CoopState, Sky } from './types'
 
-const IDLE_WAIT = 20
+const LONGEST_WAIT = 100
+const WATCHED_WAIT = 20
 const SHORT_WAIT = 2
-const SKY_TICKS = 100
+const SKY_SETTLE_TICKS = 10
+const SKY_SPREAD_TICKS = 20
 const DOOR_REACH = 2.5
 const PECK_ANIMATION = 'animation.oc_chicken.peck'
 
@@ -44,15 +46,17 @@ interface Visit {
     readonly sky: Sky
     readonly away: boolean
     readonly worked: number
+    readonly wasLaying: boolean
     readonly effects: UpgradeEffects
     readonly rate: number
 }
 
 const SPECIES: ReadonlyMap<ChickenKind | undefined, OreChicken> = new Map([...ORE_CHICKENS_BY_ID.values()].map((species) => [species.kind, species]))
 
-const askedSkyAt = new Map<string, number>()
+const skyKnownFrom = new Map<string, number>()
+const layingSlots = new Map<string, readonly boolean[]>()
 
-const VACANT: SlotRun = { slot: {}, wait: IDLE_WAIT }
+const VACANT: SlotRun = { slot: {}, wait: LONGEST_WAIT }
 
 const keyOf = ({ dimension, location }: Block): string => blockKey(dimension.id, location)
 
@@ -113,7 +117,7 @@ export class Coop implements MachineKind {
     }
 
     run(machine: Machine, context: MachineContext, visual: Entity | undefined): MachineRun {
-        const { now } = context
+        const { key, now } = context
         const { chickens, upgrades, nests } = this.definition.slots
         const sky = this.skyOver(context, visual)
         const state = this.loadState(machine)
@@ -123,19 +127,24 @@ export class Coop implements MachineKind {
         const effects = readUpgrades(machine, upgrades, this.definition.upgrades)
         const rate = coopRate(effects.speed)
         const worked = workedSince(state, now, effects.simulator > 0)
-        const hasGround = groundReader(machine, context.key)
+        const hasGround = groundReader(machine, key)
+        const laying = layingSlots.get(key)
         const runs = chickens.map((index, position) => {
-            const visit: Visit = { machine, index, hasGround, visual, now, sky, away, worked, effects, rate }
+            const visit: Visit = { machine, index, hasGround, visual, now, sky, away, worked, wasLaying: laying?.[position] ?? true, effects, rate }
             return this.house(visit, state.slots[position])
         })
 
         const slots = runs.map(({ slot }) => slot)
         saveState(machine, { slots, at: now, rate })
+        const canLay = sky === 'fair' || effects.simulator > 0
+        layingSlots.set(key, runs.map(({ status }) => canLay && status === 'working'))
         slots.forEach(({ kind, grownAt }, position) => showNest(machine, nests[position], kind && { kind, baby: grownAt !== undefined }))
         this.showVacancy(visual, slots.some(({ kind }) => kind === undefined))
-        markGround(machine, context, slots.map(({ kind }) => SPECIES.get(kind)), hasGround)
-        machine.setStatus(runs.some(({ status }) => status === 'full') ? 'full' : runs.some(({ status }) => status === 'working') ? 'working' : 'idle')
-        return { wakeIn: Math.min(...runs.map(({ wait }) => wait)), progress: 0 }
+        const markWait = markGround(machine, key, slots.map(({ kind }) => SPECIES.get(kind)), hasGround)
+        const isFull = runs.some(({ status }) => status === 'full')
+        machine.setStatus(isFull ? 'full' : runs.some(({ status }) => status === 'working') ? 'working' : 'idle')
+        const watchWait = context.watched || isTopViewed(machine.block) ? WATCHED_WAIT : LONGEST_WAIT
+        return { wakeIn: Math.min(watchWait, markWait, ...runs.map(({ wait }) => wait)), progress: 0, waitsForRoom: isFull }
     }
 
     holder(block: Block): Block {
@@ -169,7 +178,8 @@ export class Coop implements MachineKind {
 
     forgotten(key: string): void {
         forgetMarkers(key)
-        askedSkyAt.delete(key)
+        skyKnownFrom.delete(key)
+        layingSlots.delete(key)
     }
 
     placed(block: Block): void {
@@ -198,13 +208,10 @@ export class Coop implements MachineKind {
 
     private skyOver({ key, tick }: MachineContext, visual: Entity | undefined): Sky | undefined {
         if (!visual) return undefined
-        const askedAt = askedSkyAt.get(key)
-        const sky: Sky = visual.getProperty(ENTITY_PROPERTY_IDS.fair) === true ? 'fair' : 'foul'
-        if (askedAt === undefined || tick >= askedAt + SKY_TICKS) {
-            visual.triggerEvent(ENTITY_EVENT_IDS.checkSky)
-            askedSkyAt.set(key, tick)
-        }
-        return askedAt === undefined ? undefined : sky
+        const knownFrom = skyKnownFrom.get(key) ?? tick + SKY_SETTLE_TICKS
+        skyKnownFrom.set(key, knownFrom)
+        if (tick < knownFrom) return undefined
+        return visual.getProperty(ENTITY_PROPERTY_IDS.fair) === true ? 'fair' : 'foul'
     }
 
     private showVacancy(visual: Entity | undefined, vacant: boolean): void {
@@ -212,7 +219,7 @@ export class Coop implements MachineKind {
     }
 
     private house(visit: Visit, slot: CoopSlot): SlotRun {
-        const { machine, index, hasGround, now, sky, away, effects } = visit
+        const { machine, index, hasGround, now, sky, away, worked, wasLaying, effects } = visit
         const item = machine.item(index)
         const resident = residentIn(item)
         if (!item || !resident || resident.state.oxidation >= STATUE_OXIDATION) {
@@ -230,12 +237,16 @@ export class Coop implements MachineKind {
         if (grownAt !== undefined) return this.raise(visit, resident, grownAt, known.leaveAt)
 
         const { eggIn = drawEgg(), leaveAt = now + drawStay() } = known
-        const laying: CoopSlot = { kind, eggIn, leaveAt }
+        const grounded = hasGround(species)
+        const left = grounded && known.kind !== undefined && (away || wasLaying) ? eggIn - worked : eggIn
+        const laying: CoopSlot = { kind, eggIn: Math.max(0, left), leaveAt }
         const simulated = effects.simulator > 0
         const door = simulated ? undefined : this.wayOut(visit, leaveAt)
         if (door) return this.depart(visit, laying, resident, door)
-        if (!hasGround(species) || (!simulated && sky === 'foul' && !away)) return { slot: laying, wait: IDLE_WAIT }
-        return this.lay(visit, laying, species, eggIn)
+        const wait = simulated ? LONGEST_WAIT : this.untilLeaving(visit, leaveAt)
+        if (!grounded || (!simulated && sky === 'foul' && !away)) return { slot: laying, wait }
+        const laid = this.lay(visit, laying, species, left)
+        return { ...laid, wait: Math.min(wait, laid.wait) }
     }
 
     private raise(visit: Visit, resident: Resident, grownAt: number, leaveAt = visit.now + drawChickStay()): SlotRun {
@@ -247,17 +258,22 @@ export class Coop implements MachineKind {
         }
         const growing: CoopSlot = { kind, grownAt, leaveAt }
         const door = this.wayOut(visit, leaveAt)
-        return door ? this.depart(visit, growing, resident, door) : { slot: growing, wait: IDLE_WAIT }
+        return door ? this.depart(visit, growing, resident, door) : { slot: growing, wait: Math.min(grownAt - visit.now, this.untilLeaving(visit, leaveAt)) }
+    }
+
+    private untilLeaving({ now, sky, away }: Visit, leaveAt: number): number {
+        if (sky === 'foul') return LONGEST_WAIT
+        const left = Math.max(leaveAt - now, away ? WATCHED_WAIT : 0)
+        return left > 0 ? left : LONGEST_WAIT
     }
 
     private wayOut({ machine, now, sky, away }: Visit, leaveAt: number): Vector3 | undefined {
         return sky === 'fair' && !away && now >= leaveAt && Commute.isAreaLoaded(machine.block) ? doorOf(machine) : undefined
     }
 
-    private lay({ machine, worked, effects, rate }: Visit, slot: CoopSlot, { kind }: OreChicken, before: number): SlotRun {
+    private lay({ machine, effects, rate }: Visit, slot: CoopSlot, { kind }: OreChicken, left: number): SlotRun {
         const { outputs } = this.definition.slots
         const eggId = mineralEggId(kind)
-        const left = before - worked
         const room = left > 0 ? 0 : roomFor(machine, outputs, eggId)
         const { cycles, eggIn } = layUntil(left, room)
         const laid: CoopSlot = { ...slot, eggIn }
@@ -265,8 +281,8 @@ export class Coop implements MachineKind {
             addOutput(machine, outputs, eggId, Math.min(laidEggs(cycles, effects.production), room))
             machine.dimension.playSound('mob.chicken.plop', machine.block.center())
         }
-        if (eggIn === 0) return { slot: laid, wait: IDLE_WAIT, status: 'full' }
-        return { slot: laid, wait: Math.min(IDLE_WAIT, Math.max(1, Math.ceil(eggIn / rate))), status: 'working' }
+        if (eggIn === 0) return { slot: laid, wait: LONGEST_WAIT, status: 'full' }
+        return { slot: laid, wait: Math.ceil(eggIn / rate), status: 'working' }
     }
 
     private depart({ machine, index, visual }: Visit, slot: CoopSlot, { chickenId, state }: Resident, door: Vector3): SlotRun {
@@ -286,6 +302,12 @@ const kindOf = (block: Block | undefined): Coop | undefined => kinds.find(({ blo
 const canMoveIn = (chicken: Entity): boolean =>
     isAlive(chicken) && !isHoused(chicken) && !isLeashed(chicken) && !isRidden(chicken) && readChickenState(chicken).oxidation < STATUE_OXIDATION
 
+const wakeAfterSky = (block: Block): void => {
+    if (block.isValid) machines.touch(block)
+}
+
+let skyTurn = 0
+
 export const coops = {
     kinds,
 
@@ -302,6 +324,12 @@ export const coops = {
 
     signal(chicken: Entity, eventId: string): void {
         if (eventId === ENTITY_EVENT_IDS.reachedFavourite && chicken.isValid) chicken.playAnimation(PECK_ANIMATION)
+    },
+
+    skyChanged(visual: Entity): void {
+        const block = visual.isValid ? blockAt(visual.dimension, visual.location) : undefined
+        skyTurn = (skyTurn % SKY_SPREAD_TICKS) + 1
+        if (block) system.runTimeout(() => wakeAfterSky(block), skyTurn)
     },
 
     receive(visual: Entity): void {

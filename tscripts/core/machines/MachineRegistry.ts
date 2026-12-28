@@ -2,16 +2,17 @@ import { system, world, type Block, type BlockCustomComponent, type Dimension, t
 import { blockAt, blockKey } from '../../shared/blocks'
 import { machineTime } from '../scheduler/MachineClock'
 import { WakeQueue } from '../scheduler/WakeQueue'
-import { deliver } from './delivery'
+import { deliver, type Delivery } from './delivery'
 import { removeDroppedGauges, showGauges } from './gauges'
 import { Machine } from './Machine'
 import { findOrSpawnVisual, removeVisuals } from './MachineVisual'
-import type { MachineContext, MachineKind } from './MachineKind'
+import type { MachineContext, MachineKind, MachineRun } from './MachineKind'
 
 const NEAR_REACH = 8
+const VIEW_REACH = 16
 const SPREAD = 10
 const DELIVERY_IDLE_TICKS = 100
-const SMOOTH_WAIT = 1
+const NEXT_TICK = 1
 
 interface MachineEntry {
     readonly dimensionId: string
@@ -31,18 +32,26 @@ interface Round {
 }
 
 interface PlayerPosition {
+    readonly id: string
     readonly dimensionId: string
     readonly location: Vector3
 }
 
-const isNear = (players: readonly PlayerPosition[], { dimensionId, location }: MachineEntry): boolean =>
-    players.some(
-        (player) =>
-            player.dimensionId === dimensionId &&
-            Math.hypot(player.location.x - location.x, player.location.y - location.y, player.location.z - location.z) <= NEAR_REACH,
-    )
+const isWithin = (player: PlayerPosition, { dimensionId, location }: MachineEntry, reach: number): boolean =>
+    player.dimensionId === dimensionId &&
+    Math.hypot(player.location.x - location.x, player.location.y - location.y, player.location.z - location.z) <= reach
 
-const isWatched = ({ kind, viewers }: MachineEntry): boolean => viewers.size > 0 && kind.gauges.some(({ smooth }) => smooth)
+const forgetGoneViewers = (entry: MachineEntry, players: readonly PlayerPosition[]): void =>
+    entry.viewers.forEach((viewerId) => {
+        if (!players.some((player) => player.id === viewerId && isWithin(player, entry, VIEW_REACH))) entry.viewers.delete(viewerId)
+    })
+
+const waitAfter = ({ kind, deliverAt }: MachineEntry, context: MachineContext, { wakeIn, waitsForRoom }: MachineRun, outcome: Delivery['outcome'] | undefined): number => {
+    const { tick, playerNear, watched } = context
+    if (playerNear && watched && kind.gauges.some(({ smooth }) => smooth)) return NEXT_TICK
+    if (waitsForRoom && outcome === 'moved') return NEXT_TICK
+    return deliverAt > tick ? Math.min(wakeIn, deliverAt - tick) : wakeIn
+}
 
 const dimensionIn = ({ dimensions }: Round, dimensionId: string): Dimension => {
     const dimension = dimensions.get(dimensionId) ?? world.getDimension(dimensionId)
@@ -51,7 +60,7 @@ const dimensionIn = ({ dimensions }: Round, dimensionId: string): Dimension => {
 }
 
 const playerPositions = (): PlayerPosition[] =>
-    world.getAllPlayers().map(({ dimension, location }) => ({ dimensionId: dimension.id, location }))
+    world.getAllPlayers().map(({ id, dimension, location }) => ({ id, dimensionId: dimension.id, location }))
 
 export class MachineRegistry {
     readonly component: BlockCustomComponent = {
@@ -90,7 +99,7 @@ export class MachineRegistry {
         const entry = this.entryOf(block)
         if (!entry) return
         entry.deliverAt = 0
-        this.queue.schedule(blockKey(block.dimension.id, block.location), 1)
+        this.queue.schedule(blockKey(block.dimension.id, block.location), NEXT_TICK)
     }
 
     opened(block: Block, viewer: Entity | undefined): void {
@@ -106,7 +115,8 @@ export class MachineRegistry {
     remove(block: Block, brokenId: string): void {
         const kind = this.byBlock.get(brokenId)
         if (!kind || this.isSameMachine(kind, block)) return
-        this.queue.delete(blockKey(block.dimension.id, block.location))
+        const key = blockKey(block.dimension.id, block.location)
+        if (this.queue.get(key)?.kind === kind) this.queue.delete(key)
         if (kind.visualId) removeVisuals(block.dimension, kind.visualId, block.bottomCenter())
         removeDroppedGauges(block)
         kind.broken?.(block)
@@ -168,17 +178,20 @@ export class MachineRegistry {
             machine.setVisual(entry.visual !== undefined)
         }
         const { tick, now, players } = round
-        const context: MachineContext = { key, tick, now, playerNear: isNear(players, entry) }
-        const { wakeIn, progress } = kind.run(machine, context, visual)
-        if (context.playerNear) showGauges(machine, kind.gauges, progress)
-        this.queue.schedule(key, context.playerNear && isWatched(entry) ? SMOOTH_WAIT : wakeIn, tick)
-        if (tick >= entry.deliverAt) this.sendOutputs(entry, machine, tick)
+        forgetGoneViewers(entry, players)
+        const playerNear = players.some((player) => isWithin(player, entry, NEAR_REACH))
+        const context: MachineContext = { key, tick, now, playerNear, watched: entry.viewers.size > 0 }
+        const run = kind.run(machine, context, visual)
+        if (playerNear) showGauges(machine, kind.gauges, run.progress)
+        const outcome = tick >= entry.deliverAt ? this.sendOutputs(entry, machine, tick) : undefined
+        this.queue.schedule(key, waitAfter(entry, context, run, outcome), tick)
     }
 
-    private sendOutputs(entry: MachineEntry, machine: Machine, tick: number): void {
+    private sendOutputs(entry: MachineEntry, machine: Machine, tick: number): Delivery['outcome'] {
         const { outcome, receivers } = deliver(machine, entry.kind.outputs, (typeId) => this.byBlock.get(typeId))
         if (outcome === 'stuck') entry.deliverAt = tick + DELIVERY_IDLE_TICKS
         receivers.forEach((receiver) => this.touch(receiver))
+        return outcome
     }
 }
 

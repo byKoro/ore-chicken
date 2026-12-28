@@ -551,6 +551,34 @@
      }
     }
    }
+  },
+  "animation.oc_held_basket.liquid": {
+   "loop": true,
+   "bones": {
+    "liquid_head": {
+     "scale": [
+      1,
+      "1.05 + math.sin(v.clock * 170.0) * 0.06 + math.clamp(v.swing * 0.006, -0.12, 0.12)",
+      1
+     ]
+    },
+    "liquid_bubble4": {
+     "position": [
+      0,
+      "math.mod(v.clock * 0.39 + 1.48, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(v.clock * 0.39 + 1.48, 1.0) * 180.0) * 3.0, 1.0)"
+    },
+    "liquid_bubble5": {
+     "position": [
+      0,
+      "math.mod(v.clock * 0.46 + 1.85, 1.0) * 2.6",
+      0
+     ],
+     "scale": "math.min(math.sin(math.mod(v.clock * 0.46 + 1.85, 1.0) * 180.0) * 3.0, 1.0)"
+    }
+   }
   }
  }
 }

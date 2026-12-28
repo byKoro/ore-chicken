@@ -1,25 +1,6 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "animation.oc_chicken.eyes_open": {
-   "loop": true,
-   "bones": {
-    "eyelid0": {
-     "scale": [
-      1,
-      0,
-      1
-     ]
-    },
-    "eyelid1": {
-     "scale": [
-      1,
-      0,
-      1
-     ]
-    }
-   }
-  },
   "animation.oc_chicken.emerge": {
    "loop": "hold_on_last_frame",
    "animation_length": 0.62,

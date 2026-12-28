@@ -3,7 +3,7 @@ import { COOP_EXPANSION_ID, COOP_MARKER_ID, ENTITY_PROPERTY_IDS, MARKER_FACES, u
 import { markedLookOf, ORE_CHICKENS_BY_ID } from '../chickens'
 import { COOP, EXPANDED_COOP } from '../coop'
 import { reset, type CoopContext } from './SelfTestCoopContext'
-import { containerOf, eggsOf, favouriteOf, house, keepIn, layNow, marksAround, markLookOf, outing, placeCoop, settle, slotsOf } from './SelfTestCoopRig'
+import { eggsOf, favouriteOf, house, keepIn, layNow, marksAround, markLookOf, outing, placeCoop, settle, slotsOf, swapItem } from './SelfTestCoopRig'
 import { waitFor } from './SelfTestHatcherRig'
 import { put, roomSuite, stack } from './SelfTestFlowRig'
 import { withTestHand } from './SelfTestHand'
@@ -17,6 +17,7 @@ const AIR = 'minecraft:air'
 const BREAK = 0
 const [STONE_LOOK, COAL_LOOK] = ['stone', 'coal'].map(markedLookOf)
 const NOTICE_TICKS = 50
+const ASLEEP_TICKS = 130
 const SPOT = [4, 4] as const
 
 const markersIn = (room: NestRoom): readonly Entity[] => room.block(...SPOT).dimension.getEntities({ type: COOP_MARKER_ID, location: room.block(...SPOT).center(), maxDistance: 5 })
@@ -61,7 +62,7 @@ const checkShown = async ({ report, room }: CoopContext): Promise<void> => {
     cells[1]?.setType(AIR)
     await system.waitTicks(NOTICE_TICKS)
     report.check('holograms: each hole shows the block to place', half.startsWith(`${BREAK},`) && half !== `${BREAK},${BREAK}` && looks(room) === `${STONE_LOOK},${COAL_LOOK}`, `${half} then ${looks(room)}`)
-    containerOf(coop).setItem(1)
+    swapItem(coop, 1)
     await system.waitTicks(NOTICE_TICKS)
     report.check('holograms: the one of a chicken taken out goes away', looks(room) === `${STONE_LOOK}`, looks(room))
     coop.setType(AIR)
@@ -379,7 +380,7 @@ const checkFavouriteFloor = async (context: CoopContext): Promise<void> => {
 
     pave(room, 'minecraft:bedrock')
     room.block(SPOT[0] + 1, SPOT[1], -1).setType(STONE)
-    await system.waitTicks(NOTICE_TICKS)
+    await system.waitTicks(ASLEEP_TICKS)
     report.check('holograms: the only block a chicken has is never painted red', marksAround(coop).length === 0, `${marksAround(coop).length} marks`)
 }
 

@@ -56,7 +56,7 @@ export const incubatorMachine: MachineKind = {
         return isChickBasket(item.typeId, item) ? [INCUBATOR.slots.input] : []
     },
     run(machine: Machine, context: MachineContext, visual: Entity | undefined): MachineRun {
-        const { now, playerNear } = context
+        const { now, playerNear, watched } = context
         const { input, baskets, upgrade, grown } = INCUBATOR.slots
         returnStrays(machine, playerNear)
         const effects = readUpgrades(machine, [upgrade], INCUBATOR.upgrades)
@@ -76,8 +76,8 @@ export const incubatorMachine: MachineKind = {
         if (visual) showChick(visual, state.status === 'working')
         const growing = done > 0 ? undefined : machine.typeAt(input)
         if (playerNear) showPicture(machine, grown, growing && grownPicture(growing))
-        if (playerNear && state.status === 'working') playWorkSound(machine, context, INCUBATOR.sound)
-        return { wakeIn: nextWake(playerNear, ticksToNext), progress: state.progress / INCUBATOR.cycleTicks }
+        const soundIn = playerNear && state.status === 'working' ? playWorkSound(machine, context, INCUBATOR.sound) : undefined
+        return { wakeIn: nextWake(watched || !visual, ticksToNext, soundIn), progress: state.progress / INCUBATOR.cycleTicks, waitsForRoom: state.status === 'full' }
     },
     forgotten: forgetWorkSound,
 }

@@ -1,0 +1,105 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.oc_chicken.baby_transform": {
+   "loop": true,
+   "bones": {
+    "body": {
+     "scale": [
+      0.96,
+      0.9,
+      0.84
+     ],
+     "position": [
+      0,
+      -1.75,
+      0
+     ]
+    },
+    "head": {
+     "scale": [
+      1.52,
+      1.22,
+      1.5
+     ],
+     "position": [
+      0,
+      -0.2,
+      0.1
+     ]
+    },
+    "comb": {
+     "scale": [
+      0.55,
+      0.5,
+      0.75
+     ]
+    },
+    "head_detail": {
+     "scale": [
+      0.7,
+      0.75,
+      0.7
+     ]
+    },
+    "detail": {
+     "scale": [
+      0.68,
+      0.68,
+      0.68
+     ],
+     "position": [
+      0,
+      -0.2,
+      0.5
+     ]
+    },
+    "tail": {
+     "scale": [
+      0.7,
+      0.7,
+      0.65
+     ]
+    },
+    "wing0": {
+     "scale": [
+      1,
+      0.9,
+      0.85
+     ]
+    },
+    "wing1": {
+     "scale": [
+      1,
+      0.9,
+      0.85
+     ]
+    },
+    "leg0": {
+     "scale": [
+      1,
+      0.75,
+      1
+     ],
+     "position": [
+      0,
+      -1.25,
+      0
+     ]
+    },
+    "leg1": {
+     "scale": [
+      1,
+      0.75,
+      1
+     ],
+     "position": [
+      0,
+      -1.25,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

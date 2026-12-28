@@ -20,11 +20,15 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(
             coops.receive(event.entity)
             return
         }
+        if (event.eventId === ENTITY_EVENT_IDS.skyChanged) {
+            coops.skyChanged(event.entity)
+            return
+        }
         nests.signal(event.entity, event.eventId)
         coops.signal(event.entity, event.eventId)
     },
     {
         entityTypes: [...ORE_CHICKENS_BY_ID.keys(), COOP_VISUAL_ID],
-        eventTypes: [ENTITY_EVENT_IDS.oxidationTick, ENTITY_EVENT_IDS.reachedFavourite, ENTITY_EVENT_IDS.chickenAtCoop, ENTITY_EVENT_IDS.arrivedHome, ENTITY_EVENT_IDS.drawSpecies, ENTITY_EVENT_IDS.transformed],
+        eventTypes: [ENTITY_EVENT_IDS.oxidationTick, ENTITY_EVENT_IDS.reachedFavourite, ENTITY_EVENT_IDS.chickenAtCoop, ENTITY_EVENT_IDS.skyChanged, ENTITY_EVENT_IDS.arrivedHome, ENTITY_EVENT_IDS.drawSpecies, ENTITY_EVENT_IDS.transformed],
     },
 )

@@ -23,6 +23,7 @@ import {
     slotsOf,
     slotType,
     spawnLoose,
+    swapItem,
     visualsAt,
 } from './SelfTestCoopRig'
 import { waitFor } from './SelfTestHatcherRig'
@@ -221,7 +222,7 @@ export const checkSeek = async (context: CoopContext): Promise<void> => {
     const leashed = spawnLoose(room.block(6, 6), { kind: 'stone', name: 'Leashed' })
     const statue = spawnLoose(room.block(6, 7), { kind: 'copper', name: 'Statue', oxidation: 3 })
     leashed.getComponent('minecraft:leashable')?.leashTo(player)
-    for (const slot of [0, 1]) containerOf(free).setItem(slot)
+    for (const slot of [0, 1]) swapItem(free, slot)
     await system.waitTicks(200)
     report.check('coop: a chicken on a lead and a frozen copper one stay out', leashed.isValid && statue.isValid && [0, 1].every((slot) => slotType(free, slot) === 'empty'), `lead ${leashed.isValid}, statue ${statue.isValid}`)
 }
@@ -240,7 +241,7 @@ export const checkFull = async (context: CoopContext): Promise<void> => {
     layNow(block)
     await system.waitTicks(100)
     const full = String(blockStatus(block))
-    containerOf(block).setItem(OUTPUTS[1])
+    swapItem(block, OUTPUTS[1])
     await system.waitTicks(40)
     report.check('coop: full, the egg waits and comes with room again', full === 'full' && eggsOf(block, 'stone') === 1 && blockStatus(block) === 'working', `${full}, then ${eggsOf(block, 'stone')} egg and ${String(blockStatus(block))}`)
 }

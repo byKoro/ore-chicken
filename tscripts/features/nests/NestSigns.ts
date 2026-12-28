@@ -73,8 +73,8 @@ export const showNestSign = (player: Player, nest: Nest): boolean => {
     return true
 }
 
-export const showNestSigns = (): void => {
-    if (system.currentTick % REFRESH_TICKS !== 0) return
+export const showNestSigns = (tick: number, knownNests: number): void => {
+    if (tick % REFRESH_TICKS !== 0 || (knownNests === 0 && floating.size === 0)) return
     const looking = new Set(
         world
             .getAllPlayers()

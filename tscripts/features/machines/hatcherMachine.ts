@@ -15,6 +15,6 @@ export const hatcherMachine: MachineKind = {
     run(machine: Machine, context: MachineContext): MachineRun {
         const { state, eggsUsed, ticksToNext } = runHatcher(machine, context)
         if (eggsUsed > 0) machine.dimension.playSound(CRACK_SOUND, machine.block.center())
-        return { wakeIn: nextWake(context.playerNear, ticksToNext), progress: state.progress / HATCHER.cycleTicks }
+        return { wakeIn: nextWake(context.watched, ticksToNext), progress: state.progress / HATCHER.cycleTicks, waitsForRoom: state.status === 'full' }
     },
 }

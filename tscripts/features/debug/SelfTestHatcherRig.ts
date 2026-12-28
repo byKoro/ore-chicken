@@ -1,6 +1,6 @@
-import { ItemStack, system, type Block, type Container } from '@minecraft/server'
+import { ItemStack, system, type Block, type Container, type Player } from '@minecraft/server'
 import { HATCHER_ID, MACHINE_STATE_IDS, MACHINE_STATE_PROPERTY_ID, mineralEggId } from '../../shared/identifiers'
-import { decodeMachineState, encodeMachineState, HATCHER, machineTime, type MachineState } from '../machines'
+import { decodeMachineState, encodeMachineState, HATCHER, machines, machineTime, type MachineState } from '../machines'
 
 export const { input: INPUT, outputs: OUTPUTS, upgrades: UPGRADES } = HATCHER.slots
 export const [UPGRADE, SECOND_UPGRADE, THIRD_UPGRADE] = UPGRADES
@@ -44,6 +44,15 @@ export const outputKinds = (block: Block): string[] => OUTPUTS.map((slot) => typ
 export const blockState = (block: Block, name: keyof typeof MACHINE_STATE_IDS): unknown => block.permutation.getAllStates()[MACHINE_STATE_IDS[name]]
 
 export const entitiesIn = (block: Block): number => block.dimension.getEntities({ location: block.bottomCenter(), maxDistance: 0.5, excludeTypes: ['minecraft:item'] }).length
+
+export const withScreens = async (player: Player, blocks: readonly Block[], run: () => void | Promise<void>): Promise<void> => {
+    blocks.forEach((block) => machines.opened(block, player))
+    try {
+        await run()
+    } finally {
+        blocks.forEach((block) => machines.closed(block, player))
+    }
+}
 
 export const waitFor = async (done: () => boolean, limit: number): Promise<number> => {
     const start = system.currentTick

@@ -137,6 +137,7 @@ item.oc:upgrade_production_2=Production Upgrade II
 item.oc:upgrade_production_3=Production Upgrade III
 item.oc:upgrade_simulator=Simulator Upgrade
 oc.book.half=%1.5
+oc.book.percent=%1 percent
 oc.book.seconds_span=%1 to %2 s
 oc.book.minutes=%1 to %2 min
 oc.book.or=or

@@ -9,6 +9,8 @@ export const itemPicture = (path: string): string => `textures/oc/items/${path}`
 
 export const rendered = (id: string): string => bookPicture(`render/${id}`)
 
+export const silhouette = (id: string): string => bookPicture(`silhouette/${id}`)
+
 const nameOf = (id: string): string => id.slice(id.indexOf(':') + 1)
 
 export const vanillaPicture = (id: string): string => {
@@ -36,7 +38,7 @@ export const stepPicture = ({ id, kind }: BookStep): string => {
     return itemPicture(id === 'basket' ? 'basket/basket' : `upgrades/${id}`)
 }
 
-export const pagePicture = (step: BookStep): string => {
+export const lockedPicture = (step: BookStep): string => {
     const picture = stepPicture(step)
-    return picture.startsWith(rendered('')) ? rendered(`page_${step.id}`) : picture
+    return picture.startsWith(rendered('')) ? silhouette(step.id === 'nest' ? 'nest_wood' : step.id) : picture
 }

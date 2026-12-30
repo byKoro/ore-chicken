@@ -137,6 +137,7 @@ item.oc:upgrade_production_2=Melhoria de Produção II
 item.oc:upgrade_production_3=Melhoria de Produção III
 item.oc:upgrade_simulator=Melhoria Simuladora
 oc.book.half=%1,5
+oc.book.percent=%1 por cento
 oc.book.seconds_span=%1 a %2 s
 oc.book.minutes=%1 a %2 min
 oc.book.or=ou

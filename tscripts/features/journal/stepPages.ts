@@ -20,7 +20,6 @@ import type { BookFacts, PageRow, StepId, StepPage } from './types'
 
 const TICKS_PER_SECOND = 20
 const SECONDS_PER_MINUTE = 60
-const PERCENT = '%§r'
 const NATURAL_VARIANT = /:(deepslate|lit|nether_gold|infested)_/
 const CLOCK = bookPicture('item/clock')
 const EXAMPLE_BASKET = itemPicture('basket/coal_basket')
@@ -36,7 +35,7 @@ const words = (key: string, ...values: readonly RawMessage[]): RawMessage => ({
 
 const number = (value: number): RawMessage => (Number.isInteger(value) ? { text: String(value) } : words('half', { text: String(Math.floor(value)) }))
 
-const percent = (value: number): RawMessage => ({ text: `${Math.round(value)}${PERCENT}` })
+const percent = (value: number): RawMessage => words('percent', { text: String(Math.round(value)) })
 
 const minutes = (seconds: number): RawMessage => number(seconds / SECONDS_PER_MINUTE)
 

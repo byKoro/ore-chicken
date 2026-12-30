@@ -1,3 +1,4 @@
+export { customBlocks, learnBlockNumbers } from './drawnIcons'
 export { discoverBirth, discoverFromBasket } from './discovery'
 export { bookFacts } from './facts'
 export { presentForm } from './form'

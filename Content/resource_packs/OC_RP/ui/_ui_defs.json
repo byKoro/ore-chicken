@@ -8,6 +8,7 @@
     "ui/oc/expanded_coop.json",
     "ui/oc/book_map.json",
     "ui/oc/book_step.json",
-    "ui/oc/fit_probe.json"
+    "ui/oc/fit_probe.json",
+    "ui/oc/picture_probe.json"
   ]
 }

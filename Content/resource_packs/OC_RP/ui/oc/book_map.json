@@ -6983,33 +6983,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/nest_wood",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/nest_wood",
+                "texture": "textures/oc/ui/book/silhouette/nest_wood",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7343,33 +7319,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/hatcher",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/hatcher",
+                "texture": "textures/oc/ui/book/silhouette/hatcher",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7523,33 +7475,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/wood",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/wood",
+                "texture": "textures/oc/ui/book/silhouette/wood",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7703,33 +7631,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/stone",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/stone",
+                "texture": "textures/oc/ui/book/silhouette/stone",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7883,33 +7787,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/coal",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/coal",
+                "texture": "textures/oc/ui/book/silhouette/coal",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8063,33 +7943,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/clay",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/clay",
+                "texture": "textures/oc/ui/book/silhouette/clay",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8243,33 +8099,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/sand",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/sand",
+                "texture": "textures/oc/ui/book/silhouette/sand",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8423,33 +8255,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/ice",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/ice",
+                "texture": "textures/oc/ui/book/silhouette/ice",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8603,33 +8411,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/slime",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/slime",
+                "texture": "textures/oc/ui/book/silhouette/slime",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8783,33 +8567,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/magma",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/magma",
+                "texture": "textures/oc/ui/book/silhouette/magma",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8963,33 +8723,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/end",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/end",
+                "texture": "textures/oc/ui/book/silhouette/end",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9143,33 +8879,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/copper",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/copper",
+                "texture": "textures/oc/ui/book/silhouette/copper",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9323,33 +9035,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/lapis",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/lapis",
+                "texture": "textures/oc/ui/book/silhouette/lapis",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9503,33 +9191,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/quartz",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/quartz",
+                "texture": "textures/oc/ui/book/silhouette/quartz",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9683,33 +9347,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/iron",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/iron",
+                "texture": "textures/oc/ui/book/silhouette/iron",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9863,33 +9503,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/redstone",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/redstone",
+                "texture": "textures/oc/ui/book/silhouette/redstone",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10043,33 +9659,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/amethyst",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/amethyst",
+                "texture": "textures/oc/ui/book/silhouette/amethyst",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10223,33 +9815,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/gold",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/gold",
+                "texture": "textures/oc/ui/book/silhouette/gold",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10403,33 +9971,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/emerald",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/emerald",
+                "texture": "textures/oc/ui/book/silhouette/emerald",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10583,33 +10127,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/diamond",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/diamond",
+                "texture": "textures/oc/ui/book/silhouette/diamond",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10763,33 +10283,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/gunpowder",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/gunpowder",
+                "texture": "textures/oc/ui/book/silhouette/gunpowder",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10943,33 +10439,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/obsidian",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/obsidian",
+                "texture": "textures/oc/ui/book/silhouette/obsidian",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11123,33 +10595,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/glowstone",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/glowstone",
+                "texture": "textures/oc/ui/book/silhouette/glowstone",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11303,33 +10751,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/experience",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/experience",
+                "texture": "textures/oc/ui/book/silhouette/experience",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11483,33 +10907,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/netherite",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/netherite",
+                "texture": "textures/oc/ui/book/silhouette/netherite",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11663,33 +11063,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/coop",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/coop",
+                "texture": "textures/oc/ui/book/silhouette/coop",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11843,33 +11219,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/coop_expansion",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/coop_expansion",
+                "texture": "textures/oc/ui/book/silhouette/coop_expansion",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -12023,33 +11375,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/incubator",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/incubator",
+                "texture": "textures/oc/ui/book/silhouette/incubator",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -12203,33 +11531,9 @@
               }
             },
             {
-              "icon": {
-                "type": "image",
-                "texture": "textures/oc/ui/book/render/breeding_chamber",
-                "size": [
-                  "58.4%",
-                  "58.4%"
-                ],
-                "layer": 2,
-                "bilinear": true,
-                "bindings": [
-                  {
-                    "binding_type": "collection",
-                    "binding_collection_name": "form_buttons",
-                    "binding_name": "#form_button_texture"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "((#form_button_texture - '_locked') = #form_button_texture)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            },
-            {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/render/breeding_chamber",
+                "texture": "textures/oc/ui/book/silhouette/breeding_chamber",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -13535,6 +12839,1978 @@
                     "binding_type": "view",
                     "source_property_name": "(not ((#form_button_texture - '_locked') = #form_button_texture))",
                     "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_nest": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "23.39%",
+            "1.524%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 39,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_hatcher": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "65.763%",
+            "1.524%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 41,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_wood": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "57.288%",
+            "14.329%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 42,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_stone": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "40.339%",
+            "14.329%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 43,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_coal": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "57.288%",
+            "27.134%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 44,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_clay": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "48.814%",
+            "14.329%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 45,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_sand": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "14.915%",
+            "14.329%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 46,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_ice": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "23.39%",
+            "14.329%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 47,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_slime": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "31.864%",
+            "14.329%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 48,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_magma": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "6.441%",
+            "27.134%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 49,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_end": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "40.339%",
+            "65.549%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 50,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_copper": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "48.814%",
+            "27.134%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 51,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_lapis": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "40.339%",
+            "27.134%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 52,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_quartz": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "14.915%",
+            "39.939%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 53,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_iron": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "57.288%",
+            "39.939%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 54,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_redstone": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "48.814%",
+            "39.939%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 55,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_amethyst": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "40.339%",
+            "52.744%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 56,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_gold": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "57.288%",
+            "52.744%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 57,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_emerald": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "48.814%",
+            "65.549%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 58,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_diamond": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "57.288%",
+            "78.354%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 59,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_gunpowder": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "31.864%",
+            "39.939%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 60,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_obsidian": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "23.39%",
+            "39.939%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 61,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_glowstone": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "31.864%",
+            "52.744%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 62,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_experience": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "40.339%",
+            "78.354%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 63,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_netherite": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "57.288%",
+            "91.159%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 64,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_coop": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "65.763%",
+            "27.134%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 65,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_coop_expansion": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "82.712%",
+            "27.134%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 66,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_incubator": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "65.763%",
+            "39.939%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 67,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "block_breeding_chamber": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            "65.763%",
+            "52.744%"
+          ],
+          "size": [
+            "8.136%",
+            "7.317%"
+          ],
+          "layer": 8,
+          "collection_index": 68,
+          "controls": [
+            {
+              "drawn_block": {
+                "type": "panel",
+                "size": [
+                  "58.4%",
+                  "58.4%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§p§d§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "property_bag": {
+                        "#minus": -1
+                      },
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((0 + #form_button_texture) * #minus)",
+                          "target_property_name": "#item_id_aux"
+                        }
+                      ]
+                    }
                   }
                 ]
               }

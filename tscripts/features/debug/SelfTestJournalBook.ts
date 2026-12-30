@@ -21,7 +21,10 @@ import {
     type StepId,
     type StepProgress,
     type Target,
+    learnBlockNumbers,
 } from '../journal'
+import { drawnButton } from '../journal/drawnIcons'
+import { ownBlock } from '../journal/ownBlocks'
 import { resetBook } from './SelfTestReset'
 import { withTestHand } from './SelfTestHand'
 import { askHelper } from './SelfTestHelper'
@@ -115,7 +118,7 @@ const checkUnlocking = async (player: Player, report: SelfTestRecorder): Promise
     openedSteps(player).add(['guide'])
     resetBook(player)
     const [first] = await readOnce(player)
-    const visible = first.buttons.length - framesOf(first, 'frame_locked') - framesOf(first, 'frame_machine_locked')
+    const visible = first.buttons.length / 2 - framesOf(first, 'frame_locked') - framesOf(first, 'frame_machine_locked')
     const grey = framesOf(first, 'frame_closed')
     report.check('journal: a reset leaves only the guide and the nest, whatever the player carries', visible === 2 && grey === 2, `${visible} visible, ${grey} grey`)
 }
@@ -137,6 +140,13 @@ const checkSteps = async (player: Player, report: SelfTestRecorder): Promise<voi
         pages.every(({ buttons }) => buttons.length === PAGE_BUTTONS && buttons[PAGE_CELLS.back].target.screen === 'map'),
         `${pages.length} pages`,
     )
+    const icons = [screenFor(bookFacts, { screen: 'map' }, FINISHED), ...pages].flatMap(({ buttons }) => buttons.flatMap(({ icon }) => icon ?? []))
+    const own = [...new Set(icons.filter((icon) => ownBlock(icon)))]
+    const began = Date.now()
+    learnBlockNumbers()
+    const took = Date.now() - began
+    const numbers = new Set(own.map((icon) => drawnButton({ text: { text: '' }, icon, target: { screen: 'map' } }).icon).filter((icon) => icon && /^\d+$/.test(icon)))
+    report.check('journal: every block of ours has its own number', own.length > 0 && numbers.size === own.length, `${numbers.size} of ${own.length}, numbered in ${took} ms`)
 
     const hatcher = ids.indexOf('hatcher')
     await checkUnlocking(player, report)
@@ -146,7 +156,7 @@ const checkSteps = async (player: Player, report: SelfTestRecorder): Promise<voi
     await guideBook.open(player)
     const [, , coop, map] = path.screens
     const saved = [...openedSteps(player).all()].sort().join()
-    report.check('journal: a step, the way it opens and Back lead where they say', path.screens.length === 4 && coop.buttons.length === PAGE_BUTTONS && map.buttons.length === ids.length, `${path.screens.length} screens`)
+    report.check('journal: a step, the way it opens and Back lead where they say', path.screens.length === 4 && coop.buttons.length === PAGE_BUTTONS && map.buttons.length === 2 * ids.length, `${path.screens.length} screens`)
     report.check('journal: opened steps are saved and turn orange', saved === 'coop,hatcher' && framesOf(map, 'frame_machine') === 2, saved)
 }
 
@@ -155,7 +165,7 @@ const checkNavigation = async (player: Player, report: SelfTestRecorder): Promis
     await guideBook.open(player)
     report.check(
         'journal: the book opens on the map alone',
-        start.screens.length === 1 && start.screens[0].buttons.length === STEPS_ON_MAP && JSON.stringify(start.screens[0].title).includes(MARKS.map),
+        start.screens.length === 1 && start.screens[0].buttons.length === 2 * STEPS_ON_MAP && JSON.stringify(start.screens[0].title).includes(MARKS.map),
         `${start.screens.length} screens, ${start.screens[0].buttons.length} buttons`,
     )
 

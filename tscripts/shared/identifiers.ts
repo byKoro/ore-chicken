@@ -146,7 +146,8 @@ const NEST_CHICKEN_PREFIX = `${NAMESPACE}:nest_chicken_`
 const NEST_CHICK_PREFIX = `${NAMESPACE}:nest_chick_`
 const ASLEEP_CHICKEN_PREFIX = `${NAMESPACE}:asleep_chicken_`
 const ASLEEP_CHICK_PREFIX = `${NAMESPACE}:asleep_chick_`
-const SCREEN_ITEM_PREFIXES = [GAUGE_PREFIX, NEST_CHICKEN_PREFIX, NEST_CHICK_PREFIX, ASLEEP_CHICKEN_PREFIX, ASLEEP_CHICK_PREFIX] as const
+const BOOK_CHICKEN_PREFIX = `${NAMESPACE}:book_chicken_`
+const SCREEN_ITEM_PREFIXES = [GAUGE_PREFIX, NEST_CHICKEN_PREFIX, NEST_CHICK_PREFIX, ASLEEP_CHICKEN_PREFIX, ASLEEP_CHICK_PREFIX, BOOK_CHICKEN_PREFIX] as const
 
 export const nestChickenId = (kind: string): string => `${NEST_CHICKEN_PREFIX}${kind}`
 
@@ -155,6 +156,8 @@ export const nestChickId = (kind: string): string => `${NEST_CHICK_PREFIX}${kind
 export const asleepChickenId = (kind: string): string => `${ASLEEP_CHICKEN_PREFIX}${kind}`
 
 export const asleepChickId = (kind: string): string => `${ASLEEP_CHICK_PREFIX}${kind}`
+
+export const bookChickenId = (kind: string): string => `${BOOK_CHICKEN_PREFIX}${kind}`
 
 export const gaugeId = (picture: string, step: number): string => `${GAUGE_PREFIX}${picture}_${step}`
 

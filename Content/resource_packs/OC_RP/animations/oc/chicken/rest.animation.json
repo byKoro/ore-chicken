@@ -13,7 +13,7 @@
      ],
      "position": [
       0,
-      -4.6,
+      "-4.6 + 1.15 * query.is_baby",
       1.8
      ]
     },
@@ -25,7 +25,7 @@
      ],
      "position": [
       0,
-      -4.6,
+      "-4.6 + 1.15 * query.is_baby",
       1.8
      ]
     },
@@ -46,7 +46,7 @@
     "body": {
      "position": [
       0,
-      "-4.4 + math.sin(query.anim_time * 90) * 0.15",
+      "-4.4 + 1.05 * query.is_baby + math.sin(query.anim_time * 90) * 0.15",
       0
      ],
      "scale": [

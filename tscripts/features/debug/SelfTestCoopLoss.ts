@@ -109,7 +109,7 @@ export const checkLosses = async (context: CoopContext): Promise<void> => {
 const basketsNear = (context: CoopContext, block: Block): number =>
     context.arena.dimension
         .getEntities({ type: 'minecraft:item', location: block.center(), maxDistance: 20 })
-        .filter((entity) => /basket|nest_chick/.test(entity.getComponent('minecraft:item')?.itemStack.typeId ?? '')).length
+        .filter((entity) => /basket|nest_chick|asleep_chick/.test(entity.getComponent('minecraft:item')?.itemStack.typeId ?? '')).length
 
 export const checkBreaks = async (context: CoopContext): Promise<void> => {
     const { report, player, arena, room } = context

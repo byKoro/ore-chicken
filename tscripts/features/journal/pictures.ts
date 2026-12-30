@@ -1,6 +1,7 @@
 import { EGGSHELL_ID, ITEM_IDS, mineralEggId } from '../../shared/identifiers'
 import type { ChickenKind, OreChicken } from '../chickens'
 import type { Upgrade } from '../upgrades'
+import { blockPicture, isPicturedBlock } from './blockPictures'
 import type { BookStep } from './types'
 
 export const bookPicture = (path: string): string => `textures/oc/ui/book/${path}`
@@ -8,42 +9,11 @@ export const itemPicture = (path: string): string => `textures/oc/items/${path}`
 
 export const rendered = (id: string): string => bookPicture(`render/${id}`)
 
-const RENDERED_BLOCKS: ReadonlySet<string> = new Set([
-    'amethyst_block',
-    'ancient_debris',
-    'bookshelf',
-    'clay',
-    'coal_ore',
-    'cobblestone',
-    'copper_ore',
-    'diamond_ore',
-    'emerald_ore',
-    'end_stone',
-    'furnace',
-    'glowstone',
-    'gold_ore',
-    'hay_block',
-    'ice',
-    'iron_ore',
-    'lapis_ore',
-    'magma',
-    'mud',
-    'oak_log',
-    'obsidian',
-    'planks',
-    'quartz_ore',
-    'redstone_ore',
-    'sand',
-    'snow',
-    'stone',
-    'tnt',
-])
-
 const nameOf = (id: string): string => id.slice(id.indexOf(':') + 1)
 
 export const vanillaPicture = (id: string): string => {
     const name = nameOf(id)
-    return RENDERED_BLOCKS.has(name) ? rendered(`block_${name}`) : bookPicture(`item/${name}`)
+    return isPicturedBlock(name) ? blockPicture(name) : bookPicture(`item/${name}`)
 }
 
 const upgradePicture = ({ family, level }: Upgrade): string => itemPicture(`upgrades/${level === undefined ? family : `${family}_${level}`}`)

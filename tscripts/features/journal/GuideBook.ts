@@ -8,8 +8,8 @@ import { reachFromInventory } from './stepItems'
 import { openedSteps, reachedSteps } from './StepRecord'
 import type { BookScreen, Choice, PageSize, Target } from './types'
 
-export const BUSY_ATTEMPTS = 10
-const BUSY_WAIT_TICKS = 10
+export const BUSY_ATTEMPTS = 50
+const BUSY_WAIT_TICKS = 2
 
 const PAGE_SIZES: Readonly<Record<PlatformType, PageSize>> = {
     [PlatformType.Mobile]: 'small',

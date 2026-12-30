@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block_culling_rules": {
+    "description": {
+      "identifier": "oc:culling.breeding_chamber"
+    },
+    "rules": [
+      {
+        "cull_against_full_and_opaque": true,
+        "condition": "same_block",
+        "direction": "down",
+        "geometry_part": {
+          "bone": "body",
+          "cube": 0,
+          "face": "down"
+        }
+      },
+      {
+        "cull_against_full_and_opaque": true,
+        "condition": "same_block",
+        "direction": "up",
+        "geometry_part": {
+          "bone": "body",
+          "cube": 0,
+          "face": "up"
+        }
+      }
+    ]
+  }
+}

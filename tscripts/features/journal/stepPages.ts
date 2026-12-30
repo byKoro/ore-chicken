@@ -11,6 +11,7 @@ import {
     upgradeId,
 } from '../../shared/identifiers'
 import type { ChickenKind, OreChicken } from '../chickens'
+import { blockPicture } from './blockPictures'
 import { CRAFTS } from './crafts'
 import { bookPicture, eggPicture, itemPicture, pictureOf, rendered, vanillaPicture } from './pictures'
 import { parentsOf } from './tree'
@@ -140,7 +141,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
         text: words('text.basket', number(CRAFTS.basket.amount)),
         rows: [
             row(EXAMPLE_BASKET, 'catch', words('basket.catch')),
-            row(rendered('block_planks'), 'release', words('basket.release')),
+            row(blockPicture('planks'), 'release', words('basket.release')),
             row(rendered('incubator'), 'in_machines', words('basket.machines')),
         ],
     }),
@@ -151,7 +152,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
             timeRow('hatcher', hatcher.cycleTicks / TICKS_PER_SECOND),
             row(itemPicture('eggshell'), 'eggshell', words('hatcher.eggshell', percent(hatcher.shellChance * 100))),
             upgradeRow('hatcher'),
-            row(rendered('block_chest'), 'output', words('hatcher.output')),
+            row(blockPicture('chest'), 'output', words('hatcher.output')),
         ],
     }),
     coop: ({ coop, coopTimes }) => ({
@@ -160,7 +161,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
         rows: [
             row(EXAMPLE_BASKET, 'chickens', words('coop.chickens')),
             row(eggPicture('coal'), 'eggs', words('coop.eggs', secondsSpan(coopTimes.eggSeconds))),
-            row(rendered('block_coal_ore'), 'favourite', words('coop.favourite')),
+            row(blockPicture('coal_ore'), 'favourite', words('coop.favourite')),
             row(rendered('hatcher'), 'output', words('coop.output')),
         ],
     }),
@@ -176,7 +177,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
             timeRow('incubator', incubator.cycleTicks / TICKS_PER_SECOND / SECONDS_PER_MINUTE),
             row(EXAMPLE_BASKET, 'input', words('incubator.input')),
             upgradeRow('incubator'),
-            row(rendered('block_chest'), 'output', words('incubator.output')),
+            row(blockPicture('chest'), 'output', words('incubator.output')),
         ],
     }),
     breeding_chamber: ({ chamber }) => ({
@@ -194,7 +195,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
         text: words('text.simulator'),
         rows: [
             row(rendered('coop'), 'where', machineName(COOP_ID)),
-            row(rendered('block_coal_ore'), 'favourite', words('simulator.favourite')),
+            row(blockPicture('coal_ore'), 'favourite', words('simulator.favourite')),
             row(CLOCK, 'weather', words('simulator.weather')),
         ],
     }),

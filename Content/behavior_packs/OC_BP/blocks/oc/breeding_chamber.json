@@ -43,7 +43,9 @@
         "movement_type": "immovable"
       },
       "minecraft:geometry": {
-        "identifier": "geometry.oc.machine.breeding_chamber"
+        "identifier": "geometry.oc.machine.breeding_chamber",
+        "culling": "oc:culling.breeding_chamber",
+        "culling_layer": "oc:culling_layer.machine"
       },
       "minecraft:material_instances": {
         "*": {
@@ -98,6 +100,11 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.breeding_chamber",
+            "culling": "oc:culling.breeding_chamber",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -110,6 +117,11 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.breeding_chamber",
+            "culling": "oc:culling.breeding_chamber",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -122,6 +134,11 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.breeding_chamber",
+            "culling": "oc:culling.breeding_chamber",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -134,6 +151,11 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.breeding_chamber",
+            "culling": "oc:culling.breeding_chamber",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,

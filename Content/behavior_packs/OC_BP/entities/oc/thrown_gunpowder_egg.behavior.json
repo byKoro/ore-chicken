@@ -3,6 +3,7 @@
   "minecraft:entity": {
     "description": {
       "identifier": "oc:thrown_gunpowder_egg",
+      "runtime_identifier": "minecraft:snowball",
       "is_spawnable": false,
       "is_summonable": true
     },
@@ -31,6 +32,7 @@
         "angle_offset": 0,
         "gravity": 0.03,
         "power": 1.5,
+        "isolated_physics": false,
         "on_hit": {
           "impact_damage": {
             "damage": {
@@ -45,6 +47,19 @@
             "first_spawn_count": 1,
             "spawn_definition": "oc:gunpowder_chicken",
             "spawn_baby": true
+          },
+          "particle_on_hit": {
+            "num_particles": 6,
+            "on_other_hit": true,
+            "on_entity_hit": true,
+            "particle_type": "iconcrack",
+            "particle_item_name": {
+              "oc:gunpowder_egg": {
+                "test": "is_family",
+                "subject": "self",
+                "value": "egg"
+              }
+            }
           },
           "remove_on_hit": {}
         }

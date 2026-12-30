@@ -2,12 +2,12 @@
   "format_version": "1.21.80",
   "minecraft:block_culling_rules": {
     "description": {
-      "identifier": "oc:culling.hatcher_glass"
+      "identifier": "oc:culling.hatcher"
     },
     "rules": [
       {
         "cull_against_full_and_opaque": true,
-        "condition": "same_block",
+        "condition": "same_culling_layer",
         "direction": "north",
         "geometry_part": {
           "bone": "glass",
@@ -17,7 +17,7 @@
       },
       {
         "cull_against_full_and_opaque": true,
-        "condition": "same_block",
+        "condition": "same_culling_layer",
         "direction": "south",
         "geometry_part": {
           "bone": "glass",
@@ -27,7 +27,7 @@
       },
       {
         "cull_against_full_and_opaque": true,
-        "condition": "same_block",
+        "condition": "same_culling_layer",
         "direction": "east",
         "geometry_part": {
           "bone": "glass",
@@ -37,7 +37,7 @@
       },
       {
         "cull_against_full_and_opaque": true,
-        "condition": "same_block",
+        "condition": "same_culling_layer",
         "direction": "west",
         "geometry_part": {
           "bone": "glass",
@@ -47,12 +47,21 @@
       },
       {
         "cull_against_full_and_opaque": true,
-        "condition": "same_block",
+        "condition": "same_culling_layer",
         "direction": "up",
         "geometry_part": {
           "bone": "glass",
           "cube": 0,
           "face": "up"
+        }
+      },
+      {
+        "cull_against_full_and_opaque": true,
+        "direction": "down",
+        "geometry_part": {
+          "bone": "root",
+          "cube": 0,
+          "face": "down"
         }
       }
     ]

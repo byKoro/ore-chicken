@@ -52,7 +52,9 @@
           "door": "!q.block_state('oc:visual')",
           "lid": false,
           "joined": true
-        }
+        },
+        "culling": "oc:culling.coop",
+        "culling_layer": "oc:culling_layer.machine"
       },
       "minecraft:material_instances": {
         "*": {
@@ -109,6 +111,16 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.coop",
+            "bone_visibility": {
+              "door": "!q.block_state('oc:visual')",
+              "lid": false,
+              "joined": true
+            },
+            "culling": "oc:culling.coop",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -121,6 +133,16 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.coop",
+            "bone_visibility": {
+              "door": "!q.block_state('oc:visual')",
+              "lid": false,
+              "joined": true
+            },
+            "culling": "oc:culling.coop",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -133,6 +155,16 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.coop",
+            "bone_visibility": {
+              "door": "!q.block_state('oc:visual')",
+              "lid": false,
+              "joined": true
+            },
+            "culling": "oc:culling.coop",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,
@@ -145,6 +177,16 @@
       {
         "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
         "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.oc.machine.coop",
+            "bone_visibility": {
+              "door": "!q.block_state('oc:visual')",
+              "lid": false,
+              "joined": true
+            },
+            "culling": "oc:culling.coop",
+            "culling_layer": "oc:culling_layer.machine"
+          },
           "minecraft:transformation": {
             "rotation": [
               0,

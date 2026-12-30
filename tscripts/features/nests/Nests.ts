@@ -44,6 +44,7 @@ const SIDES = [
     { x: 0, y: 1, z: 1 },
     { x: 0, y: 1, z: -1 },
 ] as const
+const GROWTH_PARTICLE = 'minecraft:crop_growth_emitter'
 const ENTER_ANIMATION = 'animation.oc_chicken.enter_nest'
 const ENTER_STOP = 'q.anim_time >= 0.55'
 const LAY_ANIMATION = 'animation.oc_chicken.lay'
@@ -212,6 +213,7 @@ export class Nests {
         this.touch(block)
         consumeHeldItem(player)
         block.dimension.playSound('item.bone_meal.use', seat)
+        block.dimension.spawnParticle(GROWTH_PARTICLE, seat)
         showNestSign(player, nest)
     }
 

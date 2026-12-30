@@ -1,5 +1,9 @@
 {
   "namespace": "server_form",
+  "third_party_server_screen": {
+    "$screen_animations": [],
+    "$background_animations": []
+  },
   "oc_long_form_switch": {
     "type": "panel",
     "size": [

@@ -92,6 +92,17 @@ const checkHand = async ({ player, report, arena }: SelfTestContext): Promise<vo
     })
 }
 
+const checkProjectiles = ({ player, report }: SelfTestContext): void => {
+    const { dimension, location } = player
+    const wrong = [...ORE_CHICKENS_BY_ID.values()].flatMap(({ kind }) => {
+        const egg = dimension.spawnEntity(thrownEggId(kind), { ...location, y: location.y + DROP_HEIGHT })
+        const isMob = egg.hasComponent('minecraft:health')
+        egg.remove()
+        return isMob ? [kind] : []
+    })
+    checkAll(report, 'thrown egg: a projectile without health, not a mob', ORE_CHICKENS_BY_ID.size, wrong)
+}
+
 const run = async (context: SelfTestContext): Promise<void> => {
     const { report } = context
     const chances = TIERS.map((kind) => chickenOf(kind).hatchChance)
@@ -101,6 +112,7 @@ const run = async (context: SelfTestContext): Promise<void> => {
         TIERS.length,
         chances.flatMap((chance, index) => (index > 0 && chance >= chances[index - 1] ? [`${TIERS[index]} ${chance}`] : [])),
     )
+    checkProjectiles(context)
     await checkHand(context)
     for (const kind of SAMPLED) await checkChance(context, kind)
 }

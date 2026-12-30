@@ -33,7 +33,7 @@ const typesOf = (...blocks: readonly Block[]): string => blocks.map((block) => `
 const placeExpansion = (block: Block): void => block.setPermutation(BlockPermutation.resolve<string>(COOP_EXPANSION_ID))
 
 const goodsOf = (player: Player, centre: Block, ...blocks: readonly Block[]): string =>
-    censusText(new Map([...census(blocks, player, centre)].filter(([key]) => !/basket|nest_chick/.test(key))))
+    censusText(new Map([...census(blocks, player, centre)].filter(([key]) => !/basket|nest_chick|asleep_chick/.test(key))))
 
 const containerOfPlayer = (player: Player): Container | undefined => player.getComponent('minecraft:inventory')?.container
 

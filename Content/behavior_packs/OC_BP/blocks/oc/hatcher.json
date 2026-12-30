@@ -47,7 +47,8 @@
         "bone_visibility": {
           "eggs": "q.block_state('oc:status') == 'working'"
         },
-        "culling": "oc:culling.hatcher_glass"
+        "culling": "oc:culling.hatcher",
+        "culling_layer": "oc:culling_layer.machine"
       },
       "minecraft:material_instances": {
         "*": {

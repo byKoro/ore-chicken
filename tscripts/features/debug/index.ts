@@ -8,7 +8,7 @@ import { chamberSuite } from './SelfTestChamber'
 import { catalogSuite } from './SelfTestCatalog'
 import { chickensSuite } from './SelfTestChickens'
 import { convertSuite } from './SelfTestConvert'
-import { coopChicksSuite, coopCostSuite, coopCountSuite, coopDaySuite, coopFreeSuite, coopLossSuite, coopSuite } from './SelfTestCoop'
+import { coopAsleepSuite, coopChicksSuite, coopCostSuite, coopCountSuite, coopDaySuite, coopFreeSuite, coopLossSuite, coopSuite } from './SelfTestCoop'
 import { coopExpansionSuite } from './SelfTestCoopExpansion'
 import { hologramsFlowSuite, hologramsSuite } from './SelfTestHolograms'
 import { coopReloadSuite } from './SelfTestCoopReload'
@@ -23,7 +23,7 @@ import { incubatorSuite } from './SelfTestIncubator'
 import { lineageSuite } from './SelfTestLineage'
 import { nestsSuite } from './SelfTestNests'
 import { nestsNightSuite, nestsOwnerSuite } from './SelfTestNestsNight'
-import { giveChickPictures, giveKit, givePictures } from './SelfTestKit'
+import { giveAsleepChickPictures, giveAsleepPictures, giveChickPictures, giveKit, givePictures } from './SelfTestKit'
 import { profileSuite } from './SelfTestProfile'
 import { randomTickSuite } from './SelfTestRandomTick'
 import { SelfTestReport } from './SelfTestReport'
@@ -40,8 +40,10 @@ const KIT = 'kit' as const
 const RESET = 'reset' as const
 const PICTURES = 'pictures' as const
 const CHICKS = 'chicks' as const
+const ASLEEP = 'asleep' as const
+const ASLEEP_CHICKS = 'asleep_chicks' as const
 const SUITES: readonly SelfTestSuite[] = [catalogSuite, chickensSuite, convertSuite, basketSuite, copperSuite, statueSuite, lineageSuite, hatcherSuite]
-const SUITES_BY_NAME: readonly SelfTestSuite[] = [...SUITES, nestsSuite, nestsNightSuite, nestsOwnerSuite, coopSuite, coopFreeSuite, coopChicksSuite, coopDaySuite, coopLossSuite, coopCountSuite, coopCostSuite, coopExpansionSuite, hologramsSuite, hologramsFlowSuite, coopReloadSuite, randomTickSuite, breedingSuite, crossesSuite, deliverySuite, incubatorSuite, chamberSuite, journalSuite, fitSuite, upgradesSuite, gaugesSuite, teleportSuite, thrownEggSuite, sleepSuite, profileSuite]
+const SUITES_BY_NAME: readonly SelfTestSuite[] = [...SUITES, nestsSuite, nestsNightSuite, nestsOwnerSuite, coopSuite, coopFreeSuite, coopChicksSuite, coopDaySuite, coopAsleepSuite, coopLossSuite, coopCountSuite, coopCostSuite, coopExpansionSuite, hologramsSuite, hologramsFlowSuite, coopReloadSuite, randomTickSuite, breedingSuite, crossesSuite, deliverySuite, incubatorSuite, chamberSuite, journalSuite, fitSuite, upgradesSuite, gaugesSuite, teleportSuite, thrownEggSuite, sleepSuite, profileSuite]
 
 let running = false
 
@@ -99,6 +101,16 @@ export const handleDebugScriptEvent = ({ id, message, sourceEntity }: ScriptEven
         return
     }
 
+    if (message === ASLEEP) {
+        giveAsleepPictures(player)
+        return
+    }
+
+    if (message === ASLEEP_CHICKS) {
+        giveAsleepChickPictures(player)
+        return
+    }
+
     if (message === RESET) {
         resetBook(player)
         player.sendMessage('The guide book is back to the start')
@@ -107,7 +119,7 @@ export const handleDebugScriptEvent = ({ id, message, sourceEntity }: ScriptEven
 
     const suites = message === ALL ? SUITES : SUITES_BY_NAME.filter(({ name }) => name === message)
     if (suites.length === 0) {
-        player.sendMessage(`Use ${ALL}, ${KIT}, ${PICTURES}, ${CHICKS}, ${RESET} or one suite: ${SUITES_BY_NAME.map(({ name }) => name).join(', ')}`)
+        player.sendMessage(`Use ${ALL}, ${KIT}, ${PICTURES}, ${CHICKS}, ${ASLEEP}, ${ASLEEP_CHICKS}, ${RESET} or one suite: ${SUITES_BY_NAME.map(({ name }) => name).join(', ')}`)
         return
     }
     void runSuites(player, suites)

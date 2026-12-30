@@ -1,7 +1,7 @@
 import { ItemStack, system, type Block, type Dimension, type Entity, type Vector3 } from '@minecraft/server'
 import { showPicture, type Machine } from '../../core/machines'
 import { machineTime } from '../../core/scheduler/MachineClock'
-import { EGG_IN_PROPERTY_ID, GROWN_AT_PROPERTY_ID, nestChickenId, nestChickId, RESIDENT_PROPERTY_ID } from '../../shared/identifiers'
+import { asleepChickenId, asleepChickId, EGG_IN_PROPERTY_ID, GROWN_AT_PROPERTY_ID, nestChickenId, nestChickId, RESIDENT_PROPERTY_ID } from '../../shared/identifiers'
 import { BASKET_BY_CHICKEN, CHICKEN_BY_BASKET, fillBasket, readBasket } from '../basket'
 import { ORE_CHICKENS_BY_ID, readChickenState, spawnOreChicken, type ChickenKind, type ChickenState, type OreChicken } from '../chickens'
 import { growthEnd } from './CoopRule'
@@ -18,6 +18,7 @@ export interface Resident {
 export interface NestGuest {
     readonly kind: ChickenKind
     readonly baby: boolean
+    readonly asleep: boolean
 }
 
 const numberIn = (holder: Entity | ItemStack, propertyId: string): number | undefined => {
@@ -69,7 +70,10 @@ export const sendOut = (chicken: Entity, { eggIn, grownAt }: CoopSlot): void => 
     chicken.setDynamicProperty(GROWN_AT_PROPERTY_ID, grownAt)
 }
 
-const pictureOf = ({ kind, baby }: NestGuest): string => (baby ? nestChickId(kind) : nestChickenId(kind))
+const pictureOf = ({ kind, baby, asleep }: NestGuest): string => {
+    if (asleep) return baby ? asleepChickId(kind) : asleepChickenId(kind)
+    return baby ? nestChickId(kind) : nestChickenId(kind)
+}
 
 export const showNest = (machine: Machine, slot: number, guest: NestGuest | undefined): void => showPicture(machine, slot, guest && pictureOf(guest))
 

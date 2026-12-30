@@ -138,7 +138,10 @@ export class Coop implements MachineKind {
         saveState(machine, { slots, at: now, rate })
         const canLay = sky === 'fair' || effects.simulator > 0
         layingSlots.set(key, runs.map(({ status }) => canLay && status === 'working'))
-        slots.forEach(({ kind, grownAt }, position) => showNest(machine, nests[position], kind && { kind, baby: grownAt !== undefined }))
+        slots.forEach(({ kind, grownAt }, position) => {
+            const baby = grownAt !== undefined
+            showNest(machine, nests[position], kind && { kind, baby, asleep: baby ? sky === 'foul' : !canLay })
+        })
         this.showVacancy(visual, slots.some(({ kind }) => kind === undefined))
         const markWait = markGround(machine, key, slots.map(({ kind }) => SPECIES.get(kind)), hasGround)
         const isFull = runs.some(({ status }) => status === 'full')

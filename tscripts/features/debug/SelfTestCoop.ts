@@ -1,3 +1,4 @@
+import { checkAsleep } from './SelfTestCoopAsleep'
 import { checkBaskets, checkCatchUp, checkFull, checkPlayerPath, checkSeek, checkStrays } from './SelfTestCoopBasics'
 import { checkBirth, checkChickNight, checkChickOutings, checkGrowth, checkStays } from './SelfTestCoopChicks'
 import { checkCost, checkCounting } from './SelfTestCoopCount'
@@ -15,6 +16,8 @@ export const coopFreeSuite = roomSuite('coop_free', [checkTrip, checkMarks, chec
 export const coopChicksSuite = roomSuite('coop_chicks', [checkStays, checkBirth, checkGrowth, checkChickNight, checkChickOutings])
 
 export const coopDaySuite = roomSuite('coop_day', [checkIndoors, checkNoFavourite, checkSleep])
+
+export const coopAsleepSuite = roomSuite('coop_asleep', [checkAsleep])
 
 export const coopLossSuite = roomSuite('coop_loss', [checkLosses, checkBreaks, checkOldSave, checkSavedGenes, checkUnload])
 

@@ -1,5 +1,5 @@
 import { ItemStack, type Player } from '@minecraft/server'
-import { ITEM_IDS, nestChickenId, nestChickId, STATUE_STAGES, statueId } from '../../shared/identifiers'
+import { asleepChickenId, asleepChickId, ITEM_IDS, nestChickenId, nestChickId, STATUE_STAGES, statueId } from '../../shared/identifiers'
 import { ORE_CHICKENS_BY_ID } from '../chickens'
 import { giveItems } from './SelfTestHand'
 import type { SelfTestRecorder } from './types'
@@ -51,3 +51,7 @@ const giveCoopPictures = (player: Player, name: string, idOf: (kind: string) => 
 export const givePictures = (player: Player): void => giveCoopPictures(player, 'chicken', nestChickenId)
 
 export const giveChickPictures = (player: Player): void => giveCoopPictures(player, 'chick', nestChickId)
+
+export const giveAsleepPictures = (player: Player): void => giveCoopPictures(player, 'sleeping chicken', asleepChickenId)
+
+export const giveAsleepChickPictures = (player: Player): void => giveCoopPictures(player, 'sleeping chick', asleepChickId)

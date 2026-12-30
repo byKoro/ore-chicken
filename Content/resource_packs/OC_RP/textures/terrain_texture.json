@@ -79,71 +79,140 @@
     "oc:nest_chicken_wood": {
       "textures": "textures/oc/blocks/nest_chickens/wood"
     },
+    "oc:asleep_chicken_wood": {
+      "textures": "textures/oc/blocks/asleep_chickens/wood"
+    },
     "oc:nest_chicken_stone": {
       "textures": "textures/oc/blocks/nest_chickens/stone"
+    },
+    "oc:asleep_chicken_stone": {
+      "textures": "textures/oc/blocks/asleep_chickens/stone"
     },
     "oc:nest_chicken_coal": {
       "textures": "textures/oc/blocks/nest_chickens/coal"
     },
+    "oc:asleep_chicken_coal": {
+      "textures": "textures/oc/blocks/asleep_chickens/coal"
+    },
     "oc:nest_chicken_clay": {
       "textures": "textures/oc/blocks/nest_chickens/clay"
+    },
+    "oc:asleep_chicken_clay": {
+      "textures": "textures/oc/blocks/asleep_chickens/clay"
     },
     "oc:nest_chicken_sand": {
       "textures": "textures/oc/blocks/nest_chickens/sand"
     },
+    "oc:asleep_chicken_sand": {
+      "textures": "textures/oc/blocks/asleep_chickens/sand"
+    },
     "oc:nest_chicken_ice": {
       "textures": "textures/oc/blocks/nest_chickens/ice"
+    },
+    "oc:asleep_chicken_ice": {
+      "textures": "textures/oc/blocks/asleep_chickens/ice"
     },
     "oc:nest_chicken_slime": {
       "textures": "textures/oc/blocks/nest_chickens/slime"
     },
+    "oc:asleep_chicken_slime": {
+      "textures": "textures/oc/blocks/asleep_chickens/slime"
+    },
     "oc:nest_chicken_magma": {
       "textures": "textures/oc/blocks/nest_chickens/magma"
+    },
+    "oc:asleep_chicken_magma": {
+      "textures": "textures/oc/blocks/asleep_chickens/magma"
     },
     "oc:nest_chicken_end": {
       "textures": "textures/oc/blocks/nest_chickens/end"
     },
+    "oc:asleep_chicken_end": {
+      "textures": "textures/oc/blocks/asleep_chickens/end"
+    },
     "oc:nest_chicken_copper": {
       "textures": "textures/oc/blocks/nest_chickens/copper"
+    },
+    "oc:asleep_chicken_copper": {
+      "textures": "textures/oc/blocks/asleep_chickens/copper"
     },
     "oc:nest_chicken_lapis": {
       "textures": "textures/oc/blocks/nest_chickens/lapis"
     },
+    "oc:asleep_chicken_lapis": {
+      "textures": "textures/oc/blocks/asleep_chickens/lapis"
+    },
     "oc:nest_chicken_quartz": {
       "textures": "textures/oc/blocks/nest_chickens/quartz"
+    },
+    "oc:asleep_chicken_quartz": {
+      "textures": "textures/oc/blocks/asleep_chickens/quartz"
     },
     "oc:nest_chicken_iron": {
       "textures": "textures/oc/blocks/nest_chickens/iron"
     },
+    "oc:asleep_chicken_iron": {
+      "textures": "textures/oc/blocks/asleep_chickens/iron"
+    },
     "oc:nest_chicken_redstone": {
       "textures": "textures/oc/blocks/nest_chickens/redstone"
+    },
+    "oc:asleep_chicken_redstone": {
+      "textures": "textures/oc/blocks/asleep_chickens/redstone"
     },
     "oc:nest_chicken_amethyst": {
       "textures": "textures/oc/blocks/nest_chickens/amethyst"
     },
+    "oc:asleep_chicken_amethyst": {
+      "textures": "textures/oc/blocks/asleep_chickens/amethyst"
+    },
     "oc:nest_chicken_gold": {
       "textures": "textures/oc/blocks/nest_chickens/gold"
+    },
+    "oc:asleep_chicken_gold": {
+      "textures": "textures/oc/blocks/asleep_chickens/gold"
     },
     "oc:nest_chicken_emerald": {
       "textures": "textures/oc/blocks/nest_chickens/emerald"
     },
+    "oc:asleep_chicken_emerald": {
+      "textures": "textures/oc/blocks/asleep_chickens/emerald"
+    },
     "oc:nest_chicken_diamond": {
       "textures": "textures/oc/blocks/nest_chickens/diamond"
+    },
+    "oc:asleep_chicken_diamond": {
+      "textures": "textures/oc/blocks/asleep_chickens/diamond"
     },
     "oc:nest_chicken_gunpowder": {
       "textures": "textures/oc/blocks/nest_chickens/gunpowder"
     },
+    "oc:asleep_chicken_gunpowder": {
+      "textures": "textures/oc/blocks/asleep_chickens/gunpowder"
+    },
     "oc:nest_chicken_obsidian": {
       "textures": "textures/oc/blocks/nest_chickens/obsidian"
+    },
+    "oc:asleep_chicken_obsidian": {
+      "textures": "textures/oc/blocks/asleep_chickens/obsidian"
     },
     "oc:nest_chicken_glowstone": {
       "textures": "textures/oc/blocks/nest_chickens/glowstone"
     },
+    "oc:asleep_chicken_glowstone": {
+      "textures": "textures/oc/blocks/asleep_chickens/glowstone"
+    },
     "oc:nest_chicken_experience": {
       "textures": "textures/oc/blocks/nest_chickens/experience"
     },
+    "oc:asleep_chicken_experience": {
+      "textures": "textures/oc/blocks/asleep_chickens/experience"
+    },
     "oc:nest_chicken_netherite": {
       "textures": "textures/oc/blocks/nest_chickens/netherite"
+    },
+    "oc:asleep_chicken_netherite": {
+      "textures": "textures/oc/blocks/asleep_chickens/netherite"
     }
   }
 }

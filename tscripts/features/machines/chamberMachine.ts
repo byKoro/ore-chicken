@@ -2,7 +2,7 @@ import type { ItemStack } from '@minecraft/server'
 import { advanceWork, showPicture, type Machine, type MachineContext, type MachineKind, type MachineRun } from '../../core/machines'
 import { BREEDING_CHAMBER_COMPONENT_ID, filledBasketId, ITEM_IDS, nestChickId } from '../../shared/identifiers'
 import { CHICKEN_BY_BASKET, fillBasket, readBasket } from '../basket'
-import { canBreed, offspringOf } from '../breeding'
+import { canBreed, countBirth, upcomingOffspring } from '../breeding'
 import { DEFAULT_CHICKEN_STATE, ORE_CHICKENS_BY_ID, type ChickenKind, type OreChicken } from '../chickens'
 import { readUpgrades } from '../upgrades'
 import { BREEDING_CHAMBER } from './catalog'
@@ -69,13 +69,14 @@ export const chamberMachine: MachineKind = {
         const saved = loadState(machine, now)
         let fate = saved.fate ?? Math.random()
         const { state, ticksToNext } = advanceWork(resumeState(saved, key), { cycles, upgrade: effects.speed }, now, BREEDING_CHAMBER, () => {
-            if (!pair || !breed(machine, offspringOf(...pair, fate))) return false
+            if (!pair || !breed(machine, upcomingOffspring(...pair, fate))) return false
+            countBirth(...pair, fate)
             fate = Math.random()
             return true
         })
         saveState(machine, { ...state, key: state.status === 'idle' ? undefined : key, fate })
         machine.setStatus(state.status)
-        if (playerNear) showPicture(machine, offspring, pair && nestChickId(offspringOf(...pair, fate)))
+        if (playerNear) showPicture(machine, offspring, pair && nestChickId(upcomingOffspring(...pair, fate)))
         const soundIn = playerNear && state.status === 'working' ? playWorkSound(machine, context, BREEDING_CHAMBER.sound) : undefined
         return { wakeIn: nextWake(watched, ticksToNext, soundIn), progress: state.progress / BREEDING_CHAMBER.cycleTicks, waitsForRoom: state.status === 'full' }
     },

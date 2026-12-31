@@ -1,7 +1,8 @@
-import { GameMode, system, type Block } from '@minecraft/server'
-import { BREEDING_CHAMBER_ID, filledBasketId, gaugeId, ITEM_IDS, nestChickId, oreChickenId } from '../../shared/identifiers'
-import { BREEDING_RECIPES, offspringOf } from '../breeding'
-import { ORE_CHICKENS_BY_ID, type ChickenKind, type OreChicken } from '../chickens'
+import { GameMode, system, world, type Block } from '@minecraft/server'
+import { nextDraw, type GuaranteedDraw } from '../../shared/GuaranteedDraw'
+import { BREEDING_CHAMBER_ID, crossMissesPropertyId, filledBasketId, gaugeId, ITEM_IDS, nestChickId } from '../../shared/identifiers'
+import { BREEDING_RECIPES, offspringOf, type BreedingRecipe } from '../breeding'
+import type { ChickenKind } from '../chickens'
 import { BREEDING_CHAMBER, machineTime } from '../machines'
 import { checkAll, tally } from './SelfTestChecks'
 import { reset, type CoopContext } from './SelfTestCoopContext'
@@ -12,19 +13,18 @@ import { basketWith, census, censusText, clearDrops, describe, itemAt, placeFaci
 
 const { parents: PARENTS, feed: FEED, baskets: BASKETS, outputs: OUTPUTS, upgrade: UPGRADE, offspring: OFFSPRING, retired: RETIRED } = BREEDING_CHAMBER.slots
 const [OUTPUT] = OUTPUTS
+const [COAL_CROSS] = BREEDING_RECIPES
+const { guarantee: GUARANTEE } = COAL_CROSS
 const CROSS_FATE = 0.1
 const PARENT_FATES = [0.5, 0.9] as const
 const DIRT = 'minecraft:dirt'
 const DRAWS = 1000
-const ROUNDS = 40
 const PROMISE_ROUNDS = 5
 const CROSS_SPOTS = BREEDING_RECIPES.map((_, index) => ({ x: index % 7, z: 3 + 2 * Math.floor(index / 7) }))
 
-const speciesOf = (kind: ChickenKind): OreChicken => {
-    const species = ORE_CHICKENS_BY_ID.get(oreChickenId(kind))
-    if (!species) throw new Error(`${kind} is not in the catalog`)
-    return species
-}
+const missesOf = ({ result }: BreedingRecipe): unknown => world.getDynamicProperty(crossMissesPropertyId(result))
+
+const setMisses = ({ result }: BreedingRecipe, misses: number): void => world.setDynamicProperty(crossMissesPropertyId(result), misses)
 
 const place = (block: Block): Block => placeFacing(block, BREEDING_CHAMBER_ID)
 
@@ -52,8 +52,8 @@ const supplies = (block: Block): string => [FEED, BASKETS].map((slot) => amountA
 const parentsOf = (block: Block): string => PARENTS.map((slot) => describe(itemAt(block, slot))).join(' | ')
 
 const checkDraws = ({ report }: CoopContext): void => {
-    const [first, second] = [speciesOf('stone'), speciesOf('wood')]
-    const drawn = Array.from({ length: DRAWS }, () => offspringOf(first, second, Math.random()))
+    const recipe = COAL_CROSS
+    const drawn = Array.from({ length: DRAWS }, () => offspringOf(recipe, { misses: 0, fate: Math.random() }))
     const count = (species: ChickenKind): number => drawn.filter((kind) => kind === species).length
     const band = (rate: number): readonly [number, number] => {
         const spread = 4 * Math.sqrt(DRAWS * rate * (1 - rate))
@@ -68,12 +68,28 @@ const checkDraws = ({ report }: CoopContext): void => {
         inBand(coal, 0.4) && inBand(stone, 0.3) && inBand(wood, 0.3) && coal + stone + wood === DRAWS,
         `coal ${coal} (band ${band(0.4).join('-')}), stone ${stone}, wood ${wood} (band ${band(0.3).join('-')})`,
     )
-    const forced = BREEDING_RECIPES.filter(({ parents: [a, b], result }) => {
-        const [first, second] = [speciesOf(a), speciesOf(b)]
-        const swapped = [CROSS_FATE, ...PARENT_FATES].some((fate) => offspringOf(first, second, fate) !== offspringOf(second, first, fate))
-        return swapped || offspringOf(first, second, CROSS_FATE) !== result || PARENT_FATES.map((fate) => offspringOf(first, second, fate)).join() !== [a, b].join()
-    })
-    checkAll(report, 'chamber: every cross gives its species or a parent, the same in either slot order', BREEDING_RECIPES.length, forced.map(({ result }) => result))
+    const forced = BREEDING_RECIPES.filter((cross) => [CROSS_FATE, ...PARENT_FATES].map((fate) => offspringOf(cross, { misses: 0, fate })).join() !== [cross.result, ...cross.parents].join())
+    checkAll(report, 'chamber: every cross gives its species or a parent', BREEDING_RECIPES.length, forced.map(({ result }) => result))
+}
+
+const checkGuarantee = ({ report }: CoopContext): void => {
+    const recipe = COAL_CROSS
+    let draw: GuaranteedDraw = { misses: 0, fate: Math.random() }
+    let births = 0
+    const waits: number[] = []
+    for (let chick = 0; chick < DRAWS; chick++) {
+        births++
+        if (offspringOf(recipe, draw) === recipe.result) {
+            waits.push(births)
+            births = 0
+        }
+        draw = nextDraw(draw, recipe)
+    }
+    report.check(
+        `chamber: the new species never takes more than ${GUARANTEE} chicks, and sometimes comes at once`,
+        Math.max(...waits) === GUARANTEE && births < GUARANTEE && waits.includes(1),
+        [1, 2, 3, 4, 5].map((wait) => `${wait}: ${waits.filter((taken) => taken === wait).length}`).join(', '),
+    )
 }
 
 const checkCycle = async (context: CoopContext): Promise<void> => {
@@ -106,7 +122,7 @@ const checkCrosses = async (context: CoopContext): Promise<void> => {
     let births = 0
     await withScreens(context.player, chambers.map(({ block }) => block), async () => {
         await system.waitTicks(30)
-        while (waiting().length > 0 && rounds < ROUNDS) {
+        while (waiting().length > 0 && rounds < GUARANTEE) {
             const open = waiting()
             open.forEach(({ block }) => {
                 put(block, BASKETS, stack(ITEM_IDS.basket, 16))
@@ -131,7 +147,7 @@ const checkCrosses = async (context: CoopContext): Promise<void> => {
         const good = seen.includes(filledBasketId(result)) && seen.every((id) => allowed.includes(id))
         return good ? [] : [`${parents.join(' x ')}: ${tally(seen)}`]
     })
-    checkAll(report, 'chamber: all 14 crosses give their species in real chambers', chambers.length, problems)
+    checkAll(report, 'chamber: all 14 crosses give their species within 5 chicks in real chambers', chambers.length, problems)
     report.info('chamber: crosses', `${births} chicks in ${rounds} rounds`)
 }
 
@@ -172,6 +188,7 @@ const picture = (block: Block): string => typeAt(block, OFFSPRING)
 
 const checkPreview = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
+    const recipe = COAL_CROSS
     const block = place(room.block(2, 3))
     const shown: string[] = []
     const look = async (): Promise<void> => {
@@ -183,7 +200,7 @@ const checkPreview = async (context: CoopContext): Promise<void> => {
         await look()
         put(block, PARENTS[1], basketWith('wood'))
         await look()
-        const fate = stateOf(block).fate
+        setMisses(recipe, 0)
         setState(block, { fate: CROSS_FATE })
         await look()
         put(block, PARENTS[1], basketWith('stone'))
@@ -198,7 +215,7 @@ const checkPreview = async (context: CoopContext): Promise<void> => {
         const wanted = [nestChickId('coal'), nestChickId('stone'), 'empty', nestChickId('coal')]
         report.check(
             'chamber: the picture is a chick, needs both parents, no seeds, and changing baskets draws nothing again',
-            alone === 'empty' && possible.includes(first) && fate !== undefined && rest.join() === wanted.join() && stateOf(block).fate === CROSS_FATE,
+            alone === 'empty' && possible.includes(first) && rest.join() === wanted.join() && stateOf(block).fate === CROSS_FATE,
             shown.join(' '),
         )
     })
@@ -206,9 +223,13 @@ const checkPreview = async (context: CoopContext): Promise<void> => {
 
 const checkPromise = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
-    const blocks = CROSS_SPOTS.map(({ x, z }) => load(place(room.block(x, z)), { kinds: ['stone', 'wood'], seeds: 64, baskets: 16 }))
+    const chambers = BREEDING_RECIPES.map((recipe, index) => ({
+        recipe,
+        block: load(place(room.block(CROSS_SPOTS[index].x, CROSS_SPOTS[index].z)), { kinds: recipe.parents, seeds: 64, baskets: 16 }),
+    }))
+    const blocks = chambers.map(({ block }) => block)
     const problems: string[] = []
-    const seen: string[] = []
+    let births = 0
     let redrawn = 0
     await withScreens(context.player, blocks, async () => {
         await system.waitTicks(30)
@@ -217,18 +238,67 @@ const checkPromise = async (context: CoopContext): Promise<void> => {
             const fates = blocks.map((block) => stateOf(block).fate)
             blocks.forEach((block) => advance(block, 0))
             await until(() => blocks.every((block) => typeAt(block, OUTPUT) !== 'empty'), 60)
-            blocks.forEach((block, index) => {
+            chambers.forEach(({ recipe, block }, index) => {
                 const born = typeAt(block, OUTPUT)
-                const kind = (['coal', 'stone', 'wood'] as const).find((option) => filledBasketId(option) === born)
+                const kind = [recipe.result, ...recipe.parents].find((option) => filledBasketId(option) === born)
                 if (!kind || nestChickId(kind) !== promised[index]) problems.push(`${promised[index]} gave ${born}`)
                 if (stateOf(block).fate !== fates[index]) redrawn++
-                seen.push(born)
+                births++
                 put(block, OUTPUT)
             })
             await system.waitTicks(25)
         }
     })
-    report.check('chamber: the chick is always the one of the picture, and every birth draws the next', problems.length === 0 && redrawn === seen.length, problems.join('; ') || `${tally(seen)}, ${redrawn} drawn again`)
+    report.check('chamber: the chick is always the one of the picture, and every birth draws the next', problems.length === 0 && redrawn === births, problems.join('; ') || `${births} chicks, ${redrawn} drawn again`)
+}
+
+const checkReplaced = async (context: CoopContext): Promise<void> => {
+    const { report, room } = context
+    const recipe = COAL_CROSS
+    const [first, other] = [room.block(2, 3), room.block(4, 3)]
+    const setup: Setup = { kinds: recipe.parents, seeds: 64, baskets: 16 }
+    const [, parent] = recipe.parents
+    const look = async (block: Block): Promise<string> => {
+        await withScreens(context.player, [block], () => system.waitTicks(25))
+        return picture(block)
+    }
+    const showParent = async (block: Block): Promise<string> => {
+        setState(block, { fate: PARENT_FATES[1] })
+        return look(block)
+    }
+    const replace = async (): Promise<void> => {
+        first.dimension.runCommand(`setblock ${first.x} ${first.y} ${first.z} air destroy`)
+        await system.waitTicks(10)
+        clearDrops(first)
+        await look(load(place(first), setup))
+    }
+    setMisses(recipe, GUARANTEE - 2)
+    const before = await showParent(load(place(first), setup))
+    const oldFate = stateOf(first).fate
+    await replace()
+    report.check(
+        'chamber: breaking it and placing it again draws another chick and keeps the count',
+        before === nestChickId(parent) && stateOf(first).fate !== undefined && stateOf(first).fate !== oldFate && missesOf(recipe) === GUARANTEE - 2,
+        `fate ${oldFate} then ${stateOf(first).fate}, ${missesOf(recipe)} misses`,
+    )
+
+    await showParent(first)
+    await showParent(load(place(other), setup))
+    await working(first)
+    advance(first, 0)
+    await until(() => typeAt(first, OUTPUT) !== 'empty', 120)
+    const fourth = typeAt(first, OUTPUT)
+    await replace()
+    setState(first, { fate: PARENT_FATES[1] })
+    const sure = [await look(first), await look(other)]
+    await working(other)
+    advance(other, 0)
+    await until(() => typeAt(other, OUTPUT) !== 'empty', 120)
+    report.check(
+        'chamber: after four chicks without the new species the fifth is it, in any chamber, and the count starts again',
+        fourth === filledBasketId(parent) && sure.every((chick) => chick === nestChickId(recipe.result)) && typeAt(other, OUTPUT) === filledBasketId(recipe.result) && missesOf(recipe) === 0,
+        `fourth ${fourth}, then ${sure.join(' ')}, born ${typeAt(other, OUTPUT)}, ${missesOf(recipe)} misses`,
+    )
 }
 
 const checkHearts = async (context: CoopContext): Promise<void> => {
@@ -378,12 +448,14 @@ const checkBreak = async (context: CoopContext): Promise<void> => {
 
 export const chamberSuite = roomSuite('chamber', [
     checkDraws,
+    checkGuarantee,
     checkCycle,
     checkCrosses,
     checkCannot,
     checkMissing,
     checkPreview,
     checkPromise,
+    checkReplaced,
     checkHearts,
     checkOlder,
     checkRestart,

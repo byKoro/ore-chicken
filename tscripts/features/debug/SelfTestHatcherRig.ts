@@ -1,5 +1,6 @@
 import { ItemStack, system, type Block, type Container, type Player } from '@minecraft/server'
-import { HATCHER_ID, MACHINE_STATE_IDS, MACHINE_STATE_PROPERTY_ID, mineralEggId } from '../../shared/identifiers'
+import { saveDraw, SURE_DRAW, type GuaranteedDraw } from '../../shared/GuaranteedDraw'
+import { HATCHER_ID, hatchDrawPropertyId, MACHINE_STATE_IDS, MACHINE_STATE_PROPERTY_ID, mineralEggId } from '../../shared/identifiers'
 import { decodeMachineState, encodeMachineState, HATCHER, machines, machineTime, type MachineState } from '../machines'
 
 export const { input: INPUT, outputs: OUTPUTS, upgrades: UPGRADES } = HATCHER.slots
@@ -26,8 +27,11 @@ export const ago = (block: Block, ticks: number): void => setState(block, { stat
 
 export const fill = (block: Block, slot: number, typeId: string, amount = 1): void => containerOf(block).setItem(slot, new ItemStack(typeId, amount))
 
+export const setHatchDraw = (kind: string, draw: GuaranteedDraw): void => saveDraw(hatchDrawPropertyId(kind), draw)
+
 export const place = (block: Block, eggs?: { readonly kind: string; readonly amount: number }): Block => {
     block.setType(HATCHER_ID)
+    setHatchDraw(eggs?.kind ?? 'coal', SURE_DRAW)
     if (eggs) fill(block, INPUT, mineralEggId(eggs.kind), eggs.amount)
     return block
 }

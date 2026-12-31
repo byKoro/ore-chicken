@@ -8,24 +8,27 @@
       "crafting_table"
     ],
     "pattern": [
-      "GGG",
+      "RRR",
       "BHB",
-      "GGG"
+      "PPP"
     ],
     "key": {
-      "G": {
-        "item": "minecraft:gold_ingot"
+      "R": {
+        "item": "minecraft:red_wool"
       },
       "B": {
         "item": "oc:basket"
       },
       "H": {
         "item": "minecraft:hay_block"
+      },
+      "P": {
+        "tag": "minecraft:planks"
       }
     },
     "unlock": [
       {
-        "item": "minecraft:gold_ingot"
+        "item": "minecraft:red_wool"
       },
       {
         "item": "minecraft:hay_block"

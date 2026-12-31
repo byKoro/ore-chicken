@@ -1,6 +1,7 @@
 import { ItemStack } from '@minecraft/server'
 import { isPlain, maxAmountOf, type Machine, type MachineContext } from '../../core/machines'
-import { mineralEggId } from '../../shared/identifiers'
+import { loadDraw, saveDraw, SURE_DRAW } from '../../shared/GuaranteedDraw'
+import { hatchDrawPropertyId, mineralEggId } from '../../shared/identifiers'
 import { ORE_CHICKENS_BY_ID } from '../chickens'
 import { readUpgrades } from '../upgrades'
 import { HATCHER } from './catalog'
@@ -8,8 +9,8 @@ import { hatch } from './HatcherRule'
 import { loadState, saveState } from './machineStore'
 import type { HatchResult, Stack } from './types'
 
-const HATCHER_PRODUCTS: ReadonlyMap<string, { readonly item: string; readonly amount: number }> = new Map(
-    [...ORE_CHICKENS_BY_ID.values()].map(({ kind, product }) => [mineralEggId(kind), product]),
+const HATCHER_PRODUCTS: ReadonlyMap<string, { readonly item: string; readonly amount: number; readonly drawId: string }> = new Map(
+    [...ORE_CHICKENS_BY_ID.values()].map(({ kind, product }) => [mineralEggId(kind), { ...product, drawId: hatchDrawPropertyId(kind) }]),
 )
 
 const outputStack = (machine: Machine, slot: number): Stack | undefined => {
@@ -49,12 +50,16 @@ export const runHatcher = (machine: Machine, { now }: MachineContext): HatchResu
             outputs: before,
             upgrade: effects.speed,
             production: effects.production,
+            draw: product ? loadDraw(product.drawId) : SURE_DRAW,
         },
         now,
     )
 
     result.outputs.forEach((stack, index) => writeOutput(machine, outputs[index], before[index], stack))
-    if (eggs && result.eggsUsed > 0) machine.setAmount(input, eggs.amount - result.eggsUsed)
+    if (eggs && product && result.eggsUsed > 0) {
+        machine.setAmount(input, eggs.amount - result.eggsUsed)
+        saveDraw(product.drawId, result.draw)
+    }
     saveState(machine, result.state)
     machine.setStatus(result.state.status)
     return result

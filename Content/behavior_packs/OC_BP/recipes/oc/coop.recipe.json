@@ -8,27 +8,27 @@
       "crafting_table"
     ],
     "pattern": [
-      "PCP",
-      "H H",
-      "PCP"
+      "HHH",
+      "P P",
+      "PDP"
     ],
     "key": {
+      "H": {
+        "item": "minecraft:hay_block"
+      },
       "P": {
         "tag": "minecraft:planks"
       },
-      "C": {
-        "item": "minecraft:copper_ingot"
-      },
-      "H": {
-        "item": "minecraft:hay_block"
+      "D": {
+        "item": "minecraft:wooden_door"
       }
     },
     "unlock": [
       {
-        "item": "minecraft:copper_ingot"
+        "item": "minecraft:hay_block"
       },
       {
-        "item": "minecraft:hay_block"
+        "item": "minecraft:wooden_door"
       }
     ],
     "result": {

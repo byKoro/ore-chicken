@@ -8,24 +8,27 @@
       "crafting_table"
     ],
     "pattern": [
-      "CFC",
-      "CWC",
-      "CCC"
+      "GGG",
+      "GHG",
+      "CFC"
     ],
     "key": {
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "H": {
+        "item": "minecraft:hay_block"
+      },
       "C": {
         "item": "minecraft:cobblestone"
       },
       "F": {
-        "item": "minecraft:flint"
-      },
-      "W": {
-        "item": "minecraft:wheat"
+        "item": "minecraft:furnace"
       }
     },
     "unlock": [
       {
-        "item": "minecraft:cobblestone"
+        "item": "minecraft:furnace"
       },
       {
         "item": "oc:wood_egg"

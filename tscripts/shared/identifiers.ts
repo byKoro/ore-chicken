@@ -90,6 +90,8 @@ export const HATCHER_ID = `${NAMESPACE}:hatcher`
 export const HATCHER_COMPONENT_ID = `${NAMESPACE}:hatcher`
 export const MACHINE_STATE_PROPERTY_ID = `${NAMESPACE}:machine`
 export const MACHINE_CLOCK_PROPERTY_ID = `${NAMESPACE}:clock`
+export const crossMissesPropertyId = (result: string): string => `${NAMESPACE}:cross_misses_${result}`
+export const hatchDrawPropertyId = (kind: string): string => `${NAMESPACE}:hatch_draw_${kind}`
 
 export const MACHINE_STATE_IDS = {
     status: `${NAMESPACE}:status`,

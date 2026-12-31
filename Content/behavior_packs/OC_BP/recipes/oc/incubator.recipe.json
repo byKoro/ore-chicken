@@ -8,30 +8,30 @@
       "crafting_table"
     ],
     "pattern": [
-      "III",
-      "HFH",
-      "III"
+      "PLP",
+      "PGP",
+      "PHP"
     ],
     "key": {
-      "I": {
-        "item": "minecraft:iron_ingot"
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "L": {
+        "item": "minecraft:lantern"
+      },
+      "G": {
+        "item": "minecraft:glass"
       },
       "H": {
         "item": "minecraft:hay_block"
-      },
-      "F": {
-        "item": "minecraft:furnace"
       }
     },
     "unlock": [
       {
-        "item": "minecraft:iron_ingot"
+        "item": "minecraft:lantern"
       },
       {
         "item": "minecraft:hay_block"
-      },
-      {
-        "item": "minecraft:furnace"
       }
     ],
     "result": {

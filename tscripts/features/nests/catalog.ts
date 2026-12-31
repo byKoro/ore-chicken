@@ -28,43 +28,43 @@ export const isSeed = (itemId: string): boolean => SEEDS.has(itemId) || itemId.e
 export const NESTS: readonly NestDefinition[] = [
     {
         kind: 'clay',
-        ingredient: 'minecraft:clay',
+        ingredient: { item: 'minecraft:clay' },
         blockSound: 'gravel',
     },
     {
         kind: 'wood',
-        ingredient: 'minecraft:oak_log',
+        ingredient: { tag: 'minecraft:planks' },
         blockSound: 'wood',
     },
     {
         kind: 'stone',
-        ingredient: 'minecraft:cobblestone',
+        ingredient: { item: 'minecraft:cobblestone' },
         blockSound: 'stone',
     },
     {
         kind: 'sand',
-        ingredient: 'minecraft:sand',
+        ingredient: { item: 'minecraft:sand' },
         blockSound: 'sand',
     },
     {
         kind: 'ice',
-        ingredient: 'minecraft:snow',
+        ingredient: { item: 'minecraft:snow' },
         blockSound: 'snow',
     },
     {
         kind: 'slime',
-        ingredient: 'minecraft:mud',
+        ingredient: { item: 'minecraft:mud' },
         blockSound: 'mud',
     },
     {
         kind: 'magma',
-        ingredient: 'minecraft:netherrack',
+        ingredient: { item: 'minecraft:netherrack' },
         blockSound: 'netherrack',
         dimension: 'nether',
     },
     {
         kind: 'end',
-        ingredient: 'minecraft:end_stone',
+        ingredient: { item: 'minecraft:end_stone' },
         blockSound: 'stone',
         dimension: 'the_end',
     },

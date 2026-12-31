@@ -1,7 +1,9 @@
 import { GameMode, ItemStack, system, world, type Block, type Container, type Player, type Vector3 } from '@minecraft/server'
+import { SURE_DRAW } from '../../shared/GuaranteedDraw'
 import { EGGSHELL_ID, HATCHER_ID, MACHINE_STATE_PROPERTY_ID, mineralEggId } from '../../shared/identifiers'
 import { ORE_CHICKENS_BY_ID } from '../chickens'
 import { hatch, HATCHER, machines, machineTime, type MachineState, type Stack } from '../machines'
+import { rigged } from './SelfTestBoostRig'
 import { checkAll } from './SelfTestChecks'
 import {
     ago,
@@ -16,6 +18,7 @@ import {
     OUTPUTS,
     place,
     propertiesOf,
+    setHatchDraw,
     stateOf,
     typeAt,
     UPGRADE,
@@ -44,6 +47,9 @@ const PERF_LIMIT_MS = 0.6
 const ARROW_TICKS = 90
 const FAR_OFFSET = 1200
 const ROLL_SAMPLES = 500
+const ITEM_SAMPLES = 4000
+const { guarantee: GUARANTEE } = HATCHER.itemOdds
+const NEVER = 0.99
 
 const chickens = [...ORE_CHICKENS_BY_ID.values()]
 
@@ -118,7 +124,7 @@ const checkProducts = async (context: SelfTestContext): Promise<void> => {
     checkAll(report, 'hatcher: every egg opens to its product and amount', chickens.length, problems)
 }
 
-const PLAIN = { upgrade: 0, production: 0 }
+const PLAIN = { upgrade: 0, production: 0, draw: SURE_DRAW }
 const WORKING: MachineState = { status: 'working', progress: 0, updatedAt: 0, roll: undefined }
 const PRODUCT: Stack = { typeId: STONE, amount: 2, maxAmount: 64 }
 const slots = (count: number): (Stack | undefined)[] => Array.from({ length: count }, () => undefined)
@@ -145,6 +151,62 @@ const checkRule = ({ report }: SelfTestContext): void => {
     report.check('hatcher: 1 h of catch-up is 360 eggs, more than 2 h counts as 2 h', hour === 360 && capped === 720, `${hour} and ${capped} eggs`)
 }
 
+const checkItemOdds = ({ report }: SelfTestContext): void => {
+    let draw = SURE_DRAW
+    let misses = 0
+    let longest = 0
+    let hits = 0
+    let shellsAlone = 0
+    let wrong = 0
+    for (let egg = 0; egg < ITEM_SAMPLES; egg++) {
+        const result = hatch(WORKING, { eggs: 1, product: PRODUCT, outputs: slots(6), ...PLAIN, draw }, EGG_TICKS)
+        const items = total(result.outputs, STONE)
+        if (result.eggsUsed !== 1 || (items !== 0 && items !== PRODUCT.amount)) wrong++
+        if (items > 0) hits++
+        else shellsAlone += total(result.outputs, EGGSHELL_ID)
+        misses = items > 0 ? 0 : misses + 1
+        longest = Math.max(longest, misses)
+        draw = result.draw
+    }
+    const share = hits / ITEM_SAMPLES
+    report.check(
+        `hatcher: about 6 in 10 eggs give the item, never ${GUARANTEE} failures in a row, and a shell can come alone`,
+        wrong === 0 && share > 0.58 && share < 0.65 && longest === GUARANTEE - 1 && shellsAlone > 0,
+        `${(share * 100).toFixed(1)} %, longest run without item ${longest}, ${shellsAlone} shells alone`,
+    )
+}
+
+const isFairShare = (items: number): boolean => items % 2 === 0 && items >= 46 && items <= 110
+
+const checkMisses = async (context: SelfTestContext): Promise<void> => {
+    const { report, arena } = context
+    await reset(arena)
+    const cell = arena.cell(0)
+    const open = async (eggs: number): Promise<number> => {
+        ago(cell, eggs * EGG_TICKS)
+        await waitFor(() => typeAt(cell, INPUT) === 'empty', 120)
+        return outputAmount(cell, COAL)
+    }
+    await rigged(NEVER, async () => {
+        place(cell, { kind: 'coal', amount: 2 })
+        setHatchDraw('coal', { misses: 0, fate: NEVER })
+        const first = await open(2)
+        arena.dimension.runCommand(`setblock ${cell.x} ${cell.y} ${cell.z} air destroy`)
+        await system.waitTicks(5)
+        clearItems(arena, cell.center())
+        cell.setType(HATCHER_ID)
+        fill(cell, INPUT, COAL_EGG, 1)
+        const third = await open(1)
+        fill(cell, INPUT, COAL_EGG, 1)
+        const fourth = await open(1)
+        report.check(
+            'hatcher: three eggs without item, then the fourth gives it, also after breaking and placing it again',
+            first === 0 && third === 0 && fourth === 2,
+            `coal after 2, 3 and 4 eggs: ${first}, ${third}, ${fourth}`,
+        )
+    })
+}
+
 const checkCatchUp = async (context: SelfTestContext): Promise<void> => {
     const { report, arena } = context
     await reset(arena)
@@ -157,14 +219,14 @@ const checkCatchUp = async (context: SelfTestContext): Promise<void> => {
     await system.waitTicks(15)
     report.check(
         'hatcher: 1 h unloaded, limited by the eggs',
-        amountAt(long, INPUT) === 0 && outputAmount(long, COAL) === 128,
+        amountAt(long, INPUT) === 0 && isFairShare(outputAmount(long, COAL)),
         `${outputAmount(long, COAL)} coal`,
     )
     const { progress } = stateOf(short)
     report.check('hatcher: a short absence keeps the progress of the next egg', amountAt(short, INPUT) === 1 && progress >= 100 && progress < EGG_TICKS, `${amountAt(short, INPUT)} egg left, progress ${progress}`)
     report.check(
-        'hatcher: a real run of 64 eggs gives 128 cobblestone with some shell',
-        outputAmount(beyond, 'minecraft:cobblestone') === 128 && outputAmount(beyond, EGGSHELL_ID) > 0,
+        'hatcher: a real run of 64 eggs gives about 6 in 10 of 128 cobblestone with some shell',
+        isFairShare(outputAmount(beyond, 'minecraft:cobblestone')) && outputAmount(beyond, EGGSHELL_ID) > 0,
         `${outputAmount(beyond, 'minecraft:cobblestone')} cobblestone, ${outputAmount(beyond, EGGSHELL_ID)} shell`,
     )
 }
@@ -248,7 +310,7 @@ const checkSaved = async (context: SelfTestContext): Promise<void> => {
         return block
     })
     await system.waitTicks(EGG_TICKS + 40)
-    const problems = blocks.flatMap((block, index) => (outputAmount(block, COAL) === 2 && stateOf(block).progress === 0 ? [] : [broken[index]]))
+    const problems = blocks.flatMap((block, index) => (typeAt(block, INPUT) === 'empty' && stateOf(block).progress === 0 ? [] : [broken[index]]))
     checkAll(report, 'hatcher: invalid saved state falls back to the defaults', broken.length, problems)
     const bytes = Math.max(...blocks.map((block) => propertiesOf(block).totalByteCount()))
     report.check('hatcher: saved state is under 1024 bytes', bytes < 1024, `${bytes} bytes`)
@@ -448,12 +510,12 @@ const checkUnload = async ({ report, arena }: SelfTestContext): Promise<void> =>
         await waitFor(() => dimension.getBlock(far) !== undefined, 400)
         const found = await waitFor(() => {
             const again = dimension.getBlock(far)
-            return again !== undefined && outputAmount(again, COAL) === 6
+            return again !== undefined && typeAt(again, INPUT) === 'empty'
         }, 200)
         const again = dimension.getBlock(far)
         report.check(
             'hatcher: after unload and load it is found and caught up',
-            unloaded && again !== undefined && outputAmount(again, COAL) === 6,
+            unloaded && again !== undefined && typeAt(again, INPUT) === 'empty' && outputAmount(again, COAL) >= 2,
             `unloaded=${unloaded} after ${unloadTicks} ticks; caught up ${found} ticks after load; ${again ? outputAmount(again, COAL) : 0} coal`,
         )
         again?.setType(AIR)
@@ -496,7 +558,7 @@ const checkCost = async (context: SelfTestContext): Promise<void> => {
     const mean = (sum + heartbeatMs) / spent.length
     report.check(
         `hatcher: ${PERF_COUNT} working hatchers cost under ${PERF_LIMIT_MS} ms per tick`,
-        mean < PERF_LIMIT_MS && blocks.every((block) => stateOf(block).status === 'working' && outputAmount(block, COAL) > 0),
+        mean < PERF_LIMIT_MS && blocks.every((block) => stateOf(block).status === 'working' && amountAt(block, INPUT) < 64),
         `${mean.toFixed(3)} ms/tick over ${spent.length} ticks, worst tick ${Math.max(...spent)} ms; heartbeat ${heartbeats} calls, ${heartbeatMs} ms in all`,
     )
 }
@@ -508,8 +570,10 @@ const run = async (context: SelfTestContext): Promise<void> => {
     try {
         await goNear(context)
         checkRule(context)
+        checkItemOdds(context)
         await checkTiming(context)
         await checkProducts(context)
+        await checkMisses(context)
         await checkCatchUp(context)
         await checkFull(context)
         await checkForeign(context)

@@ -8,8 +8,7 @@
       "crafting_table"
     ],
     "pattern": [
-      "W W",
-      "#W#",
+      "WWW",
       "###"
     ],
     "key": {
@@ -17,15 +16,12 @@
         "item": "minecraft:wheat"
       },
       "#": {
-        "item": "minecraft:oak_log"
+        "tag": "minecraft:planks"
       }
     },
     "unlock": [
       {
         "item": "minecraft:wheat"
-      },
-      {
-        "item": "minecraft:oak_log"
       }
     ],
     "result": {

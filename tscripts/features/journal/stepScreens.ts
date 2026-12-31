@@ -53,9 +53,9 @@ const craftCells = (facts: BookFacts, step: BookStep, { craft }: StepPage, here:
 
 const productCells = ({ product }: StepPage, here: Target): readonly Cell[] => {
     if (!product) return []
-    const { egg, item, amount, text } = product
+    const { label, egg, item, amount, text } = product
     return [
-        [PAGE_CELLS.sideLabel, { text: { translate: 'oc.book.label.in_hatcher' }, target: here }],
+        [PAGE_CELLS.sideLabel, { text: label, target: here }],
         [PAGE_CELLS.egg, { text: { text: SHOWN }, icon: egg, target: here }],
         [PAGE_CELLS.product, { text: amountText(amount), icon: item, target: here }],
         [PAGE_CELLS.productText, { text, target: here }],

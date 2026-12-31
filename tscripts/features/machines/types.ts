@@ -1,4 +1,5 @@
 import type { Gauge, WorkState, WorkTiming } from '../../core/machines'
+import type { GuaranteedDraw, Odds } from '../../shared/GuaranteedDraw'
 import type { UpgradeEffect } from '../upgrades'
 
 export interface IncubatorSlots {
@@ -43,6 +44,7 @@ export interface MachineDefinition<Slots> extends WorkTiming {
 
 export interface HatcherDefinition extends MachineDefinition<HatcherSlots> {
     readonly shellChance: number
+    readonly itemOdds: Odds
 }
 
 export interface IncubatorDefinition extends MachineDefinition<IncubatorSlots> {
@@ -79,11 +81,13 @@ export interface HatchSupply {
     readonly outputs: readonly (Stack | undefined)[]
     readonly upgrade: number
     readonly production: number
+    readonly draw: GuaranteedDraw
 }
 
 export interface HatchResult {
     readonly state: MachineState
     readonly eggsUsed: number
+    readonly draw: GuaranteedDraw
     readonly outputs: readonly (Stack | undefined)[]
     readonly ticksToNext: number | undefined
 }

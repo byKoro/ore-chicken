@@ -87,6 +87,7 @@ const chickenPage = (facts: BookFacts, chicken: OreChicken): StepPage => {
             row(vanillaPicture(feedItems[0]), 'food', sterile ? words('food.chick', food) : food),
         ],
         product: {
+            label: words('label.chance', percent(facts.hatcher.itemOdds.chance * 100)),
             egg: eggPicture(kind),
             item: pictureOf(product.item, facts.chickens, facts.upgrades),
             amount: product.amount,
@@ -104,7 +105,7 @@ const upgradePage = (facts: BookFacts, family: 'speed' | 'production', level: nu
         rows: [
             row(rendered('hatcher'), 'where', words(`${family}.where`)),
             row(family === 'speed' ? CLOCK : eggPicture('coal'), 'effect', words(`${family}.effect`, percent(value))),
-            row(itemPicture(`upgrades/${family}_${level}`), 'repeated', words('repeated')),
+            row(itemPicture(`upgrades/${family}_${level}`), 'repeated', words(`${family}.repeated`)),
         ],
     }
 }
@@ -146,7 +147,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
     }),
     hatcher: ({ hatcher }) => ({
         name: machineName(HATCHER_ID),
-        text: words('text.hatcher'),
+        text: words('text.hatcher', percent(hatcher.itemOdds.chance * 100), number(hatcher.itemOdds.guarantee)),
         rows: [
             timeRow('hatcher', hatcher.cycleTicks / TICKS_PER_SECOND),
             row(itemPicture('eggshell'), 'eggshell', words('hatcher.eggshell', percent(hatcher.shellChance * 100))),
@@ -179,9 +180,9 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
             row(blockPicture('chest'), 'output', words('incubator.output')),
         ],
     }),
-    breeding_chamber: ({ chamber }) => ({
+    breeding_chamber: ({ chamber, recipes: [{ guarantee }] }) => ({
         name: machineName(BREEDING_CHAMBER_ID),
-        text: words('text.breeding_chamber'),
+        text: words('text.breeding_chamber', number(guarantee)),
         rows: [
             timeRow('breeding_chamber', chamber.cycleTicks / TICKS_PER_SECOND / SECONDS_PER_MINUTE),
             row(itemPicture('basket/basket'), 'input', words('breeding_chamber.input', number(chamber.feedPerChick))),

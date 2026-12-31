@@ -8,16 +8,19 @@
       "crafting_table"
     ],
     "pattern": [
-      "PPP",
-      "PHP",
+      "HHH",
+      "PSP",
       "PPP"
     ],
     "key": {
+      "H": {
+        "item": "minecraft:hay_block"
+      },
       "P": {
         "tag": "minecraft:planks"
       },
-      "H": {
-        "item": "minecraft:hay_block"
+      "S": {
+        "item": "oc:eggshell"
       }
     },
     "unlock": [

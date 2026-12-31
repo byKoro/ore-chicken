@@ -69,7 +69,7 @@ export class MachineRegistry {
         onBreak: ({ block, brokenBlockPermutation }) => this.remove(block, brokenBlockPermutation.type.id),
     }
 
-    private readonly queue = new WakeQueue<MachineEntry>()
+    private readonly queue = new WakeQueue<MachineEntry>('Machines')
     private readonly byBlock = new Map<string, MachineKind>()
     private readonly visuals = new Set<string>()
 
@@ -138,10 +138,11 @@ export class MachineRegistry {
 
     tick(): void {
         const tick = system.currentTick
-        const due = this.queue.takeDue(tick)
-        if (due.length === 0) return
-        const round: Round = { tick, now: machineTime(tick), players: playerPositions(), dimensions: new Map() }
-        due.forEach(([key, entry]) => this.wake(key, entry, round))
+        let round: Round | undefined
+        this.queue.run(tick, (key, entry) => {
+            round ??= { tick, now: machineTime(tick), players: playerPositions(), dimensions: new Map() }
+            this.wake(key, entry, round)
+        })
     }
 
     private isSameMachine({ blockId, visualId }: MachineKind, block: Block): boolean {

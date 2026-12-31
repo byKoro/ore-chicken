@@ -19,6 +19,7 @@ export const HATCHER: HatcherDefinition = {
     upgrades: ['speed', 'production'],
     cycleTicks: 10 * TICKS_PER_SECOND,
     shellChance: 0.3,
+    itemOdds: { chance: 0.6, guarantee: 4 },
 }
 
 export const INCUBATOR: IncubatorDefinition = {

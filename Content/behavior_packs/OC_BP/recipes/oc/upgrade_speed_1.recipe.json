@@ -9,7 +9,7 @@
     ],
     "pattern": [
       "SMS",
-      "MCM",
+      "TCT",
       "SMS"
     ],
     "key": {
@@ -19,8 +19,11 @@
       "M": {
         "item": "minecraft:iron_ingot"
       },
+      "T": {
+        "item": "minecraft:redstone"
+      },
       "C": {
-        "item": "minecraft:paper"
+        "tag": "minecraft:egg"
       }
     },
     "unlock": [
@@ -28,7 +31,7 @@
         "item": "oc:eggshell"
       },
       {
-        "item": "minecraft:paper"
+        "item": "minecraft:redstone"
       }
     ],
     "result": {

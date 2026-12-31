@@ -1,4 +1,5 @@
 import type { RawMessage } from '@minecraft/server'
+import type { Odds } from '../../shared/GuaranteedDraw'
 import type { BreedingRecipe } from '../breeding'
 import type { ChickenKind, OreChicken } from '../chickens'
 import type { NestDefinition } from '../nests'
@@ -10,7 +11,7 @@ export interface BookFacts {
     readonly recipes: readonly BreedingRecipe[]
     readonly nests: readonly NestDefinition[]
     readonly nestRules: { readonly arriveSeconds: readonly [number, number]; readonly seedSeconds: number; readonly wildSpeed: number; readonly maxEggs: number }
-    readonly hatcher: { readonly cycleTicks: number; readonly shellChance: number }
+    readonly hatcher: { readonly cycleTicks: number; readonly shellChance: number; readonly itemOdds: Odds }
     readonly incubator: { readonly cycleTicks: number }
     readonly chamber: { readonly cycleTicks: number; readonly feedPerChick: number }
     readonly coopTimes: { readonly eggSeconds: readonly [number, number] }
@@ -64,6 +65,7 @@ export interface PageRow {
 }
 
 export interface PageProduct {
+    readonly label: RawMessage
     readonly egg: string
     readonly item: string
     readonly amount: number

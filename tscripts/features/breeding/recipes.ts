@@ -1,17 +1,17 @@
+import type { Odds } from '../../shared/GuaranteedDraw'
 import type { ChickenKind } from '../chickens'
 
-export interface BreedingRecipe {
+export interface BreedingRecipe extends Odds {
     readonly parents: readonly [ChickenKind, ChickenKind]
     readonly result: ChickenKind
-    readonly chance: number
 }
 
-const CROSS_CHANCE = 0.4
+const CROSS_ODDS: Odds = { chance: 0.4, guarantee: 5 }
 
 const cross = (first: ChickenKind, second: ChickenKind, result: ChickenKind): BreedingRecipe => ({
     parents: [first, second],
     result,
-    chance: CROSS_CHANCE,
+    ...CROSS_ODDS,
 })
 
 export const BREEDING_RECIPES: readonly BreedingRecipe[] = [

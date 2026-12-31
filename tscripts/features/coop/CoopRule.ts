@@ -1,3 +1,4 @@
+import { successes } from '../../shared/chance'
 import { COOP, COOP_TIMES } from './catalog'
 import type { CoopState } from './types'
 
@@ -34,13 +35,6 @@ export const layUntil = (eggIn: number, room: number, random: Random = Math.rand
         left += drawEgg(random)
     }
     return { cycles, eggIn: Math.max(0, left) }
-}
-
-const successes = (tries: number, percent: number, random: Random): number => {
-    const chance = (percent % 100) / 100
-    let count = tries * Math.floor(percent / 100)
-    for (let attempt = 0; chance > 0 && attempt < tries; attempt++) if (random() < chance) count++
-    return count
 }
 
 export const laidEggs = (cycles: number, production: number, random: Random = Math.random): number => cycles + successes(cycles, production, random)

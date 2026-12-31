@@ -1,4 +1,6 @@
 import { workedTicks } from '../../core/machines'
+import { SURE_DRAW } from '../../shared/GuaranteedDraw'
+import { upgradeId } from '../../shared/identifiers'
 import { laidEggs } from '../coop'
 import { decodeMachineState, hatch, HATCHER, type MachineState, type Stack } from '../machines'
 import { effectsOf, UPGRADES, type UpgradeEffect } from '../upgrades'
@@ -7,7 +9,6 @@ import type { CoopContext } from './SelfTestCoopContext'
 
 const DRAWS = 4000
 const HATCHES = 2000
-const BATCH = 500
 const HOUR = 72000
 const COAL = 'minecraft:coal'
 const VALUES: Readonly<Record<UpgradeEffect, readonly number[]>> = {
@@ -49,7 +50,7 @@ const product: Stack = { typeId: COAL, amount: 2, maxAmount: 64 }
 const room = (slots: number): undefined[] => Array.from({ length: slots }, () => undefined)
 
 const checkTime = ({ report }: CoopContext): void => {
-    const supply = { eggs: 64, product, outputs: room(64), upgrade: 50, production: 0 }
+    const supply = { eggs: 64, product, outputs: room(64), upgrade: 50, production: 0, draw: SURE_DRAW }
     const changed = hatch(working({ upgrade: 0 }), supply, 100)
     const after = hatch(changed.state, supply, 140)
     report.check(
@@ -74,26 +75,22 @@ const checkTime = ({ report }: CoopContext): void => {
     )
 }
 
-const hatchMany = (production: number): { readonly eggsUsed: number; readonly outputs: readonly (Stack | undefined)[] } => {
-    let outputs: readonly (Stack | undefined)[] = room(600)
-    let eggsUsed = 0
-    while (eggsUsed < HATCHES) {
-        const batch = hatch(working({}), { eggs: BATCH, product, outputs, upgrade: 0, production }, BATCH * HATCHER.cycleTicks)
-        outputs = batch.outputs
-        eggsUsed += batch.eggsUsed
-    }
-    return { eggsUsed, outputs }
-}
+const hatchedCoal = (production: number, random?: () => number): number =>
+    hatch(working({}), { eggs: 1, product, outputs: room(6), upgrade: 0, production, draw: SURE_DRAW }, HATCHER.cycleTicks, random).outputs.reduce(
+        (total, slot) => total + (slot?.typeId === COAL ? slot.amount : 0),
+        0,
+    )
+
+const hatchMany = (production: number): number => Array.from({ length: HATCHES }, () => hatchedCoal(production)).reduce((total, amount) => total + amount, 0)
 
 const checkChances = ({ report }: CoopContext): void => {
     for (const percent of [15, 30, 50]) {
         const extra = laidEggs(DRAWS, percent) - DRAWS
         report.check(`upgrades: production ${percent} % on coop eggs`, inBand(extra, DRAWS, percent / 100), `${extra} extra of ${DRAWS}, band ${band(DRAWS, percent / 100).join('-')}`)
-        const hatched = hatchMany(percent)
-        const items = hatched.outputs.reduce((total, slot) => total + (slot?.typeId === COAL ? slot.amount : 0), 0) - HATCHES * product.amount
+        const items = hatchMany(percent) - HATCHES * product.amount
         report.check(
             `upgrades: production ${percent} % on every product item of the hatcher`,
-            hatched.eggsUsed === HATCHES && inBand(items, HATCHES * product.amount, percent / 100),
+            inBand(items, HATCHES * product.amount, percent / 100),
             `${items} extra of ${HATCHES * product.amount}, band ${band(HATCHES * product.amount, percent / 100).join('-')}`,
         )
     }
@@ -105,4 +102,22 @@ const checkSureEggs = ({ report }: CoopContext): void => {
     report.check('upgrades: production over 100 % gives one sure egg and a chance of another', lucky === 18 && unlucky === 12, `${unlucky} to ${lucky} eggs from 6`)
 }
 
-export const upgradeRuleChecks = [checkCatalog, checkSpeed, checkTime, checkChances, checkSureEggs]
+const checkFullHatcher = ({ report }: CoopContext): void => {
+    const cases = [
+        { levels: [3, 3], items: [4, 4] },
+        { levels: [3, 3, 1], items: [4, 6] },
+        { levels: [3, 3, 2], items: [4, 6] },
+        { levels: [3, 3, 3], items: [6, 6] },
+    ]
+    const got = cases.map(({ levels }) => {
+        const { production } = effectsOf(levels.map((level) => upgradeId('production', level)))
+        return [0.99, 0].map((random) => hatchedCoal(production, () => random))
+    })
+    const wrong = cases.filter(({ items }, index) => got[index].join() !== items.join())
+    checkAll(report, 'upgrades: in the hatcher two production III double and three triple every item', cases.length, wrong.map(({ levels }) => levels.join('+')))
+    const mean = (production: number): number => hatchMany(production) / (HATCHES * product.amount)
+    const [some, more] = [mean(115), mean(130)]
+    report.check('upgrades: past 100 % every point counts twice in the hatcher', Math.abs(some - 2.3) < 0.04 && Math.abs(more - 2.6) < 0.04, `${some} for 2.3, ${more} for 2.6`)
+}
+
+export const upgradeRuleChecks = [checkCatalog, checkSpeed, checkTime, checkChances, checkSureEggs, checkFullHatcher]

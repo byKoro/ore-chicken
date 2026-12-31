@@ -2,13 +2,14 @@ import { system, world, type Block, type Vector3 } from '@minecraft/server'
 import type { Gauge, MachineKind } from '../../core/machines'
 import { GAUGE_STEPS } from '../../core/machines/catalog'
 import { blockKey } from '../../shared/blocks'
+import { SURE_DRAW } from '../../shared/GuaranteedDraw'
 import { BREEDING_CHAMBER_ID, COOP_ID, HATCHER_ID, INCUBATOR_ID, ITEM_IDS, mineralEggId, nestChickenId, nestChickId } from '../../shared/identifiers'
 import { COOP, coops } from '../coop'
 import { BREEDING_CHAMBER, chamberMachine, HATCHER, hatcherMachine, INCUBATOR, incubatorMachine, machines, machineTime } from '../machines'
 import type { CoopContext } from './SelfTestCoopContext'
 import { slotsOf } from './SelfTestCoopRig'
 import { basketWith, placeFacing, put, stack } from './SelfTestFlowRig'
-import { stateOf, typeAt, waitFor } from './SelfTestHatcherRig'
+import { setHatchDraw, stateOf, typeAt, waitFor } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 
 export const NOTICE_LIMIT = 115
@@ -55,7 +56,10 @@ export const SLEEPERS: readonly Sleeper[] = [
         spot: { x: 2, z: 0 },
         upgrade: HATCHER.slots.upgrades[0],
         work: { gauge: HATCHER.gauges[0], cycleTicks: HATCHER.cycleTicks },
-        supply: (block) => put(block, HATCHER.slots.input, stack(mineralEggId('coal'), HATCHER_EGGS)),
+        supply: (block) => {
+            setHatchDraw('coal', SURE_DRAW)
+            put(block, HATCHER.slots.input, stack(mineralEggId('coal'), HATCHER_EGGS))
+        },
         noticed: isWorking,
     },
     {

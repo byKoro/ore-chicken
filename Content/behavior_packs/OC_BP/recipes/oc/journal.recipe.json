@@ -12,7 +12,7 @@
         "item": "minecraft:book"
       },
       {
-        "item": "minecraft:egg"
+        "tag": "minecraft:egg"
       }
     ],
     "unlock": [

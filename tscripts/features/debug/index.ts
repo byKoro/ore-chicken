@@ -16,6 +16,7 @@ import { copperSuite } from './SelfTestCopper'
 import { crossesSuite } from './SelfTestCrosses'
 import { deliverySuite } from './SelfTestDelivery'
 import { gaugesSuite } from './SelfTestGauges'
+import { farmSuite } from './SelfTestFarm'
 import { fitSuite } from './SelfTestFit'
 import { picturesSuite } from './SelfTestPictures'
 import { journalSuite } from './SelfTestJournal'
@@ -44,7 +45,7 @@ const CHICKS = 'chicks' as const
 const ASLEEP = 'asleep' as const
 const ASLEEP_CHICKS = 'asleep_chicks' as const
 const SUITES: readonly SelfTestSuite[] = [catalogSuite, chickensSuite, convertSuite, basketSuite, copperSuite, statueSuite, lineageSuite, hatcherSuite]
-const SUITES_BY_NAME: readonly SelfTestSuite[] = [...SUITES, nestsSuite, nestsNightSuite, nestsOwnerSuite, coopSuite, coopFreeSuite, coopChicksSuite, coopDaySuite, coopAsleepSuite, coopLossSuite, coopCountSuite, coopCostSuite, coopExpansionSuite, hologramsSuite, hologramsFlowSuite, coopReloadSuite, randomTickSuite, breedingSuite, crossesSuite, deliverySuite, incubatorSuite, chamberSuite, journalSuite, fitSuite, picturesSuite, upgradesSuite, gaugesSuite, teleportSuite, thrownEggSuite, sleepSuite, profileSuite]
+const SUITES_BY_NAME: readonly SelfTestSuite[] = [...SUITES, nestsSuite, nestsNightSuite, nestsOwnerSuite, coopSuite, coopFreeSuite, coopChicksSuite, coopDaySuite, coopAsleepSuite, coopLossSuite, coopCountSuite, coopCostSuite, coopExpansionSuite, hologramsSuite, hologramsFlowSuite, coopReloadSuite, randomTickSuite, breedingSuite, crossesSuite, deliverySuite, incubatorSuite, chamberSuite, journalSuite, fitSuite, picturesSuite, upgradesSuite, gaugesSuite, teleportSuite, thrownEggSuite, sleepSuite, farmSuite, profileSuite]
 
 let running = false
 

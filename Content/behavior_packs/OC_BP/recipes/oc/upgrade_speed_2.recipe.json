@@ -9,7 +9,7 @@
     ],
     "pattern": [
       "SMS",
-      "MCM",
+      "TCT",
       "SMS"
     ],
     "key": {
@@ -18,6 +18,9 @@
       },
       "M": {
         "item": "minecraft:gold_ingot"
+      },
+      "T": {
+        "item": "minecraft:redstone_block"
       },
       "C": {
         "item": "oc:upgrade_speed_1"

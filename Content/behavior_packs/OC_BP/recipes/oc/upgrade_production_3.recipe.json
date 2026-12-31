@@ -9,7 +9,7 @@
     ],
     "pattern": [
       "SMS",
-      "MCM",
+      "TCT",
       "SMS"
     ],
     "key": {
@@ -17,7 +17,10 @@
         "item": "oc:eggshell"
       },
       "M": {
-        "item": "minecraft:netherite_scrap"
+        "item": "minecraft:diamond"
+      },
+      "T": {
+        "item": "minecraft:lapis_block"
       },
       "C": {
         "item": "oc:upgrade_production_2"

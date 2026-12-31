@@ -1,5 +1,6 @@
 import { ItemStack, system, type Block, type Container } from '@minecraft/server'
 import { isStore } from '../../shared/blocks'
+import { SURE_DRAW } from '../../shared/GuaranteedDraw'
 import {
     BREEDING_CHAMBER_ID,
     COOP_ID,
@@ -14,7 +15,7 @@ import {
 import { COOP } from '../coop'
 import { BREEDING_CHAMBER, HATCHER, INCUBATOR, machineTime, machines } from '../machines'
 import { reset, type CoopContext } from './SelfTestCoopContext'
-import { amountAt, containerOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
+import { amountAt, containerOf, setHatchDraw, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 import { basketWith, census, censusText, clearDrops, describe, itemAt, placeFacing, put, roomSuite, set, stack, until } from './SelfTestFlowRig'
 import { eggsOf, house, layNow, setSlot, settle, slotsOf } from './SelfTestCoopRig'
 
@@ -62,6 +63,7 @@ const checkChain = async (context: CoopContext): Promise<void> => {
     house(coop, 0, { kind: 'stone', name: 'Flow' })
     await settle(coop)
     const start = system.currentTick
+    setHatchDraw('stone', SURE_DRAW)
     layNow(coop)
     const arrived = await until(() => countIn(chest, COBBLE) === 2, 1600)
     const slot = slotsOf(coop)[0]
@@ -217,8 +219,10 @@ const checkFacing = async (context: CoopContext): Promise<void> => {
         held,
     )
     OUT.forEach((slot) => [left, right].forEach((block) => put(block, slot)))
+    setHatchDraw('stone', SURE_DRAW)
     put(left, OUT[0], stack(EGG, 2))
-    const hatched = await until(() => countIn(right, COBBLE) === 4, 600)
+    await until(() => countIn(right, EGG) === 2, 60)
+    const hatched = await until(() => countIn(right, EGG) === 0 && countIn(right, COBBLE) >= 2, 600)
     await system.waitTicks(60)
     report.check(
         'delivery: eggs move once, into the input, and never come back',

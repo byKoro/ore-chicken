@@ -1,6 +1,6 @@
 import { drawEgg, layUntil } from '../coop'
 import { NEST_RULES } from './catalog'
-import type { NestDefinition } from './types'
+import type { NestDefinition, NestState } from './types'
 
 const TICKS_PER_SECOND = 20
 
@@ -13,6 +13,9 @@ export const attractsIn = ({ dimension }: NestDefinition, dimensionId: string): 
     dimension === undefined || dimensionId === `minecraft:${dimension}`
 
 export const feedSeed = (dueAt: number): number => dueAt - NEST_RULES.seedSeconds * TICKS_PER_SECOND
+
+export const hurried = (state: NestState, bonus: number): NestState =>
+    bonus === 0 || state.dueAt === undefined ? state : { ...state, dueAt: state.dueAt - bonus }
 
 export const nestLayTicks = (random: () => number = Math.random): number => Math.round(drawEgg(random) / NEST_RULES.wildSpeed)
 

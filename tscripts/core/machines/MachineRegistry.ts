@@ -1,6 +1,7 @@
 import { system, world, type Block, type BlockCustomComponent, type Dimension, type Entity, type Vector3 } from '@minecraft/server'
 import { blockAt, blockKey } from '../../shared/blocks'
 import { machineTime } from '../scheduler/MachineClock'
+import { boostedWait, timeBoosts, type BoostFactor } from '../scheduler/TimeBoosts'
 import { WakeQueue } from '../scheduler/WakeQueue'
 import { deliver, type Delivery } from './delivery'
 import { removeDroppedGauges, showGauges } from './gauges'
@@ -102,6 +103,12 @@ export class MachineRegistry {
         this.queue.schedule(blockKey(block.dimension.id, block.location), NEXT_TICK)
     }
 
+    speedUp(block: Block, factor: BoostFactor): void {
+        if (!this.entryOf(block)) return
+        timeBoosts.start(blockKey(block.dimension.id, block.location), factor)
+        this.touch(block)
+    }
+
     opened(block: Block, viewer: Entity | undefined): void {
         if (viewer) this.entryOf(block)?.viewers.add(viewer.id)
         this.touch(block)
@@ -181,11 +188,12 @@ export class MachineRegistry {
         const { tick, now, players } = round
         forgetGoneViewers(entry, players)
         const playerNear = players.some((player) => isWithin(player, entry, NEAR_REACH))
-        const context: MachineContext = { key, tick, now, playerNear, watched: entry.viewers.size > 0 }
+        const boost = timeBoosts.take(key, tick)
+        const context: MachineContext = { key, tick, now, bonus: boost.bonus, playerNear, watched: entry.viewers.size > 0 }
         const run = kind.run(machine, context, visual)
         if (playerNear) showGauges(machine, kind.gauges, run.progress)
         const outcome = tick >= entry.deliverAt ? this.sendOutputs(entry, machine, tick) : undefined
-        this.queue.schedule(key, waitAfter(entry, context, run, outcome), tick)
+        this.queue.schedule(key, boostedWait(waitAfter(entry, context, run, outcome), boost), tick)
     }
 
     private sendOutputs(entry: MachineEntry, machine: Machine, tick: number): Delivery['outcome'] {

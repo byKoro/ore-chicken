@@ -138,6 +138,10 @@ export const NEST_STATE_IDS = {
     eggs: `${NAMESPACE}:eggs`,
 } as const
 
+export const TIME_ZONE_ID = 'temporal_bottle:temporal_zone'
+export const TIME_ZONE_FAMILY = 'temporal_bottle'
+export const TIME_ZONE_TIER_PROPERTY_ID = 'temporal_bottle:tier'
+
 export const JOURNAL_PROPERTY_ID = `${NAMESPACE}:journal`
 export const OPENED_STEPS_PROPERTY_ID = `${NAMESPACE}:opened_steps`
 export const REACHED_STEPS_PROPERTY_ID = `${NAMESPACE}:reached_steps`

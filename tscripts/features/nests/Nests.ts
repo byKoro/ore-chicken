@@ -12,6 +12,7 @@ import {
     type Vector3,
 } from '@minecraft/server'
 import { machineTime } from '../../core/scheduler/MachineClock'
+import { boostedWait, timeBoosts, type BoostFactor } from '../../core/scheduler/TimeBoosts'
 import { WakeQueue } from '../../core/scheduler/WakeQueue'
 import { blockAt, blockKey, parseBlockKey } from '../../shared/blocks'
 import { isAlive } from '../../shared/entity'
@@ -23,7 +24,7 @@ import { isSeed, NEST_RULES } from './catalog'
 import { findHiddenSpot, isUnseen } from './HiddenSpot'
 import { Nest, NESTS_BY_BLOCK } from './Nest'
 import { showNestSign } from './NestSigns'
-import { arriveTicks, attractsIn, catchUp, feedSeed, FIRST_REST_TICKS, LAY_REST_TICKS, nestLayTicks } from './NestRule'
+import { arriveTicks, attractsIn, catchUp, feedSeed, FIRST_REST_TICKS, hurried, LAY_REST_TICKS, nestLayTicks } from './NestRule'
 import type { NestState } from './types'
 
 const IDLE_WAIT = 20
@@ -111,6 +112,12 @@ export class Nests {
         this.queue.schedule(blockKey(block.dimension.id, block.location), 1)
     }
 
+    speedUp(block: Block, factor: BoostFactor): void {
+        if (!NESTS_BY_BLOCK.has(block.typeId)) return
+        timeBoosts.start(blockKey(block.dimension.id, block.location), factor)
+        this.touch(block)
+    }
+
     remove(block: Block, broken: BlockPermutation): void {
         const definition = NESTS_BY_BLOCK.get(broken.type.id)
         if (!definition) return
@@ -188,7 +195,7 @@ export class Nests {
     }
 
     tick(tick = system.currentTick): void {
-        this.queue.run(tick, (key, entry) => this.wake(key, entry))
+        this.queue.run(tick, (key, entry) => this.wake(key, entry, tick))
     }
 
     private nestAsleepOn(chicken: Entity): Nest | undefined {
@@ -266,18 +273,19 @@ export class Nests {
         return this.queue.get(key) ?? this.queue.add(key, { dimensionId, location: block.location, due: 0, misses: 0, tries: 0, strolling: false }, 1 + (this.queue.size % IDLE_WAIT))
     }
 
-    private wake(key: string, entry: NestEntry): void {
+    private wake(key: string, entry: NestEntry, tick: number): void {
         const block = blockAt(world.getDimension(entry.dimensionId), entry.location)
         const nest = block && Nest.at(block)
         if (!nest) {
             this.queue.delete(key)
             return
         }
-        const state = nest.loadState()
+        const boost = timeBoosts.take(key, tick)
+        const state = hurried(nest.loadState(), boost.bonus)
         entry.strolling = false
         const next = state.residentId ? this.run(entry, nest, state.residentId, state) : this.expect(entry, nest, state)
         nest.saveState(next)
-        this.queue.schedule(key, this.waitAfter(entry, nest, next))
+        this.queue.schedule(key, boostedWait(this.waitAfter(entry, nest, next), boost))
     }
 
     private waitAfter({ commute, strolling }: NestEntry, { definition, block }: Nest, { residentId, dueAt }: NestState): number {

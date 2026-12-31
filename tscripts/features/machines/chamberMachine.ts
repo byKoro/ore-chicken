@@ -58,7 +58,7 @@ export const chamberMachine: MachineKind = {
         return item.typeId === ITEM_IDS.basket ? [BREEDING_CHAMBER.slots.baskets] : []
     },
     run(machine: Machine, context: MachineContext): MachineRun {
-        const { now, playerNear, watched } = context
+        const { now, bonus, playerNear, watched } = context
         const { upgrade, offspring } = BREEDING_CHAMBER.slots
         returnStrays(machine, playerNear)
         const effects = readUpgrades(machine, [upgrade], BREEDING_CHAMBER.upgrades)
@@ -68,7 +68,7 @@ export const chamberMachine: MachineKind = {
         const key = pair && cycles > 0 ? keyOf(pair) : undefined
         const saved = loadState(machine, now)
         let fate = saved.fate ?? Math.random()
-        const { state, ticksToNext } = advanceWork(resumeState(saved, key), { cycles, upgrade: effects.speed }, now, BREEDING_CHAMBER, () => {
+        const { state, ticksToNext } = advanceWork(resumeState(saved, key), { cycles, upgrade: effects.speed, bonus }, now, BREEDING_CHAMBER, () => {
             if (!pair || !breed(machine, upcomingOffspring(...pair, fate))) return false
             countBirth(...pair, fate)
             fate = Math.random()

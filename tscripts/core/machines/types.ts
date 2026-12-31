@@ -23,6 +23,7 @@ export interface WorkTiming {
 export interface WorkSupply {
     readonly cycles: number
     readonly upgrade: number
+    readonly bonus?: number
 }
 
 export interface WorkResult {

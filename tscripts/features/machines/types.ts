@@ -80,6 +80,7 @@ export interface HatchSupply {
     readonly product: Stack
     readonly outputs: readonly (Stack | undefined)[]
     readonly upgrade: number
+    readonly bonus?: number
     readonly production: number
     readonly draw: GuaranteedDraw
 }

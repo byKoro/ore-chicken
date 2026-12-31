@@ -46,6 +46,7 @@ interface Visit {
     readonly sky: Sky
     readonly away: boolean
     readonly worked: number
+    readonly bonus: number
     readonly wasLaying: boolean
     readonly effects: UpgradeEffects
     readonly rate: number
@@ -117,7 +118,7 @@ export class Coop implements MachineKind {
     }
 
     run(machine: Machine, context: MachineContext, visual: Entity | undefined): MachineRun {
-        const { key, now } = context
+        const { key, now, bonus } = context
         const { chickens, upgrades, nests } = this.definition.slots
         const sky = this.skyOver(context, visual)
         const state = this.loadState(machine)
@@ -126,11 +127,11 @@ export class Coop implements MachineKind {
 
         const effects = readUpgrades(machine, upgrades, this.definition.upgrades)
         const rate = coopRate(effects.speed)
-        const worked = workedSince(state, now, effects.simulator > 0)
+        const worked = workedSince(state, now, effects.simulator > 0) + bonus * rate
         const hasGround = groundReader(machine, key)
         const laying = layingSlots.get(key)
         const runs = chickens.map((index, position) => {
-            const visit: Visit = { machine, index, hasGround, visual, now, sky, away, worked, wasLaying: laying?.[position] ?? true, effects, rate }
+            const visit: Visit = { machine, index, hasGround, visual, now, sky, away, worked, bonus, wasLaying: laying?.[position] ?? true, effects, rate }
             return this.house(visit, state.slots[position])
         })
 
@@ -222,7 +223,7 @@ export class Coop implements MachineKind {
     }
 
     private house(visit: Visit, slot: CoopSlot): SlotRun {
-        const { machine, index, hasGround, now, sky, away, worked, wasLaying, effects } = visit
+        const { machine, index, hasGround, now, sky, away, worked, bonus, wasLaying, effects } = visit
         const item = machine.item(index)
         const resident = residentIn(item)
         if (!item || !resident || resident.state.oxidation >= STATUE_OXIDATION) {
@@ -232,11 +233,11 @@ export class Coop implements MachineKind {
         const { species, chickenId, state } = resident
         const { kind } = species
         const known = slot.kind === kind ? slot : {}
-        const grownAt = state.baby ? (known.grownAt ?? growthEnd(now)) : undefined
+        const grownAt = state.baby ? (known.grownAt ?? growthEnd(now)) - bonus : undefined
         if (!isSettled(item)) {
             settle(machine, index, chickenId, state, grownAt)
             machine.giveBack(new ItemStack(ITEM_IDS.basket))
-        }
+        } else if (grownAt !== undefined && bonus > 0) settle(machine, index, chickenId, state, grownAt)
         if (grownAt !== undefined) return this.raise(visit, resident, grownAt, known.leaveAt)
 
         const { eggIn = drawEgg(), leaveAt = now + drawStay() } = known

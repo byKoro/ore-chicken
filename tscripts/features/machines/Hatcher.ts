@@ -32,7 +32,7 @@ const writeOutput = (machine: Machine, slot: number, previous: Stack | undefined
     else machine.setItem(slot, new ItemStack(next.typeId, next.amount))
 }
 
-export const runHatcher = (machine: Machine, { now }: MachineContext): HatchResult => {
+export const runHatcher = (machine: Machine, { now, bonus }: MachineContext): HatchResult => {
     const { input, outputs, upgrades } = HATCHER.slots
     machine.returnStray(input, (typeId) => HATCHER_PRODUCTS.has(typeId))
     const effects = readUpgrades(machine, upgrades, HATCHER.upgrades)
@@ -49,6 +49,7 @@ export const runHatcher = (machine: Machine, { now }: MachineContext): HatchResu
                 : { typeId: '', amount: 0, maxAmount: 0 },
             outputs: before,
             upgrade: effects.speed,
+            bonus,
             production: effects.production,
             draw: product ? loadDraw(product.drawId) : SURE_DRAW,
         },

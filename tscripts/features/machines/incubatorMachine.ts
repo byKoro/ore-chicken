@@ -56,7 +56,7 @@ export const incubatorMachine: MachineKind = {
         return isChickBasket(item.typeId, item) ? [INCUBATOR.slots.input] : []
     },
     run(machine: Machine, context: MachineContext, visual: Entity | undefined): MachineRun {
-        const { now, playerNear, watched } = context
+        const { now, bonus, playerNear, watched } = context
         const { input, baskets, upgrade, grown } = INCUBATOR.slots
         returnStrays(machine, playerNear)
         const effects = readUpgrades(machine, [upgrade], INCUBATOR.upgrades)
@@ -66,7 +66,7 @@ export const incubatorMachine: MachineKind = {
         const previous = resumeState(loadState(machine, now), key)
         const { state, done, ticksToNext } = advanceWork(
             previous,
-            { cycles: chick && machine.item(baskets) ? 1 : 0, upgrade: effects.speed },
+            { cycles: chick && machine.item(baskets) ? 1 : 0, upgrade: effects.speed, bonus },
             now,
             INCUBATOR,
             () => chick !== undefined && raise(machine, chick),

@@ -6,6 +6,7 @@ export interface MachineContext {
     readonly key: string
     readonly tick: number
     readonly now: number
+    readonly bonus: number
     readonly playerNear: boolean
     readonly watched: boolean
 }

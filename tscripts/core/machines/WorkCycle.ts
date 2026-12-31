@@ -8,12 +8,12 @@ export const workedTicks = (ticks: number, upgrade: number): number => workIn(ti
 
 export const advanceWork = (
     previous: WorkState,
-    { cycles, upgrade }: WorkSupply,
+    { cycles, upgrade, bonus = 0 }: WorkSupply,
     now: number,
     { cycleTicks, catchUpTicks }: WorkTiming,
     finish: () => boolean,
 ): WorkResult => {
-    const elapsed = previous.status === 'working' ? Math.min(Math.max(0, now - previous.updatedAt), catchUpTicks) : 0
+    const elapsed = previous.status === 'working' ? Math.min(Math.max(0, now - previous.updatedAt), catchUpTicks) + bonus : 0
     const cycle = cycleTicks * WORK_PER_TICK
     const total = Math.round(previous.progress * WORK_PER_TICK) + workIn(elapsed, previous.upgrade ?? 0)
     const finished = Math.min(cycles, Math.floor(total / cycle))

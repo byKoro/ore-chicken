@@ -28,10 +28,10 @@ const store = (outputs: Outputs, { shell, extra }: HatchRoll, product: Stack | u
 }
 
 export const hatch = (previous: MachineState, supply: HatchSupply, now: number, random: () => number = Math.random): HatchResult => {
-    const { eggs, product, upgrade, production } = supply
+    const { eggs, product, upgrade, bonus, production } = supply
     let roll = previous.roll
     let { outputs, draw } = supply
-    const { state, done, ticksToNext } = advanceWork(previous, { cycles: eggs, upgrade }, now, HATCHER, () => {
+    const { state, done, ticksToNext } = advanceWork(previous, { cycles: eggs, upgrade, bonus }, now, HATCHER, () => {
         roll ??= drawRoll(product, production, random)
         const next = store(outputs, roll, isHit(draw, HATCHER.itemOdds) ? product : undefined)
         if (!next) return false

@@ -1,12 +1,12 @@
 import { GameMode, system, world, type Block } from '@minecraft/server'
 import { nextDraw, type GuaranteedDraw } from '../../shared/GuaranteedDraw'
-import { BREEDING_CHAMBER_ID, crossMissesPropertyId, filledBasketId, gaugeId, ITEM_IDS, nestChickId } from '../../shared/identifiers'
+import { BREEDING_CHAMBER_ID, crossMissesPropertyId, filledBasketId, GAUGE_ID, ITEM_IDS, nestChickId } from '../../shared/identifiers'
 import { BREEDING_RECIPES, offspringOf, type BreedingRecipe } from '../breeding'
 import type { ChickenKind } from '../chickens'
 import { BREEDING_CHAMBER, machineTime } from '../machines'
 import { checkAll, tally } from './SelfTestChecks'
 import { reset, type CoopContext } from './SelfTestCoopContext'
-import { amountAt, containerOf, propertiesOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
+import { amountAt, containerOf, gaugeStepAt, propertiesOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 import { withTestHand } from './SelfTestHand'
 import { basketWith, census, censusText, clearDrops, describe, itemAt, placeFacing, put, roomSuite, stack, until } from './SelfTestFlowRig'
@@ -304,20 +304,20 @@ const checkReplaced = async (context: CoopContext): Promise<void> => {
 const checkHearts = async (context: CoopContext): Promise<void> => {
     const { report, room } = context
     const block = load(place(room.block(2, 3)), { kinds: ['stone', 'stone'] })
-    const [{ slot }] = BREEDING_CHAMBER.gauges
+    const [hearts] = BREEDING_CHAMBER.gauges
     await withScreens(context.player, [block], async () => {
         await working(block)
-        const steps: string[] = []
+        const steps: number[] = []
         for (const part of [0, 0.49, 0.98]) {
             advance(block, Math.round(BREEDING_CHAMBER.cycleTicks * (1 - part)))
             await system.waitTicks(15)
-            steps.push(typeAt(block, slot))
+            steps.push(gaugeStepAt(block, hearts))
         }
         advance(block, 0)
         await until(() => typeAt(block, OUTPUT) !== 'empty', 60)
         await system.waitTicks(15)
-        steps.push(typeAt(block, slot))
-        report.check('chamber: the hearts fill step by step and are grey again after a birth', steps.join() === [0, 21, 42, 0].map((step) => gaugeId('heart', step)).join(), steps.join(' '))
+        steps.push(gaugeStepAt(block, hearts))
+        report.check('chamber: the hearts fill step by step and are grey again after a birth', steps.join() === [0, 21, 42, 0].join(), steps.join(' '))
     })
 }
 
@@ -328,7 +328,7 @@ const checkOlder = async (context: CoopContext): Promise<void> => {
     put(block, food, stack(BREEDING_CHAMBER.feedId, 9))
     put(block, fuel, stack(DIRT, 3))
     births.forEach((slot, index) => put(block, slot, basketWith('coal', { baby: true, nameTag: `Old${index}` })))
-    put(block, OFFSPRING, stack(gaugeId('arrow', 0)))
+    put(block, OFFSPRING, stack(GAUGE_ID))
     await system.waitTicks(30)
     const found = censusText(census([], player, block))
     report.check(

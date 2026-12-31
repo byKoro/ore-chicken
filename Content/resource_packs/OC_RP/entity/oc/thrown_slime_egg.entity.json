@@ -7,7 +7,7 @@
         "default": "egg"
       },
       "textures": {
-        "default": "textures/oc/items/eggs/slime_egg"
+        "default": "textures/oc/items/eggs/slime"
       },
       "geometry": {
         "default": "geometry.item_sprite"

@@ -1,12 +1,12 @@
 import { system, type Block } from '@minecraft/server'
 import { GAUGE_STEPS } from '../../core/machines/catalog'
 import type { Gauge } from '../../core/machines'
-import { BREEDING_CHAMBER_ID, COOP_ID, EXPANDED_COOP_ID, gaugeId, HATCHER_ID, INCUBATOR_ID, isGaugeId, ITEM_IDS, mineralEggId } from '../../shared/identifiers'
+import { BREEDING_CHAMBER_ID, COOP_ID, EXPANDED_COOP_ID, GAUGE_ID, HATCHER_ID, INCUBATOR_ID, isGaugeId, ITEM_IDS, mineralEggId } from '../../shared/identifiers'
 import { COOP, EXPANDED_COOP } from '../coop'
 import { BREEDING_CHAMBER, HATCHER, INCUBATOR, machineTime } from '../machines'
 import type { CoopContext } from './SelfTestCoopContext'
 import { clearDrops, itemAt, placeFacing, put, roomSuite, set, stack } from './SelfTestFlowRig'
-import { containerOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
+import { containerOf, gaugeStepAt, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 
 interface GaugedMachine {
     readonly id: string
@@ -49,12 +49,11 @@ const checkEmpty = async (context: CoopContext): Promise<void> => {
     for (const { id, slotCount, gauges } of MACHINES) {
         placeFacing(block, id)
         await system.waitTicks(30)
-        const seen = gauges.map(({ slot }) => typeAt(block, slot))
-        const wanted = gauges.map(({ picture }) => gaugeId(picture, 0))
+        const seen = gauges.map((gauge) => gaugeStepAt(block, gauge))
         const { size, emptySlotsCount } = containerOf(block)
         context.report.check(
             `gauges: an empty ${id} shows its gauges at zero in the last slots`,
-            seen.join() === wanted.join() && size === slotCount && emptySlotsCount === size - gauges.length,
+            seen.every((step) => step === 0) && size === slotCount && emptySlotsCount === size - gauges.length,
             `${seen.join(' ')}, ${size} slots`,
         )
         block.setType(AIR)
@@ -72,12 +71,12 @@ const checkLevels = async (context: CoopContext): Promise<void> => {
         await system.waitTicks(30)
         setState(block, { status: 'working', progress: HATCHER.cycleTicks * 0.6, updatedAt: machineTime() })
         await system.waitTicks(12)
-        const middle = typeAt(block, ARROW.slot)
+        const middle = gaugeStepAt(block, ARROW)
         const { progress } = stateOf(block)
-        const arrow = gaugeId('arrow', Math.floor((progress / HATCHER.cycleTicks) * (GAUGE_STEPS.arrow - 1)))
+        const arrow = Math.floor((progress / HATCHER.cycleTicks) * (GAUGE_STEPS.arrow - 1))
         report.check('gauges: the arrow follows the work', middle === arrow, `${middle}, wanted ${arrow}`)
 
-        put(block, TOP_UPGRADE_SLOT, stack(gaugeId('heart', 0)))
+        put(block, TOP_UPGRADE_SLOT, stack(GAUGE_ID))
         await system.waitTicks(30)
         report.check(
             'gauges: a gauge left in an upgrade slot vanishes',

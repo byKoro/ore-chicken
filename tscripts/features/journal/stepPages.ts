@@ -13,7 +13,7 @@ import {
 import type { ChickenKind, OreChicken } from '../chickens'
 import { blockPicture } from './blockPictures'
 import { CRAFTS } from './crafts'
-import { bookPicture, eggPicture, itemPicture, pictureOf, rendered, vanillaPicture } from './pictures'
+import { eggPicture, itemPicture, pictureOf, rendered, vanillaPicture } from './pictures'
 import { parentsOf } from './tree'
 import { speedPercent } from '../upgrades'
 import type { BookFacts, PageRow, StepId, StepPage } from './types'
@@ -21,8 +21,8 @@ import type { BookFacts, PageRow, StepId, StepPage } from './types'
 const TICKS_PER_SECOND = 20
 const SECONDS_PER_MINUTE = 60
 const NATURAL_VARIANT = /:(deepslate|lit|nether_gold|infested)_/
-const CLOCK = bookPicture('item/clock')
-const EXAMPLE_BASKET = itemPicture('basket/coal_basket')
+const CLOCK = vanillaPicture('minecraft:clock')
+const EXAMPLE_BASKET = itemPicture('baskets/coal')
 const EXAMPLE_UPGRADE = itemPicture('upgrades/speed_1')
 
 type OtherStep = Exclude<StepId, ChickenKind>
@@ -121,7 +121,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
         name: { translate: 'oc.journal.name.journal' },
         text: words('text.guide'),
         rows: [
-            row(itemPicture('guide_book'), 'use', words('guide.use')),
+            row(itemPicture('books/guide_book'), 'use', words('guide.use')),
             row(rendered('coal'), 'chickens', words('guide.chickens')),
             row(rendered('hatcher'), 'machines', words('guide.machines')),
         ],
@@ -150,7 +150,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
         text: words('text.hatcher', percent(hatcher.itemOdds.chance * 100), number(hatcher.itemOdds.guarantee)),
         rows: [
             timeRow('hatcher', hatcher.cycleTicks / TICKS_PER_SECOND),
-            row(itemPicture('eggshell'), 'eggshell', words('hatcher.eggshell', percent(hatcher.shellChance * 100))),
+            row(itemPicture('ingredients/eggshell'), 'eggshell', words('hatcher.eggshell', percent(hatcher.shellChance * 100))),
             upgradeRow('hatcher'),
             row(blockPicture('chest'), 'output', words('hatcher.output')),
         ],
@@ -185,7 +185,7 @@ const OTHER_PAGES: Readonly<Record<Exclude<OtherStep, UpgradeStep>, (facts: Book
         text: words('text.breeding_chamber', number(guarantee)),
         rows: [
             timeRow('breeding_chamber', chamber.cycleTicks / TICKS_PER_SECOND / SECONDS_PER_MINUTE),
-            row(itemPicture('basket/basket'), 'input', words('breeding_chamber.input', number(chamber.feedPerChick))),
+            row(itemPicture('baskets/empty'), 'input', words('breeding_chamber.input', number(chamber.feedPerChick))),
             upgradeRow('breeding_chamber'),
             row(rendered('incubator'), 'output', words('breeding_chamber.output')),
         ],

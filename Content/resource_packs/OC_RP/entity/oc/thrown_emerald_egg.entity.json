@@ -7,7 +7,7 @@
         "default": "egg"
       },
       "textures": {
-        "default": "textures/oc/items/eggs/emerald_egg"
+        "default": "textures/oc/items/eggs/emerald"
       },
       "geometry": {
         "default": "geometry.item_sprite"

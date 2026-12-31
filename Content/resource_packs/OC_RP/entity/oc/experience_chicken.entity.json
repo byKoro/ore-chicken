@@ -9,7 +9,7 @@
         "jelly": "slime_outer"
       },
       "textures": {
-        "default": "textures/oc/entity/experience_chicken"
+        "default": "textures/oc/entity/chickens/experience"
       },
       "geometry": {
         "default": "geometry.oc.experience_chicken"

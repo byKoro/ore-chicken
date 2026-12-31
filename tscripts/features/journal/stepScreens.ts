@@ -17,7 +17,7 @@ const bookTitle = (mark: string): RawMessage => ({ rawtext: [{ text: mark }, { t
 
 const FRAME_ENDS: Readonly<Record<StepState, string>> = { locked: '_locked', unlocked: '_closed', opened: '' }
 
-const frameOf = ({ kind }: BookStep, state: StepState): string => bookPicture(`map/${kind === 'machine' ? 'frame_machine' : 'frame'}${FRAME_ENDS[state]}`)
+const frameOf = ({ kind }: BookStep, state: StepState): string => bookPicture(`frames/${kind === 'machine' ? 'frame_machine' : 'frame'}${FRAME_ENDS[state]}`)
 
 export const mapScreen = (facts: BookFacts, progress: StepProgress): BookScreen => {
     const steps = bookSteps(facts)
@@ -90,8 +90,8 @@ const pageCells = (facts: BookFacts, step: BookStep, page: StepPage, progress: S
     return [
         [PAGE_CELLS.back, { text: { translate: 'oc.journal.back' }, target: MAP }],
         [PAGE_CELLS.picture, { text: page.name, icon: stepPicture(step), target: here }],
-        [PAGE_CELLS.frame, { text: { text: SHOWN }, icon: bookPicture(step.kind === 'machine' ? 'map/page_frame_machine' : 'map/page_frame'), target: here }],
-        [PAGE_CELLS.stage, { text: { text: SHOWN }, icon: bookPicture(`map/stage_${step.stage}`), target: here }],
+        [PAGE_CELLS.frame, { text: { text: SHOWN }, icon: bookPicture(step.kind === 'machine' ? 'frames/page_frame_machine' : 'frames/page_frame'), target: here }],
+        [PAGE_CELLS.stage, { text: { text: SHOWN }, icon: bookPicture(`stages/stage_${step.stage}`), target: here }],
         ...page.rows.map((row, index): Cell => [PAGE_CELLS.rows + index, { text: rowText(row), icon: row.icon, target: here }]),
         ...craftCells(facts, step, page, here),
         ...productCells(page, here),

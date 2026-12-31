@@ -8,7 +8,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/oc/entity/stone_chicken"
+        "default": "textures/oc/entity/chickens/stone"
       },
       "geometry": {
         "default": "geometry.oc.stone_chicken"

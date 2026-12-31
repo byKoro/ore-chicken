@@ -25,6 +25,7 @@ import {
     entitiesIn,
     waitFor,
     withScreens,
+    gaugeStepAt,
 } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 import { CELL_COUNT, type SelfTestArena } from './SelfTestArena'
@@ -422,8 +423,8 @@ const breakByHand = async (context: SelfTestContext, tool: string | undefined): 
 }
 
 const arrowSteps = async (block: Block): Promise<{ readonly changes: number; readonly biggest: number }> => {
-    const [{ slot }] = HATCHER.gauges
-    const step = (): number => Number(typeAt(block, slot).split('_').pop())
+    const [arrow] = HATCHER.gauges
+    const step = (): number => gaugeStepAt(block, arrow)
     let [last, changes, biggest] = [step(), 0, 0]
     for (let tick = 0; tick < ARROW_TICKS; tick++) {
         await system.waitTicks(1)

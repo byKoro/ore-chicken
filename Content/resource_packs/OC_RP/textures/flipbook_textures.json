@@ -1,6 +1,6 @@
 [
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/amethyst",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/amethyst",
   "atlas_tile": "oc:asleep_chicken_amethyst",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -88,7 +88,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/clay",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/clay",
   "atlas_tile": "oc:asleep_chicken_clay",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -176,7 +176,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/coal",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/coal",
   "atlas_tile": "oc:asleep_chicken_coal",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -264,7 +264,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/copper",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/copper",
   "atlas_tile": "oc:asleep_chicken_copper",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -352,7 +352,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/diamond",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/diamond",
   "atlas_tile": "oc:asleep_chicken_diamond",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -440,7 +440,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/emerald",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/emerald",
   "atlas_tile": "oc:asleep_chicken_emerald",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -528,7 +528,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/end",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/end",
   "atlas_tile": "oc:asleep_chicken_end",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -616,7 +616,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/experience",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/experience",
   "atlas_tile": "oc:asleep_chicken_experience",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -704,7 +704,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/glowstone",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/glowstone",
   "atlas_tile": "oc:asleep_chicken_glowstone",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -792,7 +792,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/gold",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/gold",
   "atlas_tile": "oc:asleep_chicken_gold",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -880,7 +880,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/gunpowder",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/gunpowder",
   "atlas_tile": "oc:asleep_chicken_gunpowder",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -968,7 +968,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/ice",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/ice",
   "atlas_tile": "oc:asleep_chicken_ice",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1056,7 +1056,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/iron",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/iron",
   "atlas_tile": "oc:asleep_chicken_iron",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1144,7 +1144,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/lapis",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/lapis",
   "atlas_tile": "oc:asleep_chicken_lapis",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1232,7 +1232,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/magma",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/magma",
   "atlas_tile": "oc:asleep_chicken_magma",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1320,7 +1320,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/netherite",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/netherite",
   "atlas_tile": "oc:asleep_chicken_netherite",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1408,7 +1408,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/obsidian",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/obsidian",
   "atlas_tile": "oc:asleep_chicken_obsidian",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1496,7 +1496,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/quartz",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/quartz",
   "atlas_tile": "oc:asleep_chicken_quartz",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1584,7 +1584,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/redstone",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/redstone",
   "atlas_tile": "oc:asleep_chicken_redstone",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1672,7 +1672,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/sand",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/sand",
   "atlas_tile": "oc:asleep_chicken_sand",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1760,7 +1760,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/slime",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/slime",
   "atlas_tile": "oc:asleep_chicken_slime",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1848,7 +1848,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/stone",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/stone",
   "atlas_tile": "oc:asleep_chicken_stone",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -1936,7 +1936,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/asleep_chickens/wood",
+  "flipbook_texture": "textures/oc/blocks/chickens/asleep/wood",
   "atlas_tile": "oc:asleep_chicken_wood",
   "ticks_per_frame": 2,
   "blend_frames": false,
@@ -2024,7 +2024,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/amethyst",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/amethyst",
   "atlas_tile": "oc:nest_chicken_amethyst",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -2192,7 +2192,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/clay",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/clay",
   "atlas_tile": "oc:nest_chicken_clay",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -2360,7 +2360,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/coal",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/coal",
   "atlas_tile": "oc:nest_chicken_coal",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -2528,7 +2528,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/copper",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/copper",
   "atlas_tile": "oc:nest_chicken_copper",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -2696,7 +2696,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/diamond",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/diamond",
   "atlas_tile": "oc:nest_chicken_diamond",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -2864,7 +2864,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/emerald",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/emerald",
   "atlas_tile": "oc:nest_chicken_emerald",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -3032,7 +3032,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/end",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/end",
   "atlas_tile": "oc:nest_chicken_end",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -3200,7 +3200,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/experience",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/experience",
   "atlas_tile": "oc:nest_chicken_experience",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -3368,7 +3368,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/glowstone",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/glowstone",
   "atlas_tile": "oc:nest_chicken_glowstone",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -3536,7 +3536,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/gold",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/gold",
   "atlas_tile": "oc:nest_chicken_gold",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -3704,7 +3704,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/gunpowder",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/gunpowder",
   "atlas_tile": "oc:nest_chicken_gunpowder",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -3872,7 +3872,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/ice",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/ice",
   "atlas_tile": "oc:nest_chicken_ice",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -4040,7 +4040,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/iron",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/iron",
   "atlas_tile": "oc:nest_chicken_iron",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -4208,7 +4208,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/lapis",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/lapis",
   "atlas_tile": "oc:nest_chicken_lapis",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -4376,7 +4376,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/magma",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/magma",
   "atlas_tile": "oc:nest_chicken_magma",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -4544,7 +4544,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/netherite",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/netherite",
   "atlas_tile": "oc:nest_chicken_netherite",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -4712,7 +4712,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/obsidian",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/obsidian",
   "atlas_tile": "oc:nest_chicken_obsidian",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -4880,7 +4880,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/quartz",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/quartz",
   "atlas_tile": "oc:nest_chicken_quartz",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -5048,7 +5048,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/redstone",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/redstone",
   "atlas_tile": "oc:nest_chicken_redstone",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -5216,7 +5216,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/sand",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/sand",
   "atlas_tile": "oc:nest_chicken_sand",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -5384,7 +5384,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/slime",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/slime",
   "atlas_tile": "oc:nest_chicken_slime",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -5552,7 +5552,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/stone",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/stone",
   "atlas_tile": "oc:nest_chicken_stone",
   "ticks_per_frame": 1,
   "blend_frames": false,
@@ -5720,7 +5720,7 @@
   ]
  },
  {
-  "flipbook_texture": "textures/oc/blocks/nest_chickens/wood",
+  "flipbook_texture": "textures/oc/blocks/chickens/awake/wood",
   "atlas_tile": "oc:nest_chicken_wood",
   "ticks_per_frame": 1,
   "blend_frames": false,

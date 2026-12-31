@@ -269,7 +269,7 @@
                       "collection_index": 13,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_upgrade"
                     }
                   },
                   {
@@ -288,7 +288,7 @@
                       "collection_index": 14,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_upgrade"
                     }
                   },
                   {
@@ -307,7 +307,7 @@
                       "collection_index": 15,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_upgrade"
                     }
                   },
                   {
@@ -399,7 +399,7 @@
                   {
                     "nest_cell_16": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/round_slot",
+                      "texture": "textures/oc/ui/machines/round_slot",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
@@ -416,7 +416,7 @@
                   {
                     "nest_cell_17": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/round_slot",
+                      "texture": "textures/oc/ui/machines/round_slot",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
@@ -433,7 +433,7 @@
                   {
                     "nest_cell_18": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/round_slot",
+                      "texture": "textures/oc/ui/machines/round_slot",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
@@ -450,7 +450,7 @@
                   {
                     "nest_cell_19": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/round_slot",
+                      "texture": "textures/oc/ui/machines/round_slot",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
@@ -848,7 +848,7 @@
                             "collection_index": 13,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_upgrade",
                             "$cell_image_size": [
                               24,
                               24
@@ -879,7 +879,7 @@
                             "collection_index": 14,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_upgrade",
                             "$cell_image_size": [
                               24,
                               24
@@ -910,7 +910,7 @@
                             "collection_index": 15,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_upgrade",
                             "$cell_image_size": [
                               24,
                               24
@@ -1014,7 +1014,7 @@
                         {
                           "nest_cell_16": {
                             "type": "image",
-                            "texture": "textures/oc/ui/machine/round_slot",
+                            "texture": "textures/oc/ui/machines/round_slot",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -1031,7 +1031,7 @@
                         {
                           "nest_cell_17": {
                             "type": "image",
-                            "texture": "textures/oc/ui/machine/round_slot",
+                            "texture": "textures/oc/ui/machines/round_slot",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -1048,7 +1048,7 @@
                         {
                           "nest_cell_18": {
                             "type": "image",
-                            "texture": "textures/oc/ui/machine/round_slot",
+                            "texture": "textures/oc/ui/machines/round_slot",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -1065,7 +1065,7 @@
                         {
                           "nest_cell_19": {
                             "type": "image",
-                            "texture": "textures/oc/ui/machine/round_slot",
+                            "texture": "textures/oc/ui/machines/round_slot",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [

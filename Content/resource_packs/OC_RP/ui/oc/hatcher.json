@@ -116,7 +116,7 @@
                       "collection_index": 0,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_egg"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_egg"
                     }
                   },
                   {
@@ -237,7 +237,7 @@
                       "collection_index": 8,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_upgrade"
                     }
                   },
                   {
@@ -256,7 +256,7 @@
                       "collection_index": 1,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_upgrade"
                     }
                   },
                   {
@@ -275,24 +275,46 @@
                       "collection_index": 10,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_upgrade"
                     }
                   },
                   {
-                    "gauge_arrow@common.item_renderer": {
+                    "gauge_arrow": {
+                      "type": "image",
+                      "texture": "textures/ui/arrow_active",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
-                        53,
-                        27
+                        58,
+                        35
                       ],
                       "size": [
-                        32,
-                        32
+                        22,
+                        15
                       ],
                       "layer": 5,
                       "collection_index": 9,
-                      "$item_collection_name": "container_items"
+                      "clip_direction": "left",
+                      "clip_pixelperfect": false,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "container_items",
+                          "binding_name": "#item_durability_current_amount",
+                          "binding_condition": "always"
+                        },
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "container_items",
+                          "binding_name": "#item_durability_total_amount",
+                          "binding_condition": "always"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#item_durability_current_amount / #item_durability_total_amount)",
+                          "target_property_name": "#clip_ratio"
+                        }
+                      ]
                     }
                   }
                 ]
@@ -316,16 +338,16 @@
                   {
                     "empty_arrow": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/arrow_0",
+                      "texture": "textures/ui/arrow_inactive",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
-                        53,
-                        27
+                        58,
+                        35
                       ],
                       "size": [
-                        32,
-                        32
+                        22,
+                        15
                       ],
                       "layer": 2
                     }
@@ -453,7 +475,7 @@
                             "collection_index": 0,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_egg",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_egg",
                             "$cell_image_size": [
                               24,
                               24
@@ -658,7 +680,7 @@
                             "collection_index": 8,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_upgrade",
                             "$cell_image_size": [
                               24,
                               24
@@ -689,7 +711,7 @@
                             "collection_index": 1,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_upgrade",
                             "$cell_image_size": [
                               24,
                               24
@@ -720,7 +742,7 @@
                             "collection_index": 10,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_upgrade",
                             "$cell_image_size": [
                               24,
                               24
@@ -736,20 +758,42 @@
                           }
                         },
                         {
-                          "gauge_arrow@common.item_renderer": {
+                          "gauge_arrow": {
+                            "type": "image",
+                            "texture": "textures/ui/arrow_active",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
-                              37,
-                              28
+                              42,
+                              36
                             ],
                             "size": [
-                              32,
-                              32
+                              22,
+                              15
                             ],
                             "layer": 5,
                             "collection_index": 9,
-                            "$item_collection_name": "container_items"
+                            "clip_direction": "left",
+                            "clip_pixelperfect": false,
+                            "bindings": [
+                              {
+                                "binding_type": "collection",
+                                "binding_collection_name": "container_items",
+                                "binding_name": "#item_durability_current_amount",
+                                "binding_condition": "always"
+                              },
+                              {
+                                "binding_type": "collection",
+                                "binding_collection_name": "container_items",
+                                "binding_name": "#item_durability_total_amount",
+                                "binding_condition": "always"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#item_durability_current_amount / #item_durability_total_amount)",
+                                "target_property_name": "#clip_ratio"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -773,16 +817,16 @@
                         {
                           "empty_arrow": {
                             "type": "image",
-                            "texture": "textures/oc/ui/machine/arrow_0",
+                            "texture": "textures/ui/arrow_inactive",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
-                              37,
-                              28
+                              42,
+                              36
                             ],
                             "size": [
-                              32,
-                              32
+                              22,
+                              15
                             ],
                             "layer": 2
                           }

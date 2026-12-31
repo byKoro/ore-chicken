@@ -9,7 +9,7 @@ import { BREEDING_CHAMBER, chamberMachine, HATCHER, hatcherMachine, INCUBATOR, i
 import type { CoopContext } from './SelfTestCoopContext'
 import { slotsOf } from './SelfTestCoopRig'
 import { basketWith, placeFacing, put, stack } from './SelfTestFlowRig'
-import { setHatchDraw, stateOf, typeAt, waitFor } from './SelfTestHatcherRig'
+import { gaugeStepAt, setHatchDraw, stateOf, waitFor } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 
 export const NOTICE_LIMIT = 115
@@ -157,7 +157,7 @@ const wantedStep = (block: Block, work: GaugeWork): number => {
     return Math.floor(Math.min(1, done / work.cycleTicks) * lastStep(work))
 }
 
-const shownStep = (block: Block, { gauge }: GaugeWork): number => Number(typeAt(block, gauge.slot).split('_').pop())
+const shownStep = (block: Block, { gauge }: GaugeWork): number => gaugeStepAt(block, gauge)
 
 export const isGaugeRight = (block: Block, work: GaugeWork): boolean => Math.abs(shownStep(block, work) - wantedStep(block, work)) <= 1
 

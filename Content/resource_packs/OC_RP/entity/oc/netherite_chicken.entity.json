@@ -8,7 +8,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/oc/entity/netherite_chicken"
+        "default": "textures/oc/entity/chickens/netherite"
       },
       "geometry": {
         "default": "geometry.oc.netherite_chicken"

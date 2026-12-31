@@ -7,7 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/oc/entity/basket"
+        "default": "textures/oc/entity/baskets/empty"
       },
       "geometry": {
         "default": "geometry.oc.held_basket"

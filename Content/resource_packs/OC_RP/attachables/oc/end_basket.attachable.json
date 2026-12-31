@@ -7,7 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/oc/entity/end_basket"
+        "default": "textures/oc/entity/baskets/end"
       },
       "geometry": {
         "default": "geometry.oc.held_amethyst_basket"

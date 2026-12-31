@@ -60,7 +60,7 @@
       },
       "minecraft:light_dampening": 0,
       "minecraft:destruction_particles": {
-        "texture": "oc:debris_stone",
+        "texture": "cobblestone",
         "particle_count": 60
       },
       "minecraft:display_name": "tile.oc:hatcher.name",

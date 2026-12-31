@@ -8,7 +8,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/oc/entity/sand_chicken"
+        "default": "textures/oc/entity/chickens/sand"
       },
       "geometry": {
         "default": "geometry.oc.sand_chicken"

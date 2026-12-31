@@ -8,7 +8,7 @@
         "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/oc/entity/glowstone_chicken"
+        "default": "textures/oc/entity/chickens/glowstone"
       },
       "geometry": {
         "default": "geometry.oc.glowstone_chicken"

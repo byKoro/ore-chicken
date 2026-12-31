@@ -161,7 +161,7 @@ export const asleepChickId = (kind: string): string => `${ASLEEP_CHICK_PREFIX}${
 
 export const bookChickenId = (kind: string): string => `${BOOK_CHICKEN_PREFIX}${kind}`
 
-export const gaugeId = (picture: string, step: number): string => `${GAUGE_PREFIX}${picture}_${step}`
+export const GAUGE_ID = `${GAUGE_PREFIX}work`
 
 export const isGaugeId = (itemId: string): boolean => SCREEN_ITEM_PREFIXES.some((prefix) => itemId.startsWith(prefix))
 

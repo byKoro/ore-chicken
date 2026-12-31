@@ -17,7 +17,7 @@
       {
         "stone": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stone",
+          "texture": "textures/oc/ui/book/parts/stone",
           "size": [
             "100%",
             "100%"
@@ -29,7 +29,7 @@
       {
         "stage_1": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_1",
+          "texture": "textures/oc/ui/book/stages/stage_1",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -47,7 +47,7 @@
       {
         "stage_2": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_2",
+          "texture": "textures/oc/ui/book/stages/stage_2",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -65,7 +65,7 @@
       {
         "stage_3": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_3",
+          "texture": "textures/oc/ui/book/stages/stage_3",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -83,7 +83,7 @@
       {
         "stage_4": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_4",
+          "texture": "textures/oc/ui/book/stages/stage_4",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -101,7 +101,7 @@
       {
         "stage_5": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_5",
+          "texture": "textures/oc/ui/book/stages/stage_5",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -119,7 +119,7 @@
       {
         "stage_6": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_6",
+          "texture": "textures/oc/ui/book/stages/stage_6",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -137,7 +137,7 @@
       {
         "stage_7": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_7",
+          "texture": "textures/oc/ui/book/stages/stage_7",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -155,7 +155,7 @@
       {
         "stage_8": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/stage_8",
+          "texture": "textures/oc/ui/book/stages/stage_8",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -219,7 +219,7 @@
       {
         "arrow_nest": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow_side",
+          "texture": "textures/oc/ui/book/parts/arrow_side",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -288,7 +288,7 @@
       {
         "arrow_basket": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow_side",
+          "texture": "textures/oc/ui/book/parts/arrow_side",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -357,7 +357,7 @@
       {
         "arrow_hatcher": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow_side",
+          "texture": "textures/oc/ui/book/parts/arrow_side",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -564,7 +564,7 @@
       {
         "arrow_wood": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -771,7 +771,7 @@
       {
         "arrow_stone": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -1024,7 +1024,7 @@
       {
         "arrow_coal": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -1231,7 +1231,7 @@
       {
         "arrow_clay": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -1438,7 +1438,7 @@
       {
         "arrow_sand": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -1553,7 +1553,7 @@
       {
         "arrow_ice": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -1760,7 +1760,7 @@
       {
         "arrow_slime": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -2013,7 +2013,7 @@
       {
         "arrow_copper": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -2266,7 +2266,7 @@
       {
         "arrow_lapis": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -2519,7 +2519,7 @@
       {
         "arrow_quartz": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -2772,7 +2772,7 @@
       {
         "arrow_iron": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -3025,7 +3025,7 @@
       {
         "arrow_redstone": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -3278,7 +3278,7 @@
       {
         "arrow_amethyst": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -3531,7 +3531,7 @@
       {
         "arrow_gold": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -3784,7 +3784,7 @@
       {
         "arrow_emerald": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -4037,7 +4037,7 @@
       {
         "arrow_diamond": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -4290,7 +4290,7 @@
       {
         "arrow_gunpowder": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -4543,7 +4543,7 @@
       {
         "arrow_obsidian": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -4819,7 +4819,7 @@
       {
         "arrow_glowstone": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5072,7 +5072,7 @@
       {
         "arrow_experience": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5187,7 +5187,7 @@
       {
         "arrow_netherite": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5302,7 +5302,7 @@
       {
         "arrow_coop": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5371,7 +5371,7 @@
       {
         "arrow_coop_expansion": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow_side",
+          "texture": "textures/oc/ui/book/parts/arrow_side",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5486,7 +5486,7 @@
       {
         "arrow_incubator": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5601,7 +5601,7 @@
       {
         "arrow_breeding_chamber": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5808,7 +5808,7 @@
       {
         "arrow_speed_1": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -5923,7 +5923,7 @@
       {
         "arrow_speed_2": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -6038,7 +6038,7 @@
       {
         "arrow_speed_3": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -6245,7 +6245,7 @@
       {
         "arrow_production_1": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -6360,7 +6360,7 @@
       {
         "arrow_production_2": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -6475,7 +6475,7 @@
       {
         "arrow_production_3": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -6682,7 +6682,7 @@
       {
         "arrow_simulator": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/arrow",
+          "texture": "textures/oc/ui/book/parts/arrow",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -6769,7 +6769,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -6781,7 +6781,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -6805,7 +6805,7 @@
             {
               "icon": {
                 "type": "image",
-                "texture": "textures/oc/items/guide_book",
+                "texture": "textures/oc/items/books/guide_book",
                 "size": [
                   "66.7%",
                   "66.7%"
@@ -6829,7 +6829,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/items/guide_book",
+                "texture": "textures/oc/items/books/guide_book",
                 "size": [
                   "66.7%",
                   "66.7%"
@@ -6858,7 +6858,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -6949,7 +6949,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -6961,7 +6961,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -6985,7 +6985,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/nest_wood",
+                "texture": "textures/oc/ui/book/silhouettes/nest",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7014,7 +7014,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -7105,7 +7105,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7117,7 +7117,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7141,7 +7141,7 @@
             {
               "icon": {
                 "type": "image",
-                "texture": "textures/oc/items/basket/basket",
+                "texture": "textures/oc/items/baskets/empty",
                 "size": [
                   "66.7%",
                   "66.7%"
@@ -7165,7 +7165,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/items/basket/basket",
+                "texture": "textures/oc/items/baskets/empty",
                 "size": [
                   "66.7%",
                   "66.7%"
@@ -7194,7 +7194,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -7285,7 +7285,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7297,7 +7297,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7321,7 +7321,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/hatcher",
+                "texture": "textures/oc/ui/book/silhouettes/block",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7350,7 +7350,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -7441,7 +7441,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7453,7 +7453,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7477,7 +7477,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/wood",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7506,7 +7506,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -7597,7 +7597,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7609,7 +7609,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7633,7 +7633,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/stone",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7662,7 +7662,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -7753,7 +7753,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7765,7 +7765,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7789,7 +7789,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/coal",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7818,7 +7818,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -7909,7 +7909,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7921,7 +7921,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -7945,7 +7945,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/clay",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -7974,7 +7974,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -8065,7 +8065,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8077,7 +8077,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8101,7 +8101,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/sand",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8130,7 +8130,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -8221,7 +8221,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8233,7 +8233,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8257,7 +8257,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/ice",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8286,7 +8286,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -8377,7 +8377,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8389,7 +8389,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8413,7 +8413,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/slime",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8442,7 +8442,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -8533,7 +8533,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8545,7 +8545,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8569,7 +8569,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/magma",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8598,7 +8598,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -8689,7 +8689,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8701,7 +8701,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8725,7 +8725,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/end",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8754,7 +8754,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -8845,7 +8845,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8857,7 +8857,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -8881,7 +8881,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/copper",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -8910,7 +8910,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -9001,7 +9001,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9013,7 +9013,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9037,7 +9037,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/lapis",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9066,7 +9066,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -9157,7 +9157,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9169,7 +9169,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9193,7 +9193,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/quartz",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9222,7 +9222,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -9313,7 +9313,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9325,7 +9325,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9349,7 +9349,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/iron",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9378,7 +9378,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -9469,7 +9469,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9481,7 +9481,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9505,7 +9505,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/redstone",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9534,7 +9534,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -9625,7 +9625,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9637,7 +9637,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9661,7 +9661,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/amethyst",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9690,7 +9690,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -9781,7 +9781,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9793,7 +9793,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9817,7 +9817,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/gold",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -9846,7 +9846,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -9937,7 +9937,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9949,7 +9949,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -9973,7 +9973,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/emerald",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10002,7 +10002,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -10093,7 +10093,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10105,7 +10105,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10129,7 +10129,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/diamond",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10158,7 +10158,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -10249,7 +10249,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10261,7 +10261,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10285,7 +10285,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/gunpowder",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10314,7 +10314,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -10405,7 +10405,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10417,7 +10417,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10441,7 +10441,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/obsidian",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10470,7 +10470,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -10561,7 +10561,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10573,7 +10573,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10597,7 +10597,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/glowstone",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10626,7 +10626,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -10717,7 +10717,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10729,7 +10729,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10753,7 +10753,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/experience",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10782,7 +10782,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -10873,7 +10873,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10885,7 +10885,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -10909,7 +10909,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/netherite",
+                "texture": "textures/oc/ui/book/silhouettes/chicken",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -10938,7 +10938,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -11029,7 +11029,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11041,7 +11041,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11065,7 +11065,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/coop",
+                "texture": "textures/oc/ui/book/silhouettes/block",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11094,7 +11094,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -11185,7 +11185,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11197,7 +11197,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11221,7 +11221,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/coop_expansion",
+                "texture": "textures/oc/ui/book/silhouettes/block",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11250,7 +11250,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -11341,7 +11341,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11353,7 +11353,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11377,7 +11377,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/incubator",
+                "texture": "textures/oc/ui/book/silhouettes/block",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11406,7 +11406,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -11497,7 +11497,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11509,7 +11509,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11533,7 +11533,7 @@
             {
               "silhouette": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/silhouette/breeding_chamber",
+                "texture": "textures/oc/ui/book/silhouettes/block",
                 "size": [
                   "58.4%",
                   "58.4%"
@@ -11562,7 +11562,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -11653,7 +11653,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11665,7 +11665,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11742,7 +11742,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -11833,7 +11833,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11845,7 +11845,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -11922,7 +11922,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -12013,7 +12013,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12025,7 +12025,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12102,7 +12102,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -12193,7 +12193,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12205,7 +12205,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12282,7 +12282,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -12373,7 +12373,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12385,7 +12385,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12462,7 +12462,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -12553,7 +12553,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12565,7 +12565,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12642,7 +12642,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -12733,7 +12733,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12745,7 +12745,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/selection",
+                            "texture": "textures/oc/ui/book/frames/selection",
                             "size": [
                               "100%",
                               "100%"
@@ -12822,7 +12822,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -14847,7 +14847,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },
@@ -14886,7 +14886,7 @@
       {
         "viewport": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/inset",
+          "texture": "textures/oc/ui/book/parts/inset",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [

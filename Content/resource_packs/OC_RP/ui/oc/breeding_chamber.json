@@ -116,7 +116,7 @@
                       "collection_index": 0,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_basket"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_basket"
                     }
                   },
                   {
@@ -135,7 +135,7 @@
                       "collection_index": 1,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_basket"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_basket"
                     }
                   },
                   {
@@ -154,7 +154,7 @@
                       "collection_index": 2,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_food"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_food"
                     }
                   },
                   {
@@ -173,7 +173,7 @@
                       "collection_index": 4,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_basket"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_basket"
                     }
                   },
                   {
@@ -209,24 +209,46 @@
                       "collection_index": 9,
                       "$item_collection_name": "container_items",
                       "$background_images": "oc_common.slot_marked",
-                      "$mark_texture": "textures/oc/ui/machine/ghost_upgrade"
+                      "$mark_texture": "textures/oc/ui/machines/ghost_upgrade"
                     }
                   },
                   {
-                    "gauge_heart@common.item_renderer": {
+                    "gauge_heart": {
+                      "type": "image",
+                      "texture": "textures/oc/ui/machines/hearts_full",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
-                        65,
-                        13
+                        75,
+                        29
                       ],
                       "size": [
-                        64,
-                        64
+                        43,
+                        12
                       ],
                       "layer": 5,
                       "collection_index": 10,
-                      "$item_collection_name": "container_items"
+                      "clip_direction": "left",
+                      "clip_pixelperfect": false,
+                      "bindings": [
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "container_items",
+                          "binding_name": "#item_durability_current_amount",
+                          "binding_condition": "always"
+                        },
+                        {
+                          "binding_type": "collection",
+                          "binding_collection_name": "container_items",
+                          "binding_name": "#item_durability_total_amount",
+                          "binding_condition": "always"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#item_durability_current_amount / #item_durability_total_amount)",
+                          "target_property_name": "#clip_ratio"
+                        }
+                      ]
                     }
                   },
                   {
@@ -267,16 +289,16 @@
                   {
                     "empty_heart": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/heart_0",
+                      "texture": "textures/oc/ui/machines/hearts_empty",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
-                        65,
-                        13
+                        75,
+                        29
                       ],
                       "size": [
-                        64,
-                        64
+                        43,
+                        12
                       ],
                       "layer": 2
                     }
@@ -284,7 +306,7 @@
                   {
                     "nest_cell_11": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/round_slot",
+                      "texture": "textures/oc/ui/machines/round_slot",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
@@ -301,7 +323,7 @@
                   {
                     "plus": {
                       "type": "image",
-                      "texture": "textures/oc/ui/machine/plus",
+                      "texture": "textures/oc/ui/machines/plus",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
@@ -438,7 +460,7 @@
                             "collection_index": 0,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_basket",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_basket",
                             "$cell_image_size": [
                               24,
                               24
@@ -469,7 +491,7 @@
                             "collection_index": 1,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_basket",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_basket",
                             "$cell_image_size": [
                               24,
                               24
@@ -500,7 +522,7 @@
                             "collection_index": 2,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_food",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_food",
                             "$cell_image_size": [
                               24,
                               24
@@ -531,7 +553,7 @@
                             "collection_index": 4,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_basket",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_basket",
                             "$cell_image_size": [
                               24,
                               24
@@ -591,7 +613,7 @@
                             "collection_index": 9,
                             "$item_collection_name": "container_items",
                             "$background_images": "oc_common.slot_marked",
-                            "$mark_texture": "textures/oc/ui/machine/ghost_upgrade",
+                            "$mark_texture": "textures/oc/ui/machines/ghost_upgrade",
                             "$cell_image_size": [
                               24,
                               24
@@ -607,20 +629,42 @@
                           }
                         },
                         {
-                          "gauge_heart@common.item_renderer": {
+                          "gauge_heart": {
+                            "type": "image",
+                            "texture": "textures/oc/ui/machines/hearts_full",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
-                              45,
-                              4
+                              55,
+                              20
                             ],
                             "size": [
-                              64,
-                              64
+                              43,
+                              12
                             ],
                             "layer": 5,
                             "collection_index": 10,
-                            "$item_collection_name": "container_items"
+                            "clip_direction": "left",
+                            "clip_pixelperfect": false,
+                            "bindings": [
+                              {
+                                "binding_type": "collection",
+                                "binding_collection_name": "container_items",
+                                "binding_name": "#item_durability_current_amount",
+                                "binding_condition": "always"
+                              },
+                              {
+                                "binding_type": "collection",
+                                "binding_collection_name": "container_items",
+                                "binding_name": "#item_durability_total_amount",
+                                "binding_condition": "always"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#item_durability_current_amount / #item_durability_total_amount)",
+                                "target_property_name": "#clip_ratio"
+                              }
+                            ]
                           }
                         },
                         {
@@ -661,16 +705,16 @@
                         {
                           "empty_heart": {
                             "type": "image",
-                            "texture": "textures/oc/ui/machine/heart_0",
+                            "texture": "textures/oc/ui/machines/hearts_empty",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
-                              45,
-                              4
+                              55,
+                              20
                             ],
                             "size": [
-                              64,
-                              64
+                              43,
+                              12
                             ],
                             "layer": 2
                           }
@@ -678,7 +722,7 @@
                         {
                           "nest_cell_11": {
                             "type": "image",
-                            "texture": "textures/oc/ui/machine/round_slot",
+                            "texture": "textures/oc/ui/machines/round_slot",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [

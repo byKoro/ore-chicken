@@ -8,18 +8,18 @@
         "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/oc/entity/magma_chicken",
-        "lava1": "textures/oc/entity/magma_chicken_lava1",
-        "lava2": "textures/oc/entity/magma_chicken_lava2",
-        "lava3": "textures/oc/entity/magma_chicken_lava3",
-        "lava4": "textures/oc/entity/magma_chicken_lava4",
-        "lava5": "textures/oc/entity/magma_chicken_lava5",
-        "lava6": "textures/oc/entity/magma_chicken_lava6",
-        "lava7": "textures/oc/entity/magma_chicken_lava7",
-        "lava8": "textures/oc/entity/magma_chicken_lava8",
-        "lava9": "textures/oc/entity/magma_chicken_lava9",
-        "lava10": "textures/oc/entity/magma_chicken_lava10",
-        "lava11": "textures/oc/entity/magma_chicken_lava11"
+        "default": "textures/oc/entity/chickens/magma/lava0",
+        "lava1": "textures/oc/entity/chickens/magma/lava1",
+        "lava2": "textures/oc/entity/chickens/magma/lava2",
+        "lava3": "textures/oc/entity/chickens/magma/lava3",
+        "lava4": "textures/oc/entity/chickens/magma/lava4",
+        "lava5": "textures/oc/entity/chickens/magma/lava5",
+        "lava6": "textures/oc/entity/chickens/magma/lava6",
+        "lava7": "textures/oc/entity/chickens/magma/lava7",
+        "lava8": "textures/oc/entity/chickens/magma/lava8",
+        "lava9": "textures/oc/entity/chickens/magma/lava9",
+        "lava10": "textures/oc/entity/chickens/magma/lava10",
+        "lava11": "textures/oc/entity/chickens/magma/lava11"
       },
       "geometry": {
         "default": "geometry.oc.magma_chicken"

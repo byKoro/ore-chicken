@@ -1,7 +1,7 @@
 {
   "format_version": "1.10.0",
   "render_controllers": {
-    "controller.render.oc_coop_marker": {
+    "controller.render.oc_coop_marker_sides": {
       "arrays": {
         "textures": {
           "Array.looks": [
@@ -41,21 +41,25 @@
       "textures": [
         "Array.looks[q.property('oc:look')]"
       ],
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": "q.property('oc:look') == 0 ? 1.0 : 0.55"
+      },
+      "uv_anim": {
+        "offset": [
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          "q.property('oc:look') == 8 ? 0.33333 : 1.0"
+        ]
+      },
       "part_visibility": [
         {
           "*": false
-        },
-        {
-          "outline_up": "q.property('oc:look') == 0 && math.mod(math.floor(q.property('oc:open_faces') / 1), 2) == 1"
-        },
-        {
-          "block_up": "q.property('oc:look') > 0 && math.mod(math.floor(q.property('oc:open_faces') / 1), 2) == 1"
-        },
-        {
-          "outline_down": "q.property('oc:look') == 0 && math.mod(math.floor(q.property('oc:open_faces') / 2), 2) == 1"
-        },
-        {
-          "block_down": "q.property('oc:look') > 0 && math.mod(math.floor(q.property('oc:open_faces') / 2), 2) == 1"
         },
         {
           "outline_north": "q.property('oc:look') == 0 && math.mod(math.floor(q.property('oc:open_faces') / 4), 2) == 1"
@@ -80,6 +84,81 @@
         },
         {
           "block_east": "q.property('oc:look') > 0 && math.mod(math.floor(q.property('oc:open_faces') / 32), 2) == 1"
+        }
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.oc_coop_marker_ends": {
+      "arrays": {
+        "textures": {
+          "Array.looks": [
+            "texture.break",
+            "texture.wood_end",
+            "texture.stone",
+            "texture.coal",
+            "texture.clay",
+            "texture.sand",
+            "texture.ice",
+            "texture.slime",
+            "texture.magma",
+            "texture.end",
+            "texture.copper",
+            "texture.lapis",
+            "texture.quartz",
+            "texture.iron",
+            "texture.redstone",
+            "texture.amethyst",
+            "texture.gold",
+            "texture.emerald",
+            "texture.diamond",
+            "texture.gunpowder_end",
+            "texture.obsidian",
+            "texture.glowstone",
+            "texture.experience_end",
+            "texture.netherite_end"
+          ]
+        }
+      },
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "textures": [
+        "Array.looks[q.property('oc:look')]"
+      ],
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": "q.property('oc:look') == 0 ? 1.0 : 0.55"
+      },
+      "uv_anim": {
+        "offset": [
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          "q.property('oc:look') == 8 ? 0.33333 : 1.0"
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "outline_up": "q.property('oc:look') == 0 && math.mod(math.floor(q.property('oc:open_faces') / 1), 2) == 1"
+        },
+        {
+          "block_up": "q.property('oc:look') > 0 && math.mod(math.floor(q.property('oc:open_faces') / 1), 2) == 1"
+        },
+        {
+          "outline_down": "q.property('oc:look') == 0 && math.mod(math.floor(q.property('oc:open_faces') / 2), 2) == 1"
+        },
+        {
+          "block_down": "q.property('oc:look') > 0 && math.mod(math.floor(q.property('oc:open_faces') / 2), 2) == 1"
         }
       ],
       "ignore_lighting": true

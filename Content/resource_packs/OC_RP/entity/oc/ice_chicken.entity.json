@@ -9,7 +9,7 @@
         "jelly": "slime_outer"
       },
       "textures": {
-        "default": "textures/oc/entity/ice_chicken"
+        "default": "textures/oc/entity/chickens/ice"
       },
       "geometry": {
         "default": "geometry.oc.ice_chicken"

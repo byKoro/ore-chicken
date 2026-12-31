@@ -7,18 +7,18 @@
         "default": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/oc/entity/magma_basket",
-        "lava1": "textures/oc/entity/magma_basket_lava1",
-        "lava2": "textures/oc/entity/magma_basket_lava2",
-        "lava3": "textures/oc/entity/magma_basket_lava3",
-        "lava4": "textures/oc/entity/magma_basket_lava4",
-        "lava5": "textures/oc/entity/magma_basket_lava5",
-        "lava6": "textures/oc/entity/magma_basket_lava6",
-        "lava7": "textures/oc/entity/magma_basket_lava7",
-        "lava8": "textures/oc/entity/magma_basket_lava8",
-        "lava9": "textures/oc/entity/magma_basket_lava9",
-        "lava10": "textures/oc/entity/magma_basket_lava10",
-        "lava11": "textures/oc/entity/magma_basket_lava11"
+        "default": "textures/oc/entity/baskets/magma/lava0",
+        "lava1": "textures/oc/entity/baskets/magma/lava1",
+        "lava2": "textures/oc/entity/baskets/magma/lava2",
+        "lava3": "textures/oc/entity/baskets/magma/lava3",
+        "lava4": "textures/oc/entity/baskets/magma/lava4",
+        "lava5": "textures/oc/entity/baskets/magma/lava5",
+        "lava6": "textures/oc/entity/baskets/magma/lava6",
+        "lava7": "textures/oc/entity/baskets/magma/lava7",
+        "lava8": "textures/oc/entity/baskets/magma/lava8",
+        "lava9": "textures/oc/entity/baskets/magma/lava9",
+        "lava10": "textures/oc/entity/baskets/magma/lava10",
+        "lava11": "textures/oc/entity/baskets/magma/lava11"
       },
       "geometry": {
         "default": "geometry.oc.held_amethyst_basket"

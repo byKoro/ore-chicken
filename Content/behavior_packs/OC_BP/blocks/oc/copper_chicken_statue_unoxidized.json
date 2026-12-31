@@ -39,7 +39,7 @@
         }
       },
       "minecraft:destruction_particles": {
-        "texture": "oc:debris_copper_unoxidized",
+        "texture": "copper_block",
         "particle_count": 60
       },
       "minecraft:collision_box": {

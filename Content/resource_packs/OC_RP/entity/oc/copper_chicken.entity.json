@@ -8,11 +8,11 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "stage0": "textures/oc/entity/copper_chicken",
-        "stage1": "textures/oc/entity/copper_chicken_stage01",
-        "stage2": "textures/oc/entity/copper_chicken_stage02",
-        "stage3": "textures/oc/entity/copper_chicken_stage03",
-        "stage4": "textures/oc/entity/copper_chicken_stage04"
+        "stage0": "textures/oc/entity/chickens/copper/unoxidized",
+        "stage1": "textures/oc/entity/chickens/copper/exposed",
+        "stage2": "textures/oc/entity/chickens/copper/weathered",
+        "stage3": "textures/oc/entity/chickens/copper/oxidized",
+        "stage4": "textures/oc/entity/chickens/copper/statue"
       },
       "geometry": {
         "default": "geometry.oc.copper_chicken"

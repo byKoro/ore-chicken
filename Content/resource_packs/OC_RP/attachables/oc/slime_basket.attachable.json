@@ -8,7 +8,7 @@
         "jelly": "slime_outer"
       },
       "textures": {
-        "default": "textures/oc/entity/slime_basket"
+        "default": "textures/oc/entity/baskets/slime"
       },
       "geometry": {
         "default": "geometry.oc.held_slime_basket"

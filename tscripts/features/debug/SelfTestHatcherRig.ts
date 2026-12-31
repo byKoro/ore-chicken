@@ -1,6 +1,8 @@
 import { ItemStack, system, type Block, type Container, type Player } from '@minecraft/server'
+import type { Gauge } from '../../core/machines'
+import { GAUGE_STEPS, GAUGE_WEAR } from '../../core/machines/catalog'
 import { saveDraw, SURE_DRAW, type GuaranteedDraw } from '../../shared/GuaranteedDraw'
-import { HATCHER_ID, hatchDrawPropertyId, MACHINE_STATE_IDS, MACHINE_STATE_PROPERTY_ID, mineralEggId } from '../../shared/identifiers'
+import { GAUGE_ID, HATCHER_ID, hatchDrawPropertyId, MACHINE_STATE_IDS, MACHINE_STATE_PROPERTY_ID, mineralEggId } from '../../shared/identifiers'
 import { decodeMachineState, encodeMachineState, HATCHER, machines, machineTime, type MachineState } from '../machines'
 
 export const { input: INPUT, outputs: OUTPUTS, upgrades: UPGRADES } = HATCHER.slots
@@ -37,6 +39,12 @@ export const place = (block: Block, eggs?: { readonly kind: string; readonly amo
 }
 
 export const amountAt = (block: Block, slot: number): number => containerOf(block).getItem(slot)?.amount ?? 0
+
+export const gaugeStepAt = (block: Block, { slot, picture }: Gauge): number => {
+    const item = containerOf(block).getItem(slot)
+    const wear = item?.typeId === GAUGE_ID ? item.getComponent('minecraft:durability')?.damage : undefined
+    return wear === undefined ? NaN : (wear * (GAUGE_STEPS[picture] - 1)) / GAUGE_WEAR
+}
 
 export const typeAt = (block: Block, slot: number): string => containerOf(block).getItem(slot)?.typeId ?? 'empty'
 

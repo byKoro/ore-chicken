@@ -81,7 +81,7 @@ const scripted = (choices: readonly Choice[]): Reading => {
     return { screens }
 }
 
-const framesOf = ({ buttons }: BookScreen, frame: string): number => buttons.filter(({ icon }) => icon?.endsWith(`/map/${frame}`)).length
+const framesOf = ({ buttons }: BookScreen, frame: string): number => buttons.filter(({ icon }) => icon?.endsWith(`/frames/${frame}`)).length
 
 const stateOf = (id: StepId, ...reached: readonly StepId[]): string => stepStates(bookFacts, { reached: new Set(reached), opened: EVERY_STEP, pageSize: 'large' }).get(id) ?? 'none'
 

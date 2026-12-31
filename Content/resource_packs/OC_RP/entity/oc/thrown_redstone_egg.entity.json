@@ -7,7 +7,7 @@
         "default": "egg"
       },
       "textures": {
-        "default": "textures/oc/items/eggs/redstone_egg"
+        "default": "textures/oc/items/eggs/redstone"
       },
       "geometry": {
         "default": "geometry.item_sprite"

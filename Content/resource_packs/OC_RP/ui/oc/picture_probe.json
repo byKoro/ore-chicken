@@ -11,7 +11,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },
@@ -3530,7 +3530,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },
@@ -7049,7 +7049,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },
@@ -10568,7 +10568,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },

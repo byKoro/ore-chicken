@@ -7,7 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/oc/entity/lapis_basket"
+        "default": "textures/oc/entity/baskets/lapis"
       },
       "geometry": {
         "default": "geometry.oc.held_amethyst_basket"

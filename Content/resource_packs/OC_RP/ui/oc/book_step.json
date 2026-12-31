@@ -66,7 +66,7 @@
                   {
                     "hover": {
                       "type": "image",
-                      "texture": "textures/oc/ui/book/map/selection",
+                      "texture": "textures/oc/ui/book/frames/selection",
                       "size": [
                         "100%",
                         "100%"
@@ -78,7 +78,7 @@
                   {
                     "pressed": {
                       "type": "image",
-                      "texture": "textures/oc/ui/book/map/selection",
+                      "texture": "textures/oc/ui/book/frames/selection",
                       "size": [
                         "100%",
                         "100%"
@@ -305,7 +305,7 @@
                   },
                   {
                     "binding_type": "view",
-                    "source_property_name": "(not ((#texture - '/silhouette/') = #texture))",
+                    "source_property_name": "(not ((#texture - '/silhouettes/') = #texture))",
                     "target_property_name": "#visible"
                   }
                 ]
@@ -314,7 +314,7 @@
             {
               "question": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/question",
+                "texture": "textures/oc/ui/book/parts/question",
                 "size": [
                   "29.2%",
                   "37.5%"
@@ -347,7 +347,7 @@
       {
         "slot": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/slot",
+          "texture": "textures/oc/ui/book/parts/slot",
           "size": [
             15.3,
             15.3
@@ -484,7 +484,7 @@
             {
               "slot": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/slot",
+                "texture": "textures/oc/ui/book/parts/slot",
                 "size": [
                   15.3,
                   15.3
@@ -642,7 +642,7 @@
       {
         "slot": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/slot_big",
+          "texture": "textures/oc/ui/book/parts/slot_big",
           "size": [
             "100%",
             "100%"
@@ -765,7 +765,7 @@
       {
         "slot": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/slot",
+          "texture": "textures/oc/ui/book/parts/slot",
           "size": [
             22.5,
             22.5
@@ -902,7 +902,7 @@
             {
               "slot": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/slot",
+                "texture": "textures/oc/ui/book/parts/slot",
                 "size": [
                   22.5,
                   22.5
@@ -1060,7 +1060,7 @@
       {
         "slot": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/slot_big",
+          "texture": "textures/oc/ui/book/parts/slot_big",
           "size": [
             "100%",
             "100%"
@@ -1183,7 +1183,7 @@
       {
         "slot": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/slot",
+          "texture": "textures/oc/ui/book/parts/slot",
           "size": [
             36,
             36
@@ -1320,7 +1320,7 @@
             {
               "slot": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/slot",
+                "texture": "textures/oc/ui/book/parts/slot",
                 "size": [
                   36,
                   36
@@ -1478,7 +1478,7 @@
       {
         "slot": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/slot_big",
+          "texture": "textures/oc/ui/book/parts/slot_big",
           "size": [
             "100%",
             "100%"
@@ -1598,7 +1598,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },
@@ -1637,7 +1637,7 @@
       {
         "viewport": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/inset",
+          "texture": "textures/oc/ui/book/parts/inset",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -1670,7 +1670,7 @@
             {
               "stone": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/stone",
+                "texture": "textures/oc/ui/book/parts/stone",
                 "size": [
                   "100%",
                   "111.186%x"
@@ -3410,7 +3410,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               22.1,
                               22.1
@@ -3543,7 +3543,7 @@
                         {
                           "arrow": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/arrow_side",
+                            "texture": "textures/oc/ui/book/parts/arrow_side",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -3591,7 +3591,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               22.1,
                               22.1
@@ -3727,7 +3727,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               22.1,
                               22.1
@@ -4045,7 +4045,7 @@
                         {
                           "arrow": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/arrow_side",
+                            "texture": "textures/oc/ui/book/parts/arrow_side",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -5919,7 +5919,7 @@
                         {
                           "default": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_default",
+                            "texture": "textures/oc/ui/book/parts/back_default",
                             "size": [
                               15,
                               15
@@ -5929,7 +5929,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_hover",
+                            "texture": "textures/oc/ui/book/parts/back_hover",
                             "size": [
                               15,
                               15
@@ -5939,7 +5939,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_hover",
+                            "texture": "textures/oc/ui/book/parts/back_hover",
                             "size": [
                               15,
                               15
@@ -5949,7 +5949,7 @@
                         {
                           "locked": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_default",
+                            "texture": "textures/oc/ui/book/parts/back_default",
                             "size": [
                               15,
                               15
@@ -5982,7 +5982,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },
@@ -6021,7 +6021,7 @@
       {
         "viewport": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/inset",
+          "texture": "textures/oc/ui/book/parts/inset",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -6054,7 +6054,7 @@
             {
               "stone": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/stone",
+                "texture": "textures/oc/ui/book/parts/stone",
                 "size": [
                   "100%",
                   "111.186%x"
@@ -7794,7 +7794,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               32.5,
                               32.5
@@ -7927,7 +7927,7 @@
                         {
                           "arrow": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/arrow_side",
+                            "texture": "textures/oc/ui/book/parts/arrow_side",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -7975,7 +7975,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               32.5,
                               32.5
@@ -8111,7 +8111,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               32.5,
                               32.5
@@ -8429,7 +8429,7 @@
                         {
                           "arrow": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/arrow_side",
+                            "texture": "textures/oc/ui/book/parts/arrow_side",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -10303,7 +10303,7 @@
                         {
                           "default": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_default",
+                            "texture": "textures/oc/ui/book/parts/back_default",
                             "size": [
                               15,
                               15
@@ -10313,7 +10313,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_hover",
+                            "texture": "textures/oc/ui/book/parts/back_hover",
                             "size": [
                               15,
                               15
@@ -10323,7 +10323,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_hover",
+                            "texture": "textures/oc/ui/book/parts/back_hover",
                             "size": [
                               15,
                               15
@@ -10333,7 +10333,7 @@
                         {
                           "locked": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_default",
+                            "texture": "textures/oc/ui/book/parts/back_default",
                             "size": [
                               15,
                               15
@@ -10366,7 +10366,7 @@
       {
         "background": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/window",
+          "texture": "textures/oc/ui/book/parts/window",
           "layer": 1
         }
       },
@@ -10405,7 +10405,7 @@
       {
         "viewport": {
           "type": "image",
-          "texture": "textures/oc/ui/book/map/inset",
+          "texture": "textures/oc/ui/book/parts/inset",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -10438,7 +10438,7 @@
             {
               "stone": {
                 "type": "image",
-                "texture": "textures/oc/ui/book/map/stone",
+                "texture": "textures/oc/ui/book/parts/stone",
                 "size": [
                   "100%",
                   "111.186%x"
@@ -12178,7 +12178,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               52,
                               52
@@ -12311,7 +12311,7 @@
                         {
                           "arrow": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/arrow_side",
+                            "texture": "textures/oc/ui/book/parts/arrow_side",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -12359,7 +12359,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               52,
                               52
@@ -12495,7 +12495,7 @@
                         {
                           "slot": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/slot_big",
+                            "texture": "textures/oc/ui/book/parts/slot_big",
                             "size": [
                               52,
                               52
@@ -12813,7 +12813,7 @@
                         {
                           "arrow": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/arrow_side",
+                            "texture": "textures/oc/ui/book/parts/arrow_side",
                             "anchor_from": "top_left",
                             "anchor_to": "top_left",
                             "offset": [
@@ -14687,7 +14687,7 @@
                         {
                           "default": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_default",
+                            "texture": "textures/oc/ui/book/parts/back_default",
                             "size": [
                               15,
                               15
@@ -14697,7 +14697,7 @@
                         {
                           "hover": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_hover",
+                            "texture": "textures/oc/ui/book/parts/back_hover",
                             "size": [
                               15,
                               15
@@ -14707,7 +14707,7 @@
                         {
                           "pressed": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_hover",
+                            "texture": "textures/oc/ui/book/parts/back_hover",
                             "size": [
                               15,
                               15
@@ -14717,7 +14717,7 @@
                         {
                           "locked": {
                             "type": "image",
-                            "texture": "textures/oc/ui/book/map/back_default",
+                            "texture": "textures/oc/ui/book/parts/back_default",
                             "size": [
                               15,
                               15

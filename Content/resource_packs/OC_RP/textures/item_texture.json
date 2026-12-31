@@ -3,550 +3,151 @@
   "texture_name": "atlas.items",
   "texture_data": {
     "basket": {
-      "textures": "textures/oc/items/basket/basket"
+      "textures": "textures/oc/items/baskets/empty"
     },
     "wood_basket": {
-      "textures": "textures/oc/items/basket/wood_basket"
+      "textures": "textures/oc/items/baskets/wood"
     },
     "stone_basket": {
-      "textures": "textures/oc/items/basket/stone_basket"
+      "textures": "textures/oc/items/baskets/stone"
     },
     "coal_basket": {
-      "textures": "textures/oc/items/basket/coal_basket"
+      "textures": "textures/oc/items/baskets/coal"
     },
     "clay_basket": {
-      "textures": "textures/oc/items/basket/clay_basket"
+      "textures": "textures/oc/items/baskets/clay"
     },
     "sand_basket": {
-      "textures": "textures/oc/items/basket/sand_basket"
+      "textures": "textures/oc/items/baskets/sand"
     },
     "ice_basket": {
-      "textures": "textures/oc/items/basket/ice_basket"
+      "textures": "textures/oc/items/baskets/ice"
     },
     "slime_basket": {
-      "textures": "textures/oc/items/basket/slime_basket"
+      "textures": "textures/oc/items/baskets/slime"
     },
     "magma_basket": {
-      "textures": "textures/oc/items/basket/magma_basket"
+      "textures": "textures/oc/items/baskets/magma"
     },
     "end_basket": {
-      "textures": "textures/oc/items/basket/end_basket"
+      "textures": "textures/oc/items/baskets/end"
     },
     "copper_basket": {
-      "textures": "textures/oc/items/basket/copper_basket"
+      "textures": "textures/oc/items/baskets/copper"
     },
     "lapis_basket": {
-      "textures": "textures/oc/items/basket/lapis_basket"
+      "textures": "textures/oc/items/baskets/lapis"
     },
     "quartz_basket": {
-      "textures": "textures/oc/items/basket/quartz_basket"
+      "textures": "textures/oc/items/baskets/quartz"
     },
     "iron_basket": {
-      "textures": "textures/oc/items/basket/iron_basket"
+      "textures": "textures/oc/items/baskets/iron"
     },
     "redstone_basket": {
-      "textures": "textures/oc/items/basket/redstone_basket"
+      "textures": "textures/oc/items/baskets/redstone"
     },
     "amethyst_basket": {
-      "textures": "textures/oc/items/basket/amethyst_basket"
+      "textures": "textures/oc/items/baskets/amethyst"
     },
     "gold_basket": {
-      "textures": "textures/oc/items/basket/gold_basket"
+      "textures": "textures/oc/items/baskets/gold"
     },
     "emerald_basket": {
-      "textures": "textures/oc/items/basket/emerald_basket"
+      "textures": "textures/oc/items/baskets/emerald"
     },
     "diamond_basket": {
-      "textures": "textures/oc/items/basket/diamond_basket"
+      "textures": "textures/oc/items/baskets/diamond"
     },
     "gunpowder_basket": {
-      "textures": "textures/oc/items/basket/gunpowder_basket"
+      "textures": "textures/oc/items/baskets/gunpowder"
     },
     "obsidian_basket": {
-      "textures": "textures/oc/items/basket/obsidian_basket"
+      "textures": "textures/oc/items/baskets/obsidian"
     },
     "glowstone_basket": {
-      "textures": "textures/oc/items/basket/glowstone_basket"
+      "textures": "textures/oc/items/baskets/glowstone"
     },
     "experience_basket": {
-      "textures": "textures/oc/items/basket/experience_basket"
+      "textures": "textures/oc/items/baskets/experience"
     },
     "netherite_basket": {
-      "textures": "textures/oc/items/basket/netherite_basket"
+      "textures": "textures/oc/items/baskets/netherite"
     },
     "wood_egg": {
-      "textures": "textures/oc/items/eggs/wood_egg"
+      "textures": "textures/oc/items/eggs/wood"
     },
     "stone_egg": {
-      "textures": "textures/oc/items/eggs/stone_egg"
+      "textures": "textures/oc/items/eggs/stone"
     },
     "coal_egg": {
-      "textures": "textures/oc/items/eggs/coal_egg"
+      "textures": "textures/oc/items/eggs/coal"
     },
     "clay_egg": {
-      "textures": "textures/oc/items/eggs/clay_egg"
+      "textures": "textures/oc/items/eggs/clay"
     },
     "sand_egg": {
-      "textures": "textures/oc/items/eggs/sand_egg"
+      "textures": "textures/oc/items/eggs/sand"
     },
     "ice_egg": {
-      "textures": "textures/oc/items/eggs/ice_egg"
+      "textures": "textures/oc/items/eggs/ice"
     },
     "slime_egg": {
-      "textures": "textures/oc/items/eggs/slime_egg"
+      "textures": "textures/oc/items/eggs/slime"
     },
     "magma_egg": {
-      "textures": "textures/oc/items/eggs/magma_egg"
+      "textures": "textures/oc/items/eggs/magma"
     },
     "end_egg": {
-      "textures": "textures/oc/items/eggs/end_egg"
+      "textures": "textures/oc/items/eggs/end"
     },
     "copper_egg": {
-      "textures": "textures/oc/items/eggs/copper_egg"
+      "textures": "textures/oc/items/eggs/copper"
     },
     "lapis_egg": {
-      "textures": "textures/oc/items/eggs/lapis_egg"
+      "textures": "textures/oc/items/eggs/lapis"
     },
     "quartz_egg": {
-      "textures": "textures/oc/items/eggs/quartz_egg"
+      "textures": "textures/oc/items/eggs/quartz"
     },
     "iron_egg": {
-      "textures": "textures/oc/items/eggs/iron_egg"
+      "textures": "textures/oc/items/eggs/iron"
     },
     "redstone_egg": {
-      "textures": "textures/oc/items/eggs/redstone_egg"
+      "textures": "textures/oc/items/eggs/redstone"
     },
     "amethyst_egg": {
-      "textures": "textures/oc/items/eggs/amethyst_egg"
+      "textures": "textures/oc/items/eggs/amethyst"
     },
     "gold_egg": {
-      "textures": "textures/oc/items/eggs/gold_egg"
+      "textures": "textures/oc/items/eggs/gold"
     },
     "emerald_egg": {
-      "textures": "textures/oc/items/eggs/emerald_egg"
+      "textures": "textures/oc/items/eggs/emerald"
     },
     "diamond_egg": {
-      "textures": "textures/oc/items/eggs/diamond_egg"
+      "textures": "textures/oc/items/eggs/diamond"
     },
     "gunpowder_egg": {
-      "textures": "textures/oc/items/eggs/gunpowder_egg"
+      "textures": "textures/oc/items/eggs/gunpowder"
     },
     "obsidian_egg": {
-      "textures": "textures/oc/items/eggs/obsidian_egg"
+      "textures": "textures/oc/items/eggs/obsidian"
     },
     "glowstone_egg": {
-      "textures": "textures/oc/items/eggs/glowstone_egg"
+      "textures": "textures/oc/items/eggs/glowstone"
     },
     "experience_egg": {
-      "textures": "textures/oc/items/eggs/experience_egg"
+      "textures": "textures/oc/items/eggs/experience"
     },
     "netherite_egg": {
-      "textures": "textures/oc/items/eggs/netherite_egg"
+      "textures": "textures/oc/items/eggs/netherite"
     },
     "eggshell": {
-      "textures": "textures/oc/items/eggshell"
+      "textures": "textures/oc/items/ingredients/eggshell"
     },
     "guide_book": {
-      "textures": "textures/oc/items/guide_book"
-    },
-    "gauge_arrow_0": {
-      "textures": "textures/oc/ui/machine/arrow_0"
-    },
-    "gauge_arrow_1": {
-      "textures": "textures/oc/ui/machine/arrow_1"
-    },
-    "gauge_arrow_2": {
-      "textures": "textures/oc/ui/machine/arrow_2"
-    },
-    "gauge_arrow_3": {
-      "textures": "textures/oc/ui/machine/arrow_3"
-    },
-    "gauge_arrow_4": {
-      "textures": "textures/oc/ui/machine/arrow_4"
-    },
-    "gauge_arrow_5": {
-      "textures": "textures/oc/ui/machine/arrow_5"
-    },
-    "gauge_arrow_6": {
-      "textures": "textures/oc/ui/machine/arrow_6"
-    },
-    "gauge_arrow_7": {
-      "textures": "textures/oc/ui/machine/arrow_7"
-    },
-    "gauge_arrow_8": {
-      "textures": "textures/oc/ui/machine/arrow_8"
-    },
-    "gauge_arrow_9": {
-      "textures": "textures/oc/ui/machine/arrow_9"
-    },
-    "gauge_arrow_10": {
-      "textures": "textures/oc/ui/machine/arrow_10"
-    },
-    "gauge_arrow_11": {
-      "textures": "textures/oc/ui/machine/arrow_11"
-    },
-    "gauge_arrow_12": {
-      "textures": "textures/oc/ui/machine/arrow_12"
-    },
-    "gauge_arrow_13": {
-      "textures": "textures/oc/ui/machine/arrow_13"
-    },
-    "gauge_arrow_14": {
-      "textures": "textures/oc/ui/machine/arrow_14"
-    },
-    "gauge_arrow_15": {
-      "textures": "textures/oc/ui/machine/arrow_15"
-    },
-    "gauge_arrow_16": {
-      "textures": "textures/oc/ui/machine/arrow_16"
-    },
-    "gauge_arrow_17": {
-      "textures": "textures/oc/ui/machine/arrow_17"
-    },
-    "gauge_arrow_18": {
-      "textures": "textures/oc/ui/machine/arrow_18"
-    },
-    "gauge_arrow_19": {
-      "textures": "textures/oc/ui/machine/arrow_19"
-    },
-    "gauge_arrow_20": {
-      "textures": "textures/oc/ui/machine/arrow_20"
-    },
-    "gauge_arrow_21": {
-      "textures": "textures/oc/ui/machine/arrow_21"
-    },
-    "gauge_arrow_22": {
-      "textures": "textures/oc/ui/machine/arrow_22"
-    },
-    "gauge_arrow_23": {
-      "textures": "textures/oc/ui/machine/arrow_23"
-    },
-    "gauge_arrow_24": {
-      "textures": "textures/oc/ui/machine/arrow_24"
-    },
-    "gauge_arrow_25": {
-      "textures": "textures/oc/ui/machine/arrow_25"
-    },
-    "gauge_arrow_26": {
-      "textures": "textures/oc/ui/machine/arrow_26"
-    },
-    "gauge_arrow_27": {
-      "textures": "textures/oc/ui/machine/arrow_27"
-    },
-    "gauge_arrow_28": {
-      "textures": "textures/oc/ui/machine/arrow_28"
-    },
-    "gauge_arrow_29": {
-      "textures": "textures/oc/ui/machine/arrow_29"
-    },
-    "gauge_arrow_30": {
-      "textures": "textures/oc/ui/machine/arrow_30"
-    },
-    "gauge_arrow_31": {
-      "textures": "textures/oc/ui/machine/arrow_31"
-    },
-    "gauge_arrow_32": {
-      "textures": "textures/oc/ui/machine/arrow_32"
-    },
-    "gauge_arrow_33": {
-      "textures": "textures/oc/ui/machine/arrow_33"
-    },
-    "gauge_arrow_34": {
-      "textures": "textures/oc/ui/machine/arrow_34"
-    },
-    "gauge_arrow_35": {
-      "textures": "textures/oc/ui/machine/arrow_35"
-    },
-    "gauge_arrow_36": {
-      "textures": "textures/oc/ui/machine/arrow_36"
-    },
-    "gauge_arrow_37": {
-      "textures": "textures/oc/ui/machine/arrow_37"
-    },
-    "gauge_arrow_38": {
-      "textures": "textures/oc/ui/machine/arrow_38"
-    },
-    "gauge_arrow_39": {
-      "textures": "textures/oc/ui/machine/arrow_39"
-    },
-    "gauge_arrow_40": {
-      "textures": "textures/oc/ui/machine/arrow_40"
-    },
-    "gauge_arrow_41": {
-      "textures": "textures/oc/ui/machine/arrow_41"
-    },
-    "gauge_arrow_42": {
-      "textures": "textures/oc/ui/machine/arrow_42"
-    },
-    "gauge_arrow_43": {
-      "textures": "textures/oc/ui/machine/arrow_43"
-    },
-    "gauge_arrow_44": {
-      "textures": "textures/oc/ui/machine/arrow_44"
-    },
-    "gauge_arrow_45": {
-      "textures": "textures/oc/ui/machine/arrow_45"
-    },
-    "gauge_arrow_46": {
-      "textures": "textures/oc/ui/machine/arrow_46"
-    },
-    "gauge_arrow_47": {
-      "textures": "textures/oc/ui/machine/arrow_47"
-    },
-    "gauge_arrow_48": {
-      "textures": "textures/oc/ui/machine/arrow_48"
-    },
-    "gauge_arrow_49": {
-      "textures": "textures/oc/ui/machine/arrow_49"
-    },
-    "gauge_arrow_50": {
-      "textures": "textures/oc/ui/machine/arrow_50"
-    },
-    "gauge_arrow_51": {
-      "textures": "textures/oc/ui/machine/arrow_51"
-    },
-    "gauge_arrow_52": {
-      "textures": "textures/oc/ui/machine/arrow_52"
-    },
-    "gauge_arrow_53": {
-      "textures": "textures/oc/ui/machine/arrow_53"
-    },
-    "gauge_arrow_54": {
-      "textures": "textures/oc/ui/machine/arrow_54"
-    },
-    "gauge_arrow_55": {
-      "textures": "textures/oc/ui/machine/arrow_55"
-    },
-    "gauge_arrow_56": {
-      "textures": "textures/oc/ui/machine/arrow_56"
-    },
-    "gauge_arrow_57": {
-      "textures": "textures/oc/ui/machine/arrow_57"
-    },
-    "gauge_arrow_58": {
-      "textures": "textures/oc/ui/machine/arrow_58"
-    },
-    "gauge_arrow_59": {
-      "textures": "textures/oc/ui/machine/arrow_59"
-    },
-    "gauge_arrow_60": {
-      "textures": "textures/oc/ui/machine/arrow_60"
-    },
-    "gauge_arrow_61": {
-      "textures": "textures/oc/ui/machine/arrow_61"
-    },
-    "gauge_arrow_62": {
-      "textures": "textures/oc/ui/machine/arrow_62"
-    },
-    "gauge_arrow_63": {
-      "textures": "textures/oc/ui/machine/arrow_63"
-    },
-    "gauge_arrow_64": {
-      "textures": "textures/oc/ui/machine/arrow_64"
-    },
-    "gauge_arrow_65": {
-      "textures": "textures/oc/ui/machine/arrow_65"
-    },
-    "gauge_arrow_66": {
-      "textures": "textures/oc/ui/machine/arrow_66"
-    },
-    "gauge_arrow_67": {
-      "textures": "textures/oc/ui/machine/arrow_67"
-    },
-    "gauge_arrow_68": {
-      "textures": "textures/oc/ui/machine/arrow_68"
-    },
-    "gauge_arrow_69": {
-      "textures": "textures/oc/ui/machine/arrow_69"
-    },
-    "gauge_arrow_70": {
-      "textures": "textures/oc/ui/machine/arrow_70"
-    },
-    "gauge_arrow_71": {
-      "textures": "textures/oc/ui/machine/arrow_71"
-    },
-    "gauge_arrow_72": {
-      "textures": "textures/oc/ui/machine/arrow_72"
-    },
-    "gauge_arrow_73": {
-      "textures": "textures/oc/ui/machine/arrow_73"
-    },
-    "gauge_arrow_74": {
-      "textures": "textures/oc/ui/machine/arrow_74"
-    },
-    "gauge_arrow_75": {
-      "textures": "textures/oc/ui/machine/arrow_75"
-    },
-    "gauge_arrow_76": {
-      "textures": "textures/oc/ui/machine/arrow_76"
-    },
-    "gauge_arrow_77": {
-      "textures": "textures/oc/ui/machine/arrow_77"
-    },
-    "gauge_arrow_78": {
-      "textures": "textures/oc/ui/machine/arrow_78"
-    },
-    "gauge_arrow_79": {
-      "textures": "textures/oc/ui/machine/arrow_79"
-    },
-    "gauge_arrow_80": {
-      "textures": "textures/oc/ui/machine/arrow_80"
-    },
-    "gauge_arrow_81": {
-      "textures": "textures/oc/ui/machine/arrow_81"
-    },
-    "gauge_arrow_82": {
-      "textures": "textures/oc/ui/machine/arrow_82"
-    },
-    "gauge_arrow_83": {
-      "textures": "textures/oc/ui/machine/arrow_83"
-    },
-    "gauge_arrow_84": {
-      "textures": "textures/oc/ui/machine/arrow_84"
-    },
-    "gauge_arrow_85": {
-      "textures": "textures/oc/ui/machine/arrow_85"
-    },
-    "gauge_arrow_86": {
-      "textures": "textures/oc/ui/machine/arrow_86"
-    },
-    "gauge_arrow_87": {
-      "textures": "textures/oc/ui/machine/arrow_87"
-    },
-    "gauge_arrow_88": {
-      "textures": "textures/oc/ui/machine/arrow_88"
-    },
-    "gauge_heart_0": {
-      "textures": "textures/oc/ui/machine/heart_0"
-    },
-    "gauge_heart_1": {
-      "textures": "textures/oc/ui/machine/heart_1"
-    },
-    "gauge_heart_2": {
-      "textures": "textures/oc/ui/machine/heart_2"
-    },
-    "gauge_heart_3": {
-      "textures": "textures/oc/ui/machine/heart_3"
-    },
-    "gauge_heart_4": {
-      "textures": "textures/oc/ui/machine/heart_4"
-    },
-    "gauge_heart_5": {
-      "textures": "textures/oc/ui/machine/heart_5"
-    },
-    "gauge_heart_6": {
-      "textures": "textures/oc/ui/machine/heart_6"
-    },
-    "gauge_heart_7": {
-      "textures": "textures/oc/ui/machine/heart_7"
-    },
-    "gauge_heart_8": {
-      "textures": "textures/oc/ui/machine/heart_8"
-    },
-    "gauge_heart_9": {
-      "textures": "textures/oc/ui/machine/heart_9"
-    },
-    "gauge_heart_10": {
-      "textures": "textures/oc/ui/machine/heart_10"
-    },
-    "gauge_heart_11": {
-      "textures": "textures/oc/ui/machine/heart_11"
-    },
-    "gauge_heart_12": {
-      "textures": "textures/oc/ui/machine/heart_12"
-    },
-    "gauge_heart_13": {
-      "textures": "textures/oc/ui/machine/heart_13"
-    },
-    "gauge_heart_14": {
-      "textures": "textures/oc/ui/machine/heart_14"
-    },
-    "gauge_heart_15": {
-      "textures": "textures/oc/ui/machine/heart_15"
-    },
-    "gauge_heart_16": {
-      "textures": "textures/oc/ui/machine/heart_16"
-    },
-    "gauge_heart_17": {
-      "textures": "textures/oc/ui/machine/heart_17"
-    },
-    "gauge_heart_18": {
-      "textures": "textures/oc/ui/machine/heart_18"
-    },
-    "gauge_heart_19": {
-      "textures": "textures/oc/ui/machine/heart_19"
-    },
-    "gauge_heart_20": {
-      "textures": "textures/oc/ui/machine/heart_20"
-    },
-    "gauge_heart_21": {
-      "textures": "textures/oc/ui/machine/heart_21"
-    },
-    "gauge_heart_22": {
-      "textures": "textures/oc/ui/machine/heart_22"
-    },
-    "gauge_heart_23": {
-      "textures": "textures/oc/ui/machine/heart_23"
-    },
-    "gauge_heart_24": {
-      "textures": "textures/oc/ui/machine/heart_24"
-    },
-    "gauge_heart_25": {
-      "textures": "textures/oc/ui/machine/heart_25"
-    },
-    "gauge_heart_26": {
-      "textures": "textures/oc/ui/machine/heart_26"
-    },
-    "gauge_heart_27": {
-      "textures": "textures/oc/ui/machine/heart_27"
-    },
-    "gauge_heart_28": {
-      "textures": "textures/oc/ui/machine/heart_28"
-    },
-    "gauge_heart_29": {
-      "textures": "textures/oc/ui/machine/heart_29"
-    },
-    "gauge_heart_30": {
-      "textures": "textures/oc/ui/machine/heart_30"
-    },
-    "gauge_heart_31": {
-      "textures": "textures/oc/ui/machine/heart_31"
-    },
-    "gauge_heart_32": {
-      "textures": "textures/oc/ui/machine/heart_32"
-    },
-    "gauge_heart_33": {
-      "textures": "textures/oc/ui/machine/heart_33"
-    },
-    "gauge_heart_34": {
-      "textures": "textures/oc/ui/machine/heart_34"
-    },
-    "gauge_heart_35": {
-      "textures": "textures/oc/ui/machine/heart_35"
-    },
-    "gauge_heart_36": {
-      "textures": "textures/oc/ui/machine/heart_36"
-    },
-    "gauge_heart_37": {
-      "textures": "textures/oc/ui/machine/heart_37"
-    },
-    "gauge_heart_38": {
-      "textures": "textures/oc/ui/machine/heart_38"
-    },
-    "gauge_heart_39": {
-      "textures": "textures/oc/ui/machine/heart_39"
-    },
-    "gauge_heart_40": {
-      "textures": "textures/oc/ui/machine/heart_40"
-    },
-    "gauge_heart_41": {
-      "textures": "textures/oc/ui/machine/heart_41"
-    },
-    "gauge_heart_42": {
-      "textures": "textures/oc/ui/machine/heart_42"
-    },
-    "gauge_heart_43": {
-      "textures": "textures/oc/ui/machine/heart_43"
+      "textures": "textures/oc/items/books/guide_book"
     },
     "upgrade_speed_1": {
       "textures": "textures/oc/items/upgrades/speed_1"
@@ -570,73 +171,73 @@
       "textures": "textures/oc/items/upgrades/simulator"
     },
     "wood_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/wood_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/wood"
     },
     "stone_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/stone_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/stone"
     },
     "coal_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/coal_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/coal"
     },
     "clay_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/clay_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/clay"
     },
     "sand_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/sand_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/sand"
     },
     "ice_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/ice_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/ice"
     },
     "slime_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/slime_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/slime"
     },
     "magma_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/magma_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/magma"
     },
     "end_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/end_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/end"
     },
     "copper_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/copper_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/copper"
     },
     "lapis_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/lapis_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/lapis"
     },
     "quartz_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/quartz_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/quartz"
     },
     "iron_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/iron_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/iron"
     },
     "redstone_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/redstone_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/redstone"
     },
     "amethyst_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/amethyst_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/amethyst"
     },
     "gold_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/gold_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/gold"
     },
     "emerald_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/emerald_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/emerald"
     },
     "diamond_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/diamond_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/diamond"
     },
     "gunpowder_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/gunpowder_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/gunpowder"
     },
     "obsidian_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/obsidian_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/obsidian"
     },
     "glowstone_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/glowstone_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/glowstone"
     },
     "experience_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/experience_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/experience"
     },
     "netherite_chicken_spawn_egg": {
-      "textures": "textures/oc/items/spawn_eggs/netherite_chicken_spawn_egg"
+      "textures": "textures/oc/items/spawn_eggs/netherite"
     }
   }
 }

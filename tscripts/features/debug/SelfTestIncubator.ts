@@ -1,8 +1,8 @@
 import { GameMode, ItemStack, system, world, type Block, type Entity } from '@minecraft/server'
-import { filledBasketId, ENTITY_PROPERTY_IDS, gaugeId, INCUBATOR_ID, INCUBATOR_VISUAL_ID, ITEM_IDS, MACHINE_STATE_IDS, nestChickenId, nestChickId } from '../../shared/identifiers'
+import { filledBasketId, ENTITY_PROPERTY_IDS, INCUBATOR_ID, INCUBATOR_VISUAL_ID, ITEM_IDS, MACHINE_STATE_IDS, nestChickenId, nestChickId } from '../../shared/identifiers'
 import { INCUBATOR, machineTime } from '../machines'
 import type { CoopContext } from './SelfTestCoopContext'
-import { containerOf, propertiesOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
+import { containerOf, gaugeStepAt, propertiesOf, setState, stateOf, typeAt, withScreens } from './SelfTestHatcherRig'
 import { askHelper } from './SelfTestHelper'
 import { withTestHand } from './SelfTestHand'
 import { basketWith, census, censusText, clearDrops, describe, itemAt, placeFacing, put, roomSuite, stack, until } from './SelfTestFlowRig'
@@ -60,8 +60,8 @@ const checkGrowth = async (context: CoopContext): Promise<void> => {
     await system.waitTicks(15)
     report.check(
         'incubator: the round slot shows the adult while the chick grows and is empty afterwards, the arrow is back at zero',
-        pictured === nestChickenId('copper') && typeAt(block, PICTURE) === 'empty' && typeAt(block, ARROW.slot) === gaugeId('arrow', 0),
-        `${pictured}, then ${typeAt(block, PICTURE)}, ${typeAt(block, ARROW.slot)}`,
+        pictured === nestChickenId('copper') && typeAt(block, PICTURE) === 'empty' && gaugeStepAt(block, ARROW) === 0,
+        `${pictured}, then ${typeAt(block, PICTURE)}, arrow ${gaugeStepAt(block, ARROW)}`,
     )
     report.check('incubator: the empty baskets are not used up', amountOf(block, BASKETS) === 3, `${amountOf(block, BASKETS)} of 3`)
     const hidden = await until(() => chickShown(block) === 'false', 40)

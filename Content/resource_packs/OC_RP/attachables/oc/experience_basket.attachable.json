@@ -8,7 +8,7 @@
         "jelly": "slime_outer"
       },
       "textures": {
-        "default": "textures/oc/entity/experience_basket"
+        "default": "textures/oc/entity/baskets/experience"
       },
       "geometry": {
         "default": "geometry.oc.held_experience_basket"

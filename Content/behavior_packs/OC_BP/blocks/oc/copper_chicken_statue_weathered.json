@@ -39,7 +39,7 @@
         }
       },
       "minecraft:destruction_particles": {
-        "texture": "oc:debris_copper_weathered",
+        "texture": "weathered_copper",
         "particle_count": 60
       },
       "minecraft:collision_box": {

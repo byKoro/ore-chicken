@@ -72,7 +72,7 @@
       },
       "minecraft:light_dampening": 0,
       "minecraft:destruction_particles": {
-        "texture": "oc:debris_plank",
+        "texture": "oak_planks",
         "particle_count": 60
       },
       "minecraft:display_name": "tile.oc:incubator.name",
